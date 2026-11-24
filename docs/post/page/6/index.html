@@ -66,7 +66,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://alexzheng13.github.io/post/" />
 
-<meta property="og:updated_time" content="2026-10-31T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:updated_time" content="2026-11-06T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
 <meta itemprop="name" content="Posts">
 <meta itemprop="description" content="Hugo theme even example site.">
 
@@ -243,7 +243,7 @@
   <aside class="blog-archive-sidebar" aria-labelledby="blog-archive-title">
     <div class="blog-archive-sidebar-header">
       <h1 id="blog-archive-title">文章归档</h1>
-      <p>按年份浏览全部 40 篇文章</p>
+      <p>按年份浏览全部 41 篇文章</p>
       <a class="blog-rss-subscribe" href="https://alexzheng13.github.io/index.xml" type="application/rss+xml">
         <span class="iconfont icon-rss" aria-hidden="true"></span>
         订阅 RSS
@@ -252,6 +252,10 @@
 
     <nav class="blog-archive-years" aria-label="按年份排列的文章">
           <h2 class="blog-archive-year" id="year-2026">2026</h2>
+        <a class="blog-archive-index-item" href="/post/anthropic-agent-memory-components/">
+          <time datetime="2026-11-06">11-06</time>
+          <span>Anthropic 的 Agent 记忆与 Dreaming</span>
+        </a>
         <a class="blog-archive-index-item" href="/post/loop-engineering/">
           <time datetime="2026-10-31">10-31</time>
           <span>Harness、Loop 与 Graph Engineering</span>
@@ -421,6 +425,37 @@
   <div class="blog-recent-posts" aria-label="最近文章">
       <article class="blog-summary-card">
         <header>
+          <h2><a href="/post/cs230-career-advice-in-ai/">Stanford CS230：AI 时代的职业建议</a></h2>
+          <div class="blog-summary-meta">
+            <time datetime="2026-03-23">2026年03月23日</time>
+            <span aria-hidden="true">·</span>
+            <span>预计阅读 5 分钟</span>
+          </div>
+        </header>
+
+        <div class="blog-summary-excerpt post">
+          <div class="post-content">
+            <div class="post-summary"><p>AI 正在快速改变软件工程：写代码的成本持续下降，工程师能够完成的任务越来越复杂，产品研发的瓶颈也随之转移。这篇文章整理了 CS230 分享中关于 AI 职业发展的五点建议——理解变化、选择同行者、用产出衡量努力、打牢技术基础，以及关注 Small AI。</p></div>
+          </div>
+        </div>
+
+        <footer class="blog-summary-footer">
+            <div class="blog-summary-tags" aria-label="标签">
+              <span class="blog-summary-tags-label">标签</span>
+              <ul>
+                  <li><a href="/tags/ai/">AI</a></li>
+                  <li><a href="/tags/%E8%81%8C%E4%B8%9A%E5%8F%91%E5%B1%95/">职业发展</a></li>
+                  <li><a href="/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/">软件工程</a></li>
+                  <li><a href="/tags/product-management/">Product Management</a></li>
+                  <li><a href="/tags/small-ai/">Small AI</a></li>
+              </ul>
+            </div>
+          <a class="blog-summary-read-more" href="/post/cs230-career-advice-in-ai/">阅读全文<span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </article>
+      <article class="blog-summary-card">
+        <header>
           <h2><a href="/post/langchain-agent-builder-memory-system/">LangChain Agent Builder 的记忆系统</a></h2>
           <div class="blog-summary-meta">
             <time datetime="2026-02-21">2026年02月21日</time>
@@ -517,27 +552,6 @@
           </a>
         </footer>
       </article>
-      <article class="blog-summary-card">
-        <header>
-          <h2><a href="/post/go%E6%B1%87%E7%BC%96%E7%AE%80%E6%98%93%E5%85%A5%E9%97%A81/">go汇编简易入门(1)</a></h2>
-          <div class="blog-summary-meta">
-            <time datetime="2020-12-30">2020年12月30日</time>
-            <span aria-hidden="true">·</span>
-            <span>预计阅读 8 分钟</span>
-          </div>
-        </header>
-
-        <div class="blog-summary-excerpt post">
-          <div class="post-content">
-            <div class="post-summary">程序的存储空间布局 &emsp;&emsp;进程(Process)是一个正在执行的程序实例(instance)。每个实例有自己的地址空间和执行</div>
-          </div>
-        </div>
-
-        <footer class="blog-summary-footer">
-          <a class="blog-summary-read-more" href="/post/go%E6%B1%87%E7%BC%96%E7%AE%80%E6%98%93%E5%85%A5%E9%97%A81/">阅读全文<span aria-hidden="true">→</span>
-          </a>
-        </footer>
-      </article>
       <nav class="blog-pagination" aria-label="博客分页">
         <div class="blog-pagination-pages">
             <a class="blog-pagination-direction" href="/post/page/5/" rel="prev">
@@ -568,6 +582,9 @@
               <a class="blog-pagination-number" href="/post/page/8/" aria-label="第 8 页">
                 8
               </a>
+              <a class="blog-pagination-number" href="/post/page/9/" aria-label="第 9 页">
+                9
+              </a>
             <a class="blog-pagination-direction" href="/post/page/7/" rel="next">
               下一页
               <span aria-hidden="true">›</span>
@@ -575,11 +592,11 @@
         </div>
 
         <div class="blog-pagination-status">
-          <span>第 <strong>6</strong> / 8 页</span>
+          <span>第 <strong>6</strong> / 9 页</span>
 
-          <form class="blog-pagination-jump" data-pagination-base="/post/" data-total-pages="8">
+          <form class="blog-pagination-jump" data-pagination-base="/post/" data-total-pages="9">
             <label for="blog-page-jump">跳至</label>
-            <input id="blog-page-jump" name="page" type="number" min="1" max="8" value="6" inputmode="numeric">
+            <input id="blog-page-jump" name="page" type="number" min="1" max="9" value="6" inputmode="numeric">
             <button type="submit">跳转</button>
           </form>
         </div>

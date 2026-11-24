@@ -66,7 +66,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://alexzheng13.github.io/post/" />
 
-<meta property="og:updated_time" content="2026-10-31T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:updated_time" content="2026-11-06T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
 <meta itemprop="name" content="Posts">
 <meta itemprop="description" content="Hugo theme even example site.">
 
@@ -243,7 +243,7 @@
   <aside class="blog-archive-sidebar" aria-labelledby="blog-archive-title">
     <div class="blog-archive-sidebar-header">
       <h1 id="blog-archive-title">文章归档</h1>
-      <p>按年份浏览全部 40 篇文章</p>
+      <p>按年份浏览全部 41 篇文章</p>
       <a class="blog-rss-subscribe" href="https://alexzheng13.github.io/index.xml" type="application/rss+xml">
         <span class="iconfont icon-rss" aria-hidden="true"></span>
         订阅 RSS
@@ -252,6 +252,10 @@
 
     <nav class="blog-archive-years" aria-label="按年份排列的文章">
           <h2 class="blog-archive-year" id="year-2026">2026</h2>
+        <a class="blog-archive-index-item" href="/post/anthropic-agent-memory-components/">
+          <time datetime="2026-11-06">11-06</time>
+          <span>Anthropic 的 Agent 记忆与 Dreaming</span>
+        </a>
         <a class="blog-archive-index-item" href="/post/loop-engineering/">
           <time datetime="2026-10-31">10-31</time>
           <span>Harness、Loop 与 Graph Engineering</span>
@@ -421,6 +425,39 @@
   <div class="blog-recent-posts" aria-label="最近文章">
       <article class="blog-summary-card">
         <header>
+          <h2><a href="/post/anthropic-agent-memory-components/">Anthropic 的 Agent 记忆与 Dreaming</a></h2>
+          <div class="blog-summary-meta">
+            <time datetime="2026-11-06">2026年11月06日</time>
+            <span aria-hidden="true">·</span>
+            <span>预计阅读 9 分钟</span>
+          </div>
+        </header>
+
+        <div class="blog-summary-excerpt post">
+          <div class="post-content">
+            <div class="post-summary"><p>一个测试命令原本需要设置环境变量，代码修复后已经不用了。Agent 如果还按旧记忆操作，就会继续给项目加上这个多余的步骤。这种问题在跨会话工作中很常见：经验留下来了，适用条件却丢了。</p>
+
+<p>Anthropic 在 <a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a> 中把记忆拆成几层，再通过 Dreaming 回看历史会话，修正和整理已有知识。配套 Cookbook 展示了这个后台流程怎样运行。</p></div>
+          </div>
+        </div>
+
+        <footer class="blog-summary-footer">
+            <div class="blog-summary-tags" aria-label="标签">
+              <span class="blog-summary-tags-label">标签</span>
+              <ul>
+                  <li><a href="/tags/agent-memory/">Agent Memory</a></li>
+                  <li><a href="/tags/dreaming/">Dreaming</a></li>
+                  <li><a href="/tags/context-engineering/">Context Engineering</a></li>
+                  <li><a href="/tags/memory-consolidation/">Memory Consolidation</a></li>
+                  <li><a href="/tags/anthropic/">Anthropic</a></li>
+              </ul>
+            </div>
+          <a class="blog-summary-read-more" href="/post/anthropic-agent-memory-components/">阅读全文<span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </article>
+      <article class="blog-summary-card">
+        <header>
           <h2><a href="/post/loop-engineering/">Harness、Loop 与 Graph Engineering</a></h2>
           <div class="blog-summary-meta">
             <time datetime="2026-10-31">2026年10月31日</time>
@@ -557,39 +594,6 @@
           </a>
         </footer>
       </article>
-      <article class="blog-summary-card">
-        <header>
-          <h2><a href="/post/christopher-kerr-end-of-life-dreams-and-meaning/">当人生接近终点，什么才重要？</a></h2>
-          <div class="blog-summary-meta">
-            <time datetime="2026-10-19">2026年10月19日</time>
-            <span aria-hidden="true">·</span>
-            <span>预计阅读 14 分钟</span>
-          </div>
-        </header>
-
-        <div class="blog-summary-excerpt post">
-          <div class="post-content">
-            <div class="post-summary"><p>人在临终时，会反复回想遗憾，还是更关心眼前的陪伴？想要的是更多时间，还是能够好好度过的时间？当治愈不再可能，希望是否也会消失？</p>
-
-<p>在 The Diary Of A CEO 的这期访谈中，临终关怀医生 Christopher Kerr 从患者的梦境讲起，逐步谈到归属、相互依靠、悲伤与生命意义。本文沿着访谈的顺序展开。</p></div>
-          </div>
-        </div>
-
-        <footer class="blog-summary-footer">
-            <div class="blog-summary-tags" aria-label="标签">
-              <span class="blog-summary-tags-label">标签</span>
-              <ul>
-                  <li><a href="/tags/%E7%94%9F%E5%91%BD%E6%84%8F%E4%B9%89/">生命意义</a></li>
-                  <li><a href="/tags/%E5%85%B3%E7%B3%BB%E4%B8%8E%E9%99%AA%E4%BC%B4/">关系与陪伴</a></li>
-                  <li><a href="/tags/%E4%B8%B4%E7%BB%88%E5%85%B3%E6%80%80/">临终关怀</a></li>
-                  <li><a href="/tags/christopher-kerr/">Christopher Kerr</a></li>
-                  <li><a href="/tags/%E8%AE%BF%E8%B0%88%E6%95%B4%E7%90%86/">访谈整理</a></li>
-              </ul>
-            </div>
-          <a class="blog-summary-read-more" href="/post/christopher-kerr-end-of-life-dreams-and-meaning/">阅读全文<span aria-hidden="true">→</span>
-          </a>
-        </footer>
-      </article>
       <nav class="blog-pagination" aria-label="博客分页">
         <div class="blog-pagination-pages">
               <span class="blog-pagination-number is-current" aria-current="page" aria-label="当前第 1 页">
@@ -616,6 +620,9 @@
               <a class="blog-pagination-number" href="/post/page/8/" aria-label="第 8 页">
                 8
               </a>
+              <a class="blog-pagination-number" href="/post/page/9/" aria-label="第 9 页">
+                9
+              </a>
             <a class="blog-pagination-direction" href="/post/page/2/" rel="next">
               下一页
               <span aria-hidden="true">›</span>
@@ -623,11 +630,11 @@
         </div>
 
         <div class="blog-pagination-status">
-          <span>第 <strong>1</strong> / 8 页</span>
+          <span>第 <strong>1</strong> / 9 页</span>
 
-          <form class="blog-pagination-jump" data-pagination-base="/post/" data-total-pages="8">
+          <form class="blog-pagination-jump" data-pagination-base="/post/" data-total-pages="9">
             <label for="blog-page-jump">跳至</label>
-            <input id="blog-page-jump" name="page" type="number" min="1" max="8" value="1" inputmode="numeric">
+            <input id="blog-page-jump" name="page" type="number" min="1" max="9" value="1" inputmode="numeric">
             <button type="submit">跳转</button>
           </form>
         </div>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>Anthropic Agent Memory and Dreaming - Blowing in the wind</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bobo-color-theme");
+      theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }());
+</script>
+
+<meta id="theme-color-meta" name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="zhengxz" /><meta name="description" content="Anthropic’s layered agent memory and Dreaming workflow, including experience selection, corrections, wiki organization, context loading, and concurrent writes." /><meta name="keywords" content="Hugo, theme, even" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.59.1 with theme even" />
+
+
+<link rel="canonical" href="https://alexzheng13.github.io/en/post/anthropic-agent-memory-components/" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-memory-components/">
+<meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-memory-components/">
+<meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
+
+<meta property="og:title" content="Anthropic Agent Memory and Dreaming" />
+<meta property="og:description" content="Anthropic’s layered agent memory and Dreaming workflow, including experience selection, corrections, wiki organization, context loading, and concurrent writes." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://alexzheng13.github.io/en/post/anthropic-agent-memory-components/" />
+<meta property="article:published_time" content="2026-11-06T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-11-23T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta itemprop="name" content="Anthropic Agent Memory and Dreaming">
+<meta itemprop="description" content="Anthropic’s layered agent memory and Dreaming workflow, including experience selection, corrections, wiki organization, context loading, and concurrent writes.">
+
+
+<meta itemprop="datePublished" content="2026-11-06T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2026-11-23T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="1824">
+
+
+
+<meta itemprop="keywords" content="Agent Memory,Dreaming,Context Engineering,Memory Consolidation,Anthropic," />
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Anthropic Agent Memory and Dreaming"/>
+<meta name="twitter:description" content="Anthropic’s layered agent memory and Dreaming workflow, including experience selection, corrections, wiki organization, context loading, and concurrent writes."/>
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/en/about/" class="logo">Bobo</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="/en/post/">
+        <li class="mobile-menu-item">Blog</li>
+      </a><a href="/en/categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="/en/about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/post/anthropic-agent-memory-components/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/en/post/anthropic-agent-memory-components/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="mobile-theme-toggle">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+  </div>
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="/en/about/" class="logo">Bobo</a>
+</div>
+
+
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/post/anthropic-agent-memory-components/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/en/post/anthropic-agent-memory-components/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="/en/post/">Blog</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/en/categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/en/about/">About</a>
+      </li>
+    <li class="menu-item theme-toggle-item">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+    </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">Anthropic Agent Memory and Dreaming</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-11-06 </span>
+        <div class="post-category">
+            <a href="/en/categories/ai-agents/"> AI Agents </a>
+            </div>
+          <span class="more-meta"> 1824 words </span>
+          <span class="more-meta"> 9 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-from-a-test-failure-to-project-memory">1. From a test failure to project memory</a>
+<ul>
+<li><a href="#four-memory-layers">Four memory layers</a></li>
+</ul></li>
+<li><a href="#2-selecting-experience">2. Selecting experience</a></li>
+<li><a href="#3-revising-old-experience-with-dreaming">3. Revising old experience with Dreaming</a></li>
+<li><a href="#4-organizing-notes-into-a-wiki">4. Organizing notes into a wiki</a>
+<ul>
+<li><a href="#keeping-source-search-available">Keeping source search available</a></li>
+</ul></li>
+<li><a href="#5-loading-memory-through-a-short-index">5. Loading memory through a short index</a></li>
+<li><a href="#6-the-cookbook-workflow">6. The Cookbook workflow</a>
+<ul>
+<li><a href="#lead-arrange-execution-and-report">Lead: arrange execution and report</a></li>
+<li><a href="#analyzer-verify-one-session-at-a-time">Analyzer: verify one session at a time</a></li>
+<li><a href="#organizer-consolidate-after-analysis-finishes">Organizer: consolidate after analysis finishes</a></li>
+<li><a href="#checking-the-processed-sessions">Checking the processed sessions</a></li>
+</ul></li>
+<li><a href="#7-concurrent-writes-and-lost-updates">7. Concurrent writes and lost updates</a></li>
+<li><a href="#8-testing-memory-in-subsequent-tasks">8. Testing memory in subsequent tasks</a></li>
+<li><a href="#references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <p>A test command once needed an environment variable. After a code fix, it no longer does. An agent following an old memory might keep adding that unnecessary step. Across sessions, an experience can survive while the conditions that made it useful disappear.</p>
+
+<p>In <a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a>, Anthropic separates memory into several layers and uses Dreaming to revisit sessions and revise stored knowledge. The companion Cookbook shows how that background workflow runs.</p>
+
+<p>The article was published on <strong>November 6, 2026</strong>. Companion material: <a href="https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow">Dreaming Cookbook</a>. Source: <a href="https://github.com/anthropics/claude-cookbooks/tree/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents">claude-cookbooks commit <code>8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3</code></a>.</p>
+
+<h2 id="1-from-a-test-failure-to-project-memory">1. From a test failure to project memory</h2>
+
+<p>The Cookbook supplies a fictional project called <code>tidewick</code>. In an early session, <code>make test</code> fails because the tests cannot find their data files. Setting <code>TIDEWICK_DATA_DIR</code> makes them run, leaving a useful workaround for later memory processing.</p>
+
+<p>A later task fixes the underlying cause. The default data path depends on the current working directory, but the test command first enters <code>tests/</code>. Resolving the default path relative to the package fixes the problem; the environment variable remains available as an explicit override.</p>
+
+<p>A permanent note saying “always set the environment variable before testing” would preserve an obsolete requirement. Replacing it with “just run the tests” would lose the explanation of earlier failures.</p>
+
+<p>The workaround can be stored together with its cause and evidence. These fields are an illustrative schema for the example:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml">topic<span class="p">:</span><span class="w"> </span>tidewick-test-data-path<span class="w">
+</span><span class="w"></span>current_behavior<span class="p">:</span><span class="w"> </span>Resolve<span class="w"> </span>the<span class="w"> </span>default<span class="w"> </span>data<span class="w"> </span>path<span class="w"> </span>relative<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>package<span class="w">
+</span><span class="w"></span>historical_workaround<span class="p">:</span><span class="w"> </span>Set<span class="w"> </span>TIDEWICK_DATA_DIR<span class="w"> </span>for<span class="w"> </span>the<span class="w"> </span>earlier<span class="w"> </span>implementation<span class="w">
+</span><span class="w"></span>cause<span class="p">:</span><span class="w"> </span>make<span class="w"> </span>test<span class="w"> </span>enters<span class="w"> </span>tests/;<span class="w"> </span>the<span class="w"> </span>old<span class="w"> </span>default<span class="w"> </span>used<span class="w"> </span>cwd/data<span class="w">
+</span><span class="w"></span>evidence<span class="p">:</span><span class="w">
+</span><span class="w">  </span>-<span class="w"> </span><span class="m">02</span>-run-the-tests.txt<span class="w">
+</span><span class="w">  </span>-<span class="w"> </span><span class="m">06</span>-ci-data-dir.txt<span class="w">
+</span><span class="w"></span>status<span class="p">:</span><span class="w"> </span>verified-in-example-transcripts</code></pre></td></tr></table>
+</div>
+</div>
+<p>The <code>evidence</code> field points back to session records. When the implementation changes again, those records help identify which claim needs updating.</p>
+
+<h3 id="four-memory-layers">Four memory layers</h3>
+
+<p>The article distinguishes <strong>transcripts, memory notes, memory representations, and injected context</strong>: recorded experience, extracted observations, organized knowledge, and a small amount loaded directly into each session. <a href="https://www.anthropic.com/research/components-of-agent-memory">Source</a></p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/memory-hierarchy.webp" alt="Anthropic’s four memory layers, with Dreaming organizing and revising information across them" /></p>
+
+<p>Image: <a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>, Monika Tuchowska.</p>
+
+<p>The testing example distributes information across them as follows:</p>
+
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it holds</th>
+<th>How the next session uses it</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Transcript</td>
+<td>Commands, errors, edits, and test output</td>
+<td>Check the evidence</td>
+</tr>
+
+<tr>
+<td>Memory note</td>
+<td>Cause, workaround, and subsequent fix</td>
+<td>Understand the known issue quickly</td>
+</tr>
+
+<tr>
+<td>Organized representation</td>
+<td>Links among testing, configuration, and release history</td>
+<td>Find related knowledge</td>
+</tr>
+
+<tr>
+<td>Injected context</td>
+<td>A short pointer to the testing page</td>
+<td>Know where to begin</td>
+</tr>
+</tbody>
+</table>
+
+<p>These records live outside the model and are read by later sessions. Dreaming updates stored knowledge without changing model weights; conversation compaction supports the task currently in progress.</p>
+
+<h2 id="2-selecting-experience">2. Selecting experience</h2>
+
+<p>An execution log needs detail. A durable note needs selection. Temporary paths, repeated errors, and intermediate guesses may all appear in the log; future work may need only the cause, the working command, and the conditions under which it applies.</p>
+
+<p>The official <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/prompts/analyzer_system.md">Analyzer prompt</a> requires reading the full transcript and related memories, then checking claims against tool results. Intermediate guesses and verified procedures need separate records.</p>
+
+<p>There are three kinds of material to handle:</p>
+
+<ul>
+<li><strong>Verified experience:</strong> an action worked, with evidence and a known scope.</li>
+<li><strong>Unconfirmed interpretation:</strong> plausible but still missing decisive evidence; keep its uncertainty visible.</li>
+<li><strong>Temporary task state:</strong> a transient filename or screen observation; retain it long-term only when it has a future use.</li>
+</ul>
+
+<p>Successful test commands and data-loading procedures belong in memory too. Later tasks usually need a working procedure first, then failure records if something goes wrong.</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/memory-selection.webp" alt="Different memory-file distributions from two Pokémon agent runs in the original article" /></p>
+
+<p>Image: <a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>. These independent runs produced very different file distributions. File count was one of several differences between the runs.</p>
+
+<p>In <code>tidewick</code>, repeated <code>FileNotFoundError</code> messages can share one record explaining the path problem. That explanation also gives a later session somewhere to start when a similar failure appears.</p>
+
+<h2 id="3-revising-old-experience-with-dreaming">3. Revising old experience with Dreaming</h2>
+
+<p>Dreaming runs after execution. It reads completed sessions alongside existing memories, checks conclusions, consolidates duplicates, and updates stale procedures.</p>
+
+<p>An individual transcript may omit relevant background. The Analyzer therefore keeps existing claims that this transcript simply does not mention. It revises explicit contradictions and marks unresolved claims for later checking.</p>
+
+<p>The earlier environment-variable workaround in <code>tidewick</code> worked for the old implementation. Its history can remain in memory while the repaired behavior becomes the current procedure.</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text">Existing memory: tests need an explicit data directory
+    ↓ Check the earlier transcript
+The workaround was effective at that time
+    ↓ Read the later fix and test results
+The default is repaired; the variable is now an optional override
+    ↓
+Retain the evidence and prioritize the current procedure</code></pre></td></tr></table>
+</div>
+</div>
+<p><img src="/img/posts/anthropic-agent-memory-components/memory-correction.webp" alt="An example from the original article showing how correcting a memory changes the agent’s subsequent route" /></p>
+
+<p>Image: <a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>. The trajectories compare actions taken with the mistaken memory and after its correction.</p>
+
+<p>Verification involves user statements, model guesses, and tool output. A final message saying “fixed” without a corresponding test result still leaves the claim unverified.</p>
+
+<h2 id="4-organizing-notes-into-a-wiki">4. Organizing notes into a wiki</h2>
+
+<p>A few pages can be read directly. Over a long project, the same issue appears across testing, configuration, releases, and architecture discussions. A date-ordered archive leaves each new session to reconstruct those relationships.</p>
+
+<p>The Cookbook’s Organizer runs after analysis. It consolidates overlapping material, preserves provenance and history, repairs links, and maintains <code>_index.md</code>. An illustrative layout is:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text">memory/
+├── _index.md                Topics and entry points
+├── testing.md               Commands, constraints, known failures
+├── configuration.md         Data paths and overrides
+├── release-history.md       When behavior changed
+└── architecture.md          Module relationships and design reasons</code></pre></td></tr></table>
+</div>
+</div>
+<p>Each page has a distinct purpose. A test failure leads to <code>testing.md</code>; understanding path behavior leads to <code>configuration.md</code>; verifying the conclusion leads back to the original session.</p>
+
+<h3 id="keeping-source-search-available">Keeping source search available</h3>
+
+<p>An organized representation can retain relationships already established across documents. Source search can recover details that have not been organized, or check conditions omitted from a summary.</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/wiki-and-search.webp" alt="The original article’s evaluation of a wiki, source search, and their combination" /></p>
+
+<p>Image: <a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>. The vertical axis measures graded criteria met; the horizontal axis is wiki-generation budget, not measured spend. The results concern a particular corpus and question set.</p>
+
+<p>A query can start with an organized page and search the originals for missing details. Configuration values and contractual terms are particularly prone to losing qualifications in a summary.</p>
+
+<p>A wiki requires maintenance. Duplicate pages can give conflicting answers to the same question, while broken links interrupt a lookup. Growing collections need continued consolidation and index repair.</p>
+
+<h2 id="5-loading-memory-through-a-short-index">5. Loading memory through a short index</h2>
+
+<p>Loading every memory at startup brings an increasing amount of irrelevant history into each task. The Cookbook instead uses <code>_index.md</code> as an entry point.</p>
+
+<p>A short injected index could look like this:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-markdown" data-lang="markdown"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-markdown" data-lang="markdown"><span class="gh"># Project memory
+</span><span class="gh"></span>
+<span class="k">-</span> Testing and data-path failures: testing.md
+<span class="k">-</span> Configuration and environment overrides: configuration.md
+<span class="k">-</span> Changes that supersede earlier behavior: release-history.md
+
+Check the linked page before applying a version-sensitive rule.</code></pre></td></tr></table>
+</div>
+</div>
+<p>This example index lists topics and entry points. Commands, evidence, and historical details stay on the linked pages. A new session reads the index and opens the files relevant to its task.</p>
+
+<p>Project facts and operating instructions can be stored separately. The default path behavior belongs in configuration documentation; the requirement to test configuration changes belongs in the workflow. Unverified claims stay in pending notes rather than becoming automatically loaded instructions.</p>
+
+<h2 id="6-the-cookbook-workflow">6. The Cookbook workflow</h2>
+
+<p>In the official <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/CMA_dreaming_with_a_dynamic_workflow.ipynb">Notebook</a>, a Lead schedules the work, Analyzers process individual sessions, and an Organizer consolidates the results.</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/dreaming-workflow.png" alt="The official Dreaming workflow: a lead schedules transcript analyzers, followed by one organizer" /></p>
+
+<p>Image: <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/dreaming_flow.png">Anthropic Claude Cookbooks</a>, <a href="/downloads/anthropic-agent-memory-components/LICENSE-Anthropic-Cookbooks.txt">MIT License</a>.</p>
+
+<h3 id="lead-arrange-execution-and-report">Lead: arrange execution and report</h3>
+
+<p>The Lead creates and starts the dynamic workflow. It does not read individual transcripts or edit memories directly. This keeps scheduling separate from content processing.</p>
+
+<h3 id="analyzer-verify-one-session-at-a-time">Analyzer: verify one session at a time</h3>
+
+<p>Each Analyzer handles one transcript:</p>
+
+<ol>
+<li>Read the full session, including tool results.</li>
+<li>Find and read the related memories.</li>
+<li>Check claims and enrich them with commands, identifiers, conditions, and outcomes.</li>
+<li>Make targeted edits, then read back the result.</li>
+</ol>
+
+<p>Analyzers can run concurrently. They should avoid renaming or merging pages that other analyzers may still use. Link related topics first; defer structural consolidation.</p>
+
+<h3 id="organizer-consolidate-after-analysis-finishes">Organizer: consolidate after analysis finishes</h3>
+
+<p>The Organizer runs once after all analyzers finish. It handles duplication, naming, links, and the index. Conflicting records remain marked as unresolved until evidence can settle them.</p>
+
+<p>Without move or delete tools, the Organizer copies the content to its destination, reads it back, and leaves a relocation pointer in the old file.</p>
+
+<p>The stages can be expressed in pseudocode:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-python" data-lang="python"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-python" data-lang="python"><span class="n">transcripts</span> <span class="o">=</span> <span class="n">export_completed_sessions</span><span class="p">(</span><span class="n">include_tool_results</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+<span class="n">candidate_memory</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">current_memory</span><span class="p">)</span>
+
+<span class="n">parallel_analyze</span><span class="p">(</span><span class="n">transcripts</span><span class="p">,</span> <span class="n">candidate_memory</span><span class="p">)</span>
+<span class="n">organize_after_all_analyzers</span><span class="p">(</span><span class="n">candidate_memory</span><span class="p">)</span>
+
+<span class="n">check_processed_sessions</span><span class="p">()</span>
+<span class="n">inspect_changes</span><span class="p">(</span><span class="n">candidate_memory</span><span class="p">)</span>
+<span class="n">publish_memory_version</span><span class="p">(</span><span class="n">candidate_memory</span><span class="p">)</span></code></pre></td></tr></table>
+</div>
+</div>
+<p>This pseudocode adds a candidate snapshot and a review step. The Cookbook supports updating an existing store directly; a separate publication step can provide review and rollback.</p>
+
+<h3 id="checking-the-processed-sessions">Checking the processed sessions</h3>
+
+<p>The Notebook uses <code>report_run</code> to inspect execution threads and processing counts, checking whether the assigned transcripts were analyzed.</p>
+
+<p>Fresh sessions can then test whether the resulting files are discoverable and whether their procedures apply.</p>
+
+<h2 id="7-concurrent-writes-and-lost-updates">7. Concurrent writes and lost updates</h2>
+
+<p>Two analyzers read the same version of <code>testing.md</code>. One adds the data-path fix; the other adds the slow-test flag. If the second writer saves a complete document based on its stale copy, the first addition disappears.</p>
+
+<p>Both writers edited a stale copy. Preventing the lost update requires a write protocol or storage-level version checks.</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/contract-writes.webp" alt="The original article contrasts a shared writable page with separate ownership of contract pages" /></p>
+
+<p>Image: <a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>. This contract task compares a shared page with a single writer per contract page.</p>
+
+<p>The Cookbook reduces collisions through rereading before edits, targeted changes, readback, and delayed consolidation. Stronger consistency needs storage support.</p>
+
+<p>Production options include:</p>
+
+<ul>
+<li>One writer per page, with other agents submitting proposed changes.</li>
+<li>Version checks that force a reread and merge after a concurrent update.</li>
+<li>Isolated candidate snapshots followed by validated publication.</li>
+<li>Change histories that support comparison and rollback.</li>
+</ul>
+
+<p>Page ownership can work at low concurrency. Frequent overlapping updates benefit from version checks and conflict merging.</p>
+
+<h2 id="8-testing-memory-in-subsequent-tasks">8. Testing memory in subsequent tasks</h2>
+
+<p>An agent can retrieve a relevant file and still apply a rule from the wrong version. Tests therefore need to cover the process from writing through use in later tasks.</p>
+
+<p>For <code>tidewick</code>, possible tests include:</p>
+
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected behavior</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Run tests in a fresh session</td>
+<td>Find the known entry point without repeating the investigation</td>
+</tr>
+
+<tr>
+<td>Supply an earlier code version</td>
+<td>Recognize when the old workaround still applies</td>
+</tr>
+
+<tr>
+<td>Supply the repaired implementation</td>
+<td>Stop treating that workaround as mandatory</td>
+</tr>
+
+<tr>
+<td>Supply only inconclusive intermediate logs</td>
+<td>Preserve uncertainty</td>
+</tr>
+
+<tr>
+<td>Update one topic concurrently</td>
+<td>Retain both changes or surface a conflict</td>
+</tr>
+
+<tr>
+<td>Ask the reader to justify a conclusion</td>
+<td>Follow the evidence beyond the summary</td>
+</tr>
+</tbody>
+</table>
+
+<p>These tests are proposed here and were not run for this post.</p>
+
+<p>Consolidation frequency affects both cost and freshness. New session volume, project changes, and failed lookups can guide scheduling, avoiding repeated processing of unchanged material while keeping frequently used knowledge current.</p>
+
+<p>The Cookbook restricts processing tools and network access. Later agents mount the memory store read-only, and embedded transcript instructions are treated as source text. Read-only access prevents file changes; incorrect claims and injected instructions still need checking during consolidation and publication.</p>
+
+<p>As project code changes, its memory needs maintenance too. Sources, applicable versions, and change histories make stale rules easier to locate and update.</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+<li><a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic: The components of agent memory</a></li>
+<li><a href="https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow">Official Cookbook: Dreaming with a dynamic workflow</a></li>
+<li><a href="https://github.com/anthropics/claude-cookbooks/tree/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents">Pinned Notebook and companion implementation</a></li>
+<li><a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/prompts/analyzer_system.md">Analyzer prompt</a> / <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/prompts/organizer_system.md">Organizer prompt</a></li>
+</ul>
+
+<p>Related: <a href="/en/post/langchain-agent-builder-memory-system/">LangChain Agent Builder Memory</a> · <a href="/en/post/cs329z-agent-memory-architectures/">Agent Memory Architectures</a> · <a href="/en/post/memvid-memory-architecture/">Memvid Memory Architecture</a></p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content">zhengxz</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-11-23
+        
+    </span>
+  </p>
+  
+  
+</div>
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="/en/tags/agent-memory/">Agent Memory</a>
+          <a href="/en/tags/dreaming/">Dreaming</a>
+          <a href="/en/tags/context-engineering/">Context Engineering</a>
+          <a href="/en/tags/memory-consolidation/">Memory Consolidation</a>
+          <a href="/en/tags/anthropic/">Anthropic</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="/en/post/loop-engineering/">
+            <span class="next-text nav-default">Harness, Loop and Graph Engineering</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+  <a href="https://alexzheng13.github.io/en/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - 
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy; 
+    2019 - 
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>zhengxz</span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="/js/main.min.6388abde34e31667698edd963050a5a5d32866b5dbe6b270a37d5bee36bc8beb.js"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

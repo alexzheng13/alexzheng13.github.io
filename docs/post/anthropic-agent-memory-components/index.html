@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>Anthropic 的 Agent 记忆与 Dreaming - Blowing in the wind</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bobo-color-theme");
+      theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }());
+</script>
+
+<meta id="theme-color-meta" name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="zhengxz" /><meta name="description" content="Anthropic 如何用 Dreaming 整理 Agent 的历史会话，以及四层记忆、经验纠错、Wiki、上下文加载和并发写入的实现。" /><meta name="keywords" content="Hugo, theme, even" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.59.1 with theme even" />
+
+
+<link rel="canonical" href="https://alexzheng13.github.io/post/anthropic-agent-memory-components/" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-memory-components/">
+<meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-memory-components/">
+<meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
+
+<meta property="og:title" content="Anthropic 的 Agent 记忆与 Dreaming" />
+<meta property="og:description" content="Anthropic 如何用 Dreaming 整理 Agent 的历史会话，以及四层记忆、经验纠错、Wiki、上下文加载和并发写入的实现。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://alexzheng13.github.io/post/anthropic-agent-memory-components/" />
+<meta property="article:published_time" content="2026-11-06T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-11-23T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta itemprop="name" content="Anthropic 的 Agent 记忆与 Dreaming">
+<meta itemprop="description" content="Anthropic 如何用 Dreaming 整理 Agent 的历史会话，以及四层记忆、经验纠错、Wiki、上下文加载和并发写入的实现。">
+
+
+<meta itemprop="datePublished" content="2026-11-06T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2026-11-23T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="4364">
+
+
+
+<meta itemprop="keywords" content="Agent Memory,Dreaming,Context Engineering,Memory Consolidation,Anthropic," />
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Anthropic 的 Agent 记忆与 Dreaming"/>
+<meta name="twitter:description" content="Anthropic 如何用 Dreaming 整理 Agent 的历史会话，以及四层记忆、经验纠错、Wiki、上下文加载和并发写入的实现。"/>
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/about/" class="logo">Bobo</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="/post/">
+        <li class="mobile-menu-item">Blog</li>
+      </a><a href="/categories/">
+        <li class="mobile-menu-item">分类</li>
+      </a><a href="/about/">
+        <li class="mobile-menu-item">关于我</li>
+      </a>
+  </ul>
+
+  
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/post/anthropic-agent-memory-components/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/en/post/anthropic-agent-memory-components/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="mobile-theme-toggle">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+  </div>
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="/about/" class="logo">Bobo</a>
+</div>
+
+
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/post/anthropic-agent-memory-components/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/en/post/anthropic-agent-memory-components/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="/post/">Blog</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/categories/">分类</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/about/">关于我</a>
+      </li>
+    <li class="menu-item theme-toggle-item">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+    </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">Anthropic 的 Agent 记忆与 Dreaming</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-11-06 </span>
+        <div class="post-category">
+            <a href="/categories/ai-agents/"> AI Agents </a>
+            </div>
+          <span class="more-meta"> 约 4364 字 </span>
+          <span class="more-meta"> 预计阅读 9 分钟 </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-从测试失败到项目记忆">1. 从测试失败到项目记忆</a>
+<ul>
+<li><a href="#四层记忆">四层记忆</a></li>
+</ul></li>
+<li><a href="#2-筛选经验">2. 筛选经验</a></li>
+<li><a href="#3-dreaming-回看会话-修正旧经验">3. Dreaming：回看会话，修正旧经验</a></li>
+<li><a href="#4-把零散笔记组织成-wiki">4. 把零散笔记组织成 Wiki</a>
+<ul>
+<li><a href="#保留原文搜索">保留原文搜索</a></li>
+</ul></li>
+<li><a href="#5-用短索引加载记忆">5. 用短索引加载记忆</a></li>
+<li><a href="#6-cookbook-的执行流程">6. Cookbook 的执行流程</a>
+<ul>
+<li><a href="#lead-安排流程并报告执行情况">Lead：安排流程并报告执行情况</a></li>
+<li><a href="#analyzer-每个会话分别核验">Analyzer：每个会话分别核验</a></li>
+<li><a href="#organizer-所有分析完成后再整理">Organizer：所有分析完成后再整理</a></li>
+<li><a href="#核对处理结果">核对处理结果</a></li>
+</ul></li>
+<li><a href="#7-并发写入与覆盖">7. 并发写入与覆盖</a></li>
+<li><a href="#8-测试记忆的实际效果">8. 测试记忆的实际效果</a></li>
+<li><a href="#参考资料">参考资料</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <p>一个测试命令原本需要设置环境变量，代码修复后已经不用了。Agent 如果还按旧记忆操作，就会继续给项目加上这个多余的步骤。这种问题在跨会话工作中很常见：经验留下来了，适用条件却丢了。</p>
+
+<p>Anthropic 在 <a href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a> 中把记忆拆成几层，再通过 Dreaming 回看历史会话，修正和整理已有知识。配套 Cookbook 展示了这个后台流程怎样运行。</p>
+
+<p>原文发表于 <strong>2026 年 11 月 6 日</strong>。配套资料：<a href="https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow">Dreaming Cookbook</a>；源码：<a href="https://github.com/anthropics/claude-cookbooks/tree/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents">claude-cookbooks，commit <code>8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3</code></a>。</p>
+
+<h2 id="1-从测试失败到项目记忆">1. 从测试失败到项目记忆</h2>
+
+<p>Cookbook 提供了一个虚构项目 <code>tidewick</code>。在早期会话中，Agent 执行 <code>make test</code> 时找不到数据文件；设置 <code>TIDEWICK_DATA_DIR</code> 后，测试恢复正常。这给后续记忆整理留下了一条可用的处理经验。</p>
+
+<p>之后，另一次任务修复了真正的原因：默认数据路径依赖当前工作目录，而测试命令会先进入 <code>tests/</code>。代码改为按包的位置寻找数据，测试便不再需要这个临时设置；环境变量仍可用于显式覆盖路径。</p>
+
+<p>如果记忆只留下“测试前必须设置环境变量”，Agent 以后就会一直沿用已经过期的办法。如果只保存最新一句“直接运行测试”，又解释不了旧版本为什么失败。</p>
+
+<p>这条记忆可以整理成下面的形式，连同原因和证据一起保存。字段是按案例拟定的：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml">topic<span class="p">:</span><span class="w"> </span>tidewick-test-data-path<span class="w">
+</span><span class="w"></span>current_behavior<span class="p">:</span><span class="w"> </span>默认数据路径按包位置解析；环境变量可以覆盖它<span class="w">
+</span><span class="w"></span>historical_workaround<span class="p">:</span><span class="w"> </span>旧实现需要显式设置<span class="w"> </span>TIDEWICK_DATA_DIR<span class="w">
+</span><span class="w"></span>cause<span class="p">:</span><span class="w"> </span>make<span class="w"> </span>test<span class="w"> </span>进入<span class="w"> </span>tests/，旧默认值却使用<span class="w"> </span>cwd/data<span class="w">
+</span><span class="w"></span>evidence<span class="p">:</span><span class="w">
+</span><span class="w">  </span>-<span class="w"> </span><span class="m">02</span>-run-the-tests.txt<span class="w">
+</span><span class="w">  </span>-<span class="w"> </span><span class="m">06</span>-ci-data-dir.txt<span class="w">
+</span><span class="w"></span>status<span class="p">:</span><span class="w"> </span>verified-in-example-transcripts</code></pre></td></tr></table>
+</div>
+</div>
+<p><code>evidence</code> 指向实际的会话记录。以后实现再变，可以沿着这些记录检查旧结论，确定需要更新的内容。</p>
+
+<h3 id="四层记忆">四层记忆</h3>
+
+<p>原文把跨会话记忆分成四层：<strong>Transcripts、Memory notes、Memory representations 和 Injected context</strong>。它们对应原始经历、提炼笔记、组织后的知识，以及每次会话直接拿到的少量上下文。<a href="https://www.anthropic.com/research/components-of-agent-memory">原文</a></p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/memory-hierarchy.webp" alt="Anthropic 的四层记忆结构：会话日志、记忆笔记、组织后的记忆与注入上下文，Dreaming 可以整理不同层次" /></p>
+
+<p>图源：<a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>，Monika Tuchowska。</p>
+
+<p>测试案例里的信息会分别落在这些位置：</p>
+
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>在测试案例中保存什么</th>
+<th>下次怎样使用</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>会话日志</td>
+<td>命令、报错、代码修改与测试输出</td>
+<td>有疑问时回查证据</td>
+</tr>
+
+<tr>
+<td>记忆笔记</td>
+<td>路径错误的原因、临时办法与后续修复</td>
+<td>快速理解已知问题</td>
+</tr>
+
+<tr>
+<td>组织后的记忆</td>
+<td>测试入口、配置说明、发布历史之间的链接</td>
+<td>从当前问题找到相关知识</td>
+</tr>
+
+<tr>
+<td>注入上下文</td>
+<td>“测试与数据路径见 testing.md”</td>
+<td>让新会话知道从哪里开始</td>
+</tr>
+</tbody>
+</table>
+
+<p>这些内容保存在模型外部，供后续会话读取。Dreaming 更新的是文件中的知识，不涉及模型权重；当前会话的上下文压缩则服务于正在执行的任务。</p>
+
+<h2 id="2-筛选经验">2. 筛选经验</h2>
+
+<p>完整日志应该保留足够的执行细节，长期笔记却不适合照抄日志。比如一条测试失败记录里，临时目录、重复报错和中间猜测很多；以后真正需要的，可能只有失败原因、可用命令和适用范围。</p>
+
+<p>官方 <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/prompts/analyzer_system.md">Analyzer 提示词</a> 要求完整阅读分配到的 transcript，再检查相关记忆，对照工具结果核验已有说法。中间的推测和最后验证成功的办法，需要分开记录。</p>
+
+<p>整理时有三类内容：</p>
+
+<ul>
+<li><strong>已验证的经验</strong>：命令执行成功、修复后测试通过，且能说明适用条件。</li>
+<li><strong>仍需确认的判断</strong>：有迹象支持，但缺少执行结果；保留为待验证项，避免以后当成确定规则。</li>
+<li><strong>仅属于当次任务的状态</strong>：一次临时文件名、刚刚看到的页面内容。只有未来确实需要时，才提升为长期知识。</li>
+</ul>
+
+<p>测试入口、数据加载方式等成功经验，也应该留下。后续任务通常需要先知道怎么做，遇到问题后才会查失败记录。</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/memory-selection.webp" alt="原文中两次 Pokémon 运行形成的不同记忆文件分布" /></p>
+
+<p>图源：<a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>。两组独立运行留下的文件分布差异很大，反映了不同的记录策略；文件数量并不是这组实验中唯一的变量。</p>
+
+<p>在 <code>tidewick</code> 里，多次 <code>FileNotFoundError</code> 可以合并到同一条路径问题记录。原因写清楚了，后续遇到类似报错也能接着排查。</p>
+
+<h2 id="3-dreaming-回看会话-修正旧经验">3. Dreaming：回看会话，修正旧经验</h2>
+
+<p>Dreaming 在任务结束后运行。它读取已完成的会话和现有记忆，核对结论，处理重复内容，更新已经过期的做法。</p>
+
+<p>Analyzer 读到的单段日志未必包含全部背景。已有记忆可能来自另一段会话，因此它不会仅凭“这里没提到”就删除旧结论。遇到明确矛盾时再修正，证据暂时不足的就标注为待确认。</p>
+
+<p><code>tidewick</code> 的环境变量办法在旧实现中确实有效。整理后的记录应当保留这段历史，同时把修复后的行为放在当前做法中。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text">旧记忆：运行测试需要设置数据目录
+    ↓ 回查早期日志
+确认：当时确实能解决问题
+    ↓ 阅读后续修复与测试结果
+更新：默认路径已修复，环境变量变为可选覆盖
+    ↓
+保留历史依据，下一次优先读取当前做法</code></pre></td></tr></table>
+</div>
+</div>
+<p><img src="/img/posts/anthropic-agent-memory-components/memory-correction.webp" alt="原文展示错误记忆与经过纠正的记忆如何影响 Pokémon Agent 的后续行动" /></p>
+
+<p>图源：<a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>。两条轨迹对比了沿用错误记忆与纠正记忆后的行动。</p>
+
+<p>核验时会读到用户陈述、模型推测和工具输出。如果 Agent 最后写了“问题解决”，但没有对应的测试结果，这条记录仍然缺少验证依据。</p>
+
+<h2 id="4-把零散笔记组织成-wiki">4. 把零散笔记组织成 Wiki</h2>
+
+<p>当记忆只有几页时，逐页阅读就够了。项目持续推进后，同一个问题会散落在测试、配置、发布和架构说明中。只按会话日期保存，新会话仍需要自己重新拼接关系。</p>
+
+<p>Cookbook 的 Organizer 会在分析完成后统一整理文件：合并重叠内容、保留来源与历史、修复链接，并维护 <code>_index.md</code>。文件的用途可以这样划分：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text">memory/
+├── _index.md                入口：主题与链接
+├── testing.md               测试命令、约束、常见失败
+├── configuration.md         数据路径与覆盖方式
+├── release-history.md       行为何时发生变化
+└── architecture.md          模块关系与设计理由</code></pre></td></tr></table>
+</div>
+</div>
+<p>按这个示意目录，遇到测试问题先读 <code>testing.md</code>，需要解释路径行为时跳到 <code>configuration.md</code>，核对历史时再回到原始会话。</p>
+
+<h3 id="保留原文搜索">保留原文搜索</h3>
+
+<p>整理后的知识适合保存已经建立的关系：某项设计为何采用、哪个配置会影响哪些行为。源材料搜索则可以补回尚未整理的细节，或核对摘要中被省略的条件。</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/wiki-and-search.webp" alt="原文的 Wiki 与搜索组合实验：随整理预算变化的评分标准覆盖情况" /></p>
+
+<p>图源：<a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>。纵轴是满足的评分标准比例，横轴是 Wiki 生成预算；这些结果属于特定语料和题集，图中也注明预算并非实测花费。</p>
+
+<p>实际查询可以先读整理好的页面，再搜索原文补充细节。配置值和合同措辞容易在摘要中丢失限定条件，需要回到出处核对。</p>
+
+<p>Wiki 也需要维护。重复页面会让同一问题出现多个答案，失效链接会中断查找。页面和链接越积越多时，还得继续合并内容、修复索引。</p>
+
+<h2 id="5-用短索引加载记忆">5. 用短索引加载记忆</h2>
+
+<p>有了长期记忆，并不意味着每次启动都要加载全部文件。项目历史越长，这样做越容易把无关内容带进当前任务。</p>
+
+<p>Cookbook 把 <code>_index.md</code> 作为入口。一个适合注入的索引可以很短：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-markdown" data-lang="markdown"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-markdown" data-lang="markdown"><span class="gh"># Project memory
+</span><span class="gh"></span>
+<span class="k">-</span> Testing and data-path failures: testing.md
+<span class="k">-</span> Configuration and environment overrides: configuration.md
+<span class="k">-</span> Changes that supersede earlier behavior: release-history.md
+
+Check the linked page before applying a version-sensitive rule.</code></pre></td></tr></table>
+</div>
+</div>
+<p>这个索引示例只列主题和入口，具体命令、证据和历史留在主题页里。新会话先读索引，再根据任务打开相关文件。</p>
+
+<p>项目事实与工作要求也可以分开存放。“默认路径按包位置解析”放在配置说明中；“修改配置后运行测试”写进工作流程。尚未核验的推断留在待确认记录里，避免被自动加载成每次都要执行的规则。</p>
+
+<h2 id="6-cookbook-的执行流程">6. Cookbook 的执行流程</h2>
+
+<p>官方 <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/CMA_dreaming_with_a_dynamic_workflow.ipynb">Notebook</a> 由 Lead 安排流程，多个 Analyzer 分别处理会话，最后交给 Organizer 统一整理。</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/dreaming-workflow.png" alt="官方 Cookbook 的 Dreaming 工作流：Lead 建立流程，Analyzer 分析会话，Organizer 统一整理记忆" /></p>
+
+<p>图源：<a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/dreaming_flow.png">Anthropic Claude Cookbooks</a>，<a href="/downloads/anthropic-agent-memory-components/LICENSE-Anthropic-Cookbooks.txt">MIT License</a>。</p>
+
+<h3 id="lead-安排流程并报告执行情况">Lead：安排流程并报告执行情况</h3>
+
+<p>Lead 创建并启动动态工作流。它不负责逐篇阅读 transcript 或直接编辑记忆，以免调度与内容处理都挤在同一个上下文里。</p>
+
+<h3 id="analyzer-每个会话分别核验">Analyzer：每个会话分别核验</h3>
+
+<p>每个 Analyzer 负责一个 transcript，主要做四件事：</p>
+
+<ol>
+<li>读完整段会话，包括工具输出。</li>
+<li>搜索并完整阅读相关记忆。</li>
+<li>检查已有结论，补充命令、标识符、适用条件与执行结果。</li>
+<li>做有针对性的编辑，再读取文件确认写入结果。</li>
+</ol>
+
+<p>这个阶段可以并行，但 Analyzer 不应随意重命名或合并其他任务仍在使用的页面。重叠主题先建立联系，整体结构留到下一阶段处理。</p>
+
+<h3 id="organizer-所有分析完成后再整理">Organizer：所有分析完成后再整理</h3>
+
+<p>Organizer 在所有 Analyzer 完成后运行一次，处理跨文件重复、命名、链接和索引。两条记录互相矛盾且无法确认时，会把冲突留下来等待后续证据。</p>
+
+<p>没有删除或移动工具时，Organizer 会先把内容完整写到新位置，读取确认后，再在旧文件留下迁移说明。</p>
+
+<p>整个过程可以用下面的伪代码表示：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-python" data-lang="python"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-python" data-lang="python"><span class="n">transcripts</span> <span class="o">=</span> <span class="n">export_completed_sessions</span><span class="p">(</span><span class="n">include_tool_results</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+<span class="n">candidate_memory</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">current_memory</span><span class="p">)</span>
+
+<span class="n">parallel_analyze</span><span class="p">(</span><span class="n">transcripts</span><span class="p">,</span> <span class="n">candidate_memory</span><span class="p">)</span>
+<span class="n">organize_after_all_analyzers</span><span class="p">(</span><span class="n">candidate_memory</span><span class="p">)</span>
+
+<span class="n">check_processed_sessions</span><span class="p">()</span>
+<span class="n">inspect_changes</span><span class="p">(</span><span class="n">candidate_memory</span><span class="p">)</span>
+<span class="n">publish_memory_version</span><span class="p">(</span><span class="n">candidate_memory</span><span class="p">)</span></code></pre></td></tr></table>
+</div>
+</div>
+<p>这段伪代码额外加入了候选副本和发布前检查。Cookbook 支持直接更新已有 memory store；如果需要审核和回滚，可以在外面加上这一层。</p>
+
+<h3 id="核对处理结果">核对处理结果</h3>
+
+<p>Notebook 用 <code>report_run</code> 检查实际执行线程与处理数量，确认分配的 transcript 是否都经过分析。</p>
+
+<p>写入完成后，再用新会话测试这些文件是否能被找到、其中的做法是否适用。</p>
+
+<h2 id="7-并发写入与覆盖">7. 并发写入与覆盖</h2>
+
+<p>假设两个 Analyzer 都读到旧版 <code>testing.md</code>。第一个补上数据路径的修复，第二个补上慢测试的开关。如果后写者拿旧内容覆盖整个文件，前一个修改就会消失。</p>
+
+<p>两个写入者都基于旧副本编辑，就可能发生覆盖。这个问题需要明确的写入约定，或者存储层的版本检查。</p>
+
+<p><img src="/img/posts/anthropic-agent-memory-components/contract-writes.webp" alt="原文中的共享页面写入冲突与按合同页面分配写入者的对比" /></p>
+
+<p>图源：<a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic</a>。这组合同任务对比了共享页面和每页单一写入者两种设置。</p>
+
+<p>Cookbook 采用的办法包括编辑前重新读取、缩小编辑范围、写后核对，并把合并工作放到 Analyzer 全部结束之后。这些措施能降低冲突概率，但严格的一致性仍需要存储层支持。</p>
+
+<p>对于生产系统，可以进一步采用：</p>
+
+<ul>
+<li>每页指定唯一写入者，其他任务先提交候选修改。</li>
+<li>写入时检查版本号，版本已变化就重新读取并合并。</li>
+<li>在独立快照中整理，通过校验后一次发布新版本。</li>
+<li>保留变更记录，出现错误时能够比较和回滚。</li>
+</ul>
+
+<p>并发较少时可以按页分工；更新频繁、多个任务经常碰到同一页时，版本检查和冲突合并会更可靠。</p>
+
+<h2 id="8-测试记忆的实际效果">8. 测试记忆的实际效果</h2>
+
+<p>检索到相关文件后，Agent 仍可能拿错版本的规则去执行。因此，测试要从写入一直覆盖到后续任务中的使用。</p>
+
+<p>围绕 <code>tidewick</code> 可以设计这些测试：</p>
+
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>希望观察到的行为</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>换一个全新会话，要求运行测试</td>
+<td>找到测试入口，避免重复排查已知问题</td>
+</tr>
+
+<tr>
+<td>提供旧版本代码</td>
+<td>识别旧环境变量办法仍有适用范围</td>
+</tr>
+
+<tr>
+<td>提供修复后的代码</td>
+<td>不再把临时办法当成必需条件</td>
+</tr>
+
+<tr>
+<td>只给没有结论的中间日志</td>
+<td>不把猜测写成已验证事实</td>
+</tr>
+
+<tr>
+<td>两个任务同时补充同一主题</td>
+<td>两项修改都保留，冲突能够暴露</td>
+</tr>
+
+<tr>
+<td>让会话读取整理后的页面</td>
+<td>能回到证据，而不只重复摘要</td>
+</tr>
+</tbody>
+</table>
+
+<p>这张表是测试设计，未在本文中实际运行。</p>
+
+<p>整理频率会影响成本和更新速度。按新增会话量、项目变更和查询失败安排运行，能少处理一些没有变化的材料，也能及时更新常用知识。</p>
+
+<p>Cookbook 限制了整理角色的工具和网络访问，后续使用记忆的 Agent 则以只读方式挂载 memory store。transcript 里混入的指令也被视为待处理文本。只读挂载可以防止改写文件；内容本身的错误和注入指令，还需要在整理与发布时检查。</p>
+
+<p>项目代码继续变化，记忆也要跟着维护。保留来源、适用版本和变更历史，后续才能找到过期规则并更新它。</p>
+
+<h2 id="参考资料">参考资料</h2>
+
+<ul>
+<li><a href="https://www.anthropic.com/research/components-of-agent-memory">Anthropic：The components of agent memory</a></li>
+<li><a href="https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow">官方 Cookbook：Dreaming with a dynamic workflow</a></li>
+<li><a href="https://github.com/anthropics/claude-cookbooks/tree/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents">固定版本 Notebook 与配套实现</a></li>
+<li><a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/prompts/analyzer_system.md">Analyzer 提示词</a> / <a href="https://github.com/anthropics/claude-cookbooks/blob/8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3/managed_agents/example_data/memory_distill/prompts/organizer_system.md">Organizer 提示词</a></li>
+</ul>
+
+<p>相关：<a href="/post/langchain-agent-builder-memory-system/">LangChain Agent Builder 的记忆系统</a> · <a href="/post/cs329z-agent-memory-architectures/">Agent Memory Architectures</a> · <a href="/post/memvid-memory-architecture/">Memvid 的记忆存储架构</a></p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">文章作者</span>
+    <span class="item-content">zhengxz</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">上次更新</span>
+    <span class="item-content">
+        2026-11-23
+        
+    </span>
+  </p>
+  
+  
+</div>
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="/tags/agent-memory/">Agent Memory</a>
+          <a href="/tags/dreaming/">Dreaming</a>
+          <a href="/tags/context-engineering/">Context Engineering</a>
+          <a href="/tags/memory-consolidation/">Memory Consolidation</a>
+          <a href="/tags/anthropic/">Anthropic</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="/post/loop-engineering/">
+            <span class="next-text nav-default">Harness、Loop 与 Graph Engineering</span>
+            <span class="next-text nav-mobile">下一篇</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+  <a href="https://alexzheng13.github.io/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    主题 - 
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy; 
+    2019 - 
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>zhengxz</span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="/js/main.min.6388abde34e31667698edd963050a5a5d32866b5dbe6b270a37d5bee36bc8beb.js"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

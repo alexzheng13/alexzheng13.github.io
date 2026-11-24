@@ -6,10 +6,21 @@
     <description>Recent content in AI Agents on Blowing in the wind</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 31 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 06 Nov 2026 00:00:00 +0000</lastBuildDate>
     
 	<atom:link href="https://alexzheng13.github.io/categories/ai-agents/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>Anthropic 的 Agent 记忆与 Dreaming</title>
+      <link>https://alexzheng13.github.io/post/anthropic-agent-memory-components/</link>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/post/anthropic-agent-memory-components/</guid>
+      <description>&lt;p&gt;一个测试命令原本需要设置环境变量，代码修复后已经不用了。Agent 如果还按旧记忆操作，就会继续给项目加上这个多余的步骤。这种问题在跨会话工作中很常见：经验留下来了，适用条件却丢了。&lt;/p&gt;
+
+&lt;p&gt;Anthropic 在 &lt;a href=&#34;https://www.anthropic.com/research/components-of-agent-memory&#34;&gt;The components of agent memory&lt;/a&gt; 中把记忆拆成几层，再通过 Dreaming 回看历史会话，修正和整理已有知识。配套 Cookbook 展示了这个后台流程怎样运行。&lt;/p&gt;</description>
+    </item>
     
     <item>
       <title>Harness、Loop 与 Graph Engineering</title>
