@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>把运气变成概率工程 - Blowing in the wind</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bobo-color-theme");
+      theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }());
+</script>
+
+<meta id="theme-color-meta" name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="zhengxz" /><meta name="description" content="从幂律分布、独立试验次数 N、琴生不等式与杠铃策略出发，拆解如何通过低成本、高频、公开的非对称试错把运气变成概率收敛问题。" /><meta name="keywords" content="Hugo, theme, even" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.59.1 with theme even" />
+
+
+<link rel="canonical" href="https://alexzheng13.github.io/post/engineering-luck-asymmetric-bets/" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<meta name="site-language-route" data-language="zh-cn" content="/post/engineering-luck-asymmetric-bets/">
+<meta name="site-language-route" data-language="en" content="/en/post/engineering-luck-asymmetric-bets/">
+<meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
+
+<meta property="og:title" content="把运气变成概率工程" />
+<meta property="og:description" content="从幂律分布、独立试验次数 N、琴生不等式与杠铃策略出发，拆解如何通过低成本、高频、公开的非对称试错把运气变成概率收敛问题。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://alexzheng13.github.io/post/engineering-luck-asymmetric-bets/" />
+<meta property="article:published_time" content="2026-12-15T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-15T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta itemprop="name" content="把运气变成概率工程">
+<meta itemprop="description" content="从幂律分布、独立试验次数 N、琴生不等式与杠铃策略出发，拆解如何通过低成本、高频、公开的非对称试错把运气变成概率收敛问题。">
+
+
+<meta itemprop="datePublished" content="2026-12-15T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2026-12-15T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="3307">
+
+
+
+<meta itemprop="keywords" content="概率思维,非对称收益,杠铃策略,决策框架,长期主义," />
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="把运气变成概率工程"/>
+<meta name="twitter:description" content="从幂律分布、独立试验次数 N、琴生不等式与杠铃策略出发，拆解如何通过低成本、高频、公开的非对称试错把运气变成概率收敛问题。"/>
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/about/" class="logo">Bobo</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="/post/">
+        <li class="mobile-menu-item">Blog</li>
+      </a><a href="/categories/">
+        <li class="mobile-menu-item">分类</li>
+      </a><a href="/about/">
+        <li class="mobile-menu-item">关于我</li>
+      </a>
+  </ul>
+
+  
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/post/engineering-luck-asymmetric-bets/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/en/post/engineering-luck-asymmetric-bets/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="mobile-theme-toggle">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+  </div>
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="/about/" class="logo">Bobo</a>
+</div>
+
+
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/post/engineering-luck-asymmetric-bets/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/en/post/engineering-luck-asymmetric-bets/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="/post/">Blog</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/categories/">分类</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/about/">关于我</a>
+      </li>
+    <li class="menu-item theme-toggle-item">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+    </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">把运气变成概率工程</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-15 </span>
+        <div class="post-category">
+            <a href="/categories/%E7%94%9F%E6%B4%BB%E4%B8%8E%E6%80%9D%E8%80%83/"> 生活与思考 </a>
+            </div>
+          <span class="more-meta"> 约 3307 字 </span>
+          <span class="more-meta"> 预计阅读 7 分钟 </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-多数人在策略上的两个底层误判">1. 多数人在策略上的两个底层误判</a>
+<ul>
+<li><a href="#1-1-把-幂律世界-当成-平均斯坦-来玩">1.1 把“幂律世界”当成“平均斯坦”来玩</a></li>
+<li><a href="#1-2-心理学上对低胜率的本能排斥">1.2 心理学上对低胜率的本能排斥</a></li>
+</ul></li>
+<li><a href="#2-背后的数学与概率机制">2. 背后的数学与概率机制</a>
+<ul>
+<li><a href="#2-1-用独立试验次数-n-覆盖低单次概率-p">2.1 用独立试验次数 $N$ 覆盖低单次概率 $p$</a></li>
+<li><a href="#2-2-收益不对称与做多波动率-convexity">2.2 收益不对称与做多波动率（Convexity）</a></li>
+<li><a href="#2-3-破产零容忍与杠铃策略-barbell-strategy">2.3 破产零容忍与杠铃策略（Barbell Strategy）</a></li>
+</ul></li>
+<li><a href="#3-真实商业案例">3. 真实商业案例</a></li>
+<li><a href="#4-两个普通人的-5-年演化对比">4. 两个普通人的 5 年演化对比</a></li>
+<li><a href="#5-落地的三条检验标准">5. 落地的三条检验标准</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <blockquote>
+<p>不要试图提高自己“单次成功”的概率，而是把行动改造成一个“低成本、高频、公开暴露的非对称赌局系统”——直接接受 90% 以上的失败率，把下行封死，把上行暴露给非线性放大的随机结果。</p>
+</blockquote>
+
+<p>运气不是玄学，也不是性格带来的副产品；在数学上，它由独立试验次数 N、收益函数的凸性（Convexity）以及外部曝光面共同决定。</p>
+
+<h2 id="1-多数人在策略上的两个底层误判">1. 多数人在策略上的两个底层误判</h2>
+
+<p>大多数人在追求外部机会时陷入停滞，根源在于两层系统性的错位。</p>
+
+<h3 id="1-1-把-幂律世界-当成-平均斯坦-来玩">1.1 把“幂律世界”当成“平均斯坦”来玩</h3>
+
+<p>人类的大脑是在正态分布环境中演化出来的（身高、体力、打猎、种田）。在这类环境里，单次收益有严格上限，单次失误可能致命，所以最优策略是追求稳定、拿高分、避免犯错。</p>
+
+<p>但现代互联网、软件、资本、科研与内容分发遵循幂律分布（Pareto / Power Law），没有严格上界。决定一生成就的不是在平均线上稳定拿多少分，而是那 1% 的极端右尾事件。死守“不犯错、稳定及格”，本质上是在用平均斯坦的逻辑去玩极端右尾的游戏。</p>
+
+<h3 id="1-2-心理学上对低胜率的本能排斥">1.2 心理学上对低胜率的本能排斥</h3>
+
+<ul>
+<li><strong>损失厌恶（Prospect Theory, Kahneman &amp; Tversky）</strong>：人们对等量损失的痛苦感，是等量收益满足感的 2 到 2.5 倍。面对“连续 19 次无人问津、第 20 次回报 100 倍”的强正期望游戏，大脑会在第 4 次失败时触发退缩反应，转而退回“每次都有一点确定反馈”的狭窄路径。</li>
+<li><strong>原始部落的社会排斥恐惧</strong>：在远古社会，公开失败 20 次意味着被族群放逐，对应真实的生死风险；而在现代互联网上，公开丢出 20 个失败作品几乎没有客观代价，但杏仁核依然把“无人点赞或被批评”识别为生存威胁。</li>
+</ul>
+
+<p>结果就是，绝大多数人嘴上渴望迎来大机会，行为上却本能回避高概率失败的尝试：不公开、不试错，只追求在单个路径上拿到 90 分的确定性。</p>
+
+<h2 id="2-背后的数学与概率机制">2. 背后的数学与概率机制</h2>
+
+<p>“批量制造运气”的核心依赖三个数学结构。</p>
+
+<h3 id="2-1-用独立试验次数-n-覆盖低单次概率-p">2.1 用独立试验次数 $N$ 覆盖低单次概率 $p$</h3>
+
+<p>假设没有背景、人脉和顶级天赋，单次尝试命中一个“改变命运级机遇”的概率极低，只有 $p = 2\%$。</p>
+
+<ul>
+<li><strong>传统路径</strong>：花 5 年死磕内功，把单次命中概率 $p$ 从 $2\%$ 提到 $5\%$（翻了 2.5 倍），但只出手 $N = 1$ 次，最终命中率依然只有 $5\%$。</li>
+<li><strong>工程路径</strong>：不盲目追求提高单次胜率，而是压低单次成本直到 $c \approx 0$，做 $N$ 次独立（弱相关性）的尝试。至少命中一次的概率为：</li>
+</ul>
+
+<div class="math-display">
+\[
+P(\text{至少命中一次}) = 1 - (1 - p)^N \approx 1 - e^{-Np}
+\]
+</div>
+
+<p>即使单次命中概率依然只有 $p = 2\%$：</p>
+
+<ul>
+<li>当 $N = 50$ 时，$P = 1 - 0.98^{50} \approx 63.6\%$；</li>
+<li>当 $N = 100$ 时，$P = 1 - 0.98^{100} \approx 86.7\%$。</li>
+</ul>
+
+<blockquote>
+<p><strong>关键约束</strong>：这里的 $N$ 必须是彼此独立的有效样本。把同一份简历海投 100 家同质公司，相关性 $\rho \to 1$，有效样本量会退化成 $N&#95;{\text{eff}} \approx 1$，那不是在制造运气，只是在重复同一个样本。</p>
+</blockquote>
+
+<h3 id="2-2-收益不对称与做多波动率-convexity">2.2 收益不对称与做多波动率（Convexity）</h3>
+
+<p>把单次尝试设计成一个非对称结构：失败时最大损失固定且可控（$c$），成功时上行没有封顶（代码、产品、受众、股权、复利式突破），这种收益函数 $f(x)$ 是凸性的。</p>
+
+<p>依据琴生不等式（Jensen&rsquo;s Inequality）：</p>
+
+<div class="math-display">
+\[
+E[f(X)] > f(E[X])
+\]
+</div>
+
+<p>在期权定价（Black-Scholes）中，看涨期权的价值随底层资产波动率 $\sigma$ 单调递增（$\frac{\partial C}{\partial \sigma} &gt; 0$）。这对应两种现实资产结构：</p>
+
+<ul>
+<li><strong>做空波动率（Short Volatility）</strong>：普通人的单点押注（单一主业 + 线性晋升通道）在太平时期拿稳健薪水，一旦行业周期下行、裁员或技术替代来临，损失直接重创整体收入。</li>
+<li><strong>做多波动率（Long Volatility）</strong>：制造运气的人把精力拆成几十个低成本期权，只要外部世界出现剧烈震荡（新工具、新范式、新需求），手中几十张看涨期权里就会有一两张剧烈放大。</li>
+</ul>
+
+<p>重点在于：只要单次最大亏损远低于预期收益，胜率低并不拖累期望：</p>
+
+<div class="math-display">
+\[
+E[\text{收益}] = N \cdot \bigl(p \cdot U - (1 - p) \cdot c\bigr)
+\]
+</div>
+
+<p>当赔率比 $U/c = 1000$ 时，即使胜率 $p$ 只有 $1\%$，单次期望收益依然是 $+9.01c$；而赔率 $1.1:1$ 的“稳健选择”，即使胜率高达 $90\%$，单次期望收益也只有 $+0.89c$，且永远触不到右尾。</p>
+
+<h3 id="2-3-破产零容忍与杠铃策略-barbell-strategy">2.3 破产零容忍与杠铃策略（Barbell Strategy）</h3>
+
+<p>严禁触碰的铁律是：<strong>单次成本 $c$ 必须小到连续失败 50 次也不会触及生存底线</strong>（现金流断裂、精力枯竭或声誉归零），否则真实的复利增长率遵循几何平均（凯利判据），而非算术平均。对应可落地的结构是杠铃策略：</p>
+
+<ul>
+<li><strong>80% 极端稳健</strong>：守住主业现金流与生存底线（做到 75–80 分即可，不把精力耗死在 95 分内卷上）；</li>
+<li><strong>20% 极端激进</strong>：把全部剩余自由精力投入低成本、公开、上行不封顶的独立押注中。</li>
+</ul>
+
+<h2 id="3-真实商业案例">3. 真实商业案例</h2>
+
+<ol>
+<li><strong>Pieter Levels（独立开发者，“12 个月做 12 个产品”）</strong>：没有大厂背书也没有融资，用极其简单甚至粗糙的技术栈开发，把单次上线成本压到“几天时间 + 域名和服务器费用”，累计上线了 70 多个独立产品。结果超过 95% 无人问津，但剩下的约 4 个（Nomad List、Remote OK、PhotoAI、InteriorAI）精准踩中了远程办公与生成式 AI 的浪潮，带来数百万美元年营收。事后看像神来之笔，拉通全局看，只是 $N \approx 70$ 次试错后的右尾捕获。</li>
+<li><strong>亚马逊（Amazon）与贝索斯的“1000 分全垒打”法则</strong>：贝索斯在 2016 年致股东信中专门阐述过这个数学法则：棒球全垒打最多得 4 分，但在商业幂律世界里，一次击中能拿 1000 分。即便出现过 Fire Phone、Auctions 等单笔亏损上亿美元的实验，因为下行可控、试错机制得以保留，单次击中就跑出了 AWS 和 Prime。他写道：“如果有 10% 的概率拿到 100 倍回报，你每次都应该下注。”</li>
+<li><strong>Y Combinator 与个人迷你 VC 化</strong>：顶级风投的秘密不是“眼光精准”。事实上 YC 投出的几千家公司大多数并不成功，少数几家头部公司贡献了 90% 以上的回报。普通人没有资金做风投，但完全可以用自己的业余时间，在自己身上设一个零资金门槛的个人迷你 VC——把每 30–50 小时作为一个“项目”，投进 50 个公开且非对称的独立资产。</li>
+</ol>
+
+<h2 id="4-两个普通人的-5-年演化对比">4. 两个普通人的 5 年演化对比</h2>
+
+<p>设定小 A 和小 B 的起点完全一致：25 岁，普通学历，无背景无人脉，每周工作 5 天，每周有 10 小时可自由支配时间（5 年共 2,500 小时）。</p>
+
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>小 A：线性优等生策略（99% 的普通人）</th>
+<th>小 B：杠铃 + 高频公开期权策略</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>80% 主业精力</td>
+<td>追求极度完美，力求做到 95 分，经常免费加班</td>
+<td>守住 75–80 分安全线，保证现金流与岗位底线</td>
+</tr>
+
+<tr>
+<td>2,500 小时业余分配</td>
+<td>考证、刷课、记笔记、私下精进（产出留在本地磁盘或脑内）</td>
+<td>拆分为 50 个相互独立的轻量单元（每个约 50 小时）：开源工具/插件、行业深度拆解文章、垂直小产品、高质量开源 PR</td>
+</tr>
+
+<tr>
+<td>外部曝光面（Luck Surface）</td>
+<td>仅限直属上司和少数同事（$N&#95;{\text{eff}} \approx 1$）</td>
+<td>全部公开发布至 GitHub / 个人博客 / X / Hacker News / 垂直社区，实现 365 天 24 小时被动连接陌生人</td>
+</tr>
+
+<tr>
+<td>心理体验与失败率</td>
+<td>体面稳定、零公开风险，胜率 &gt; 90%</td>
+<td>前期极反常：约 43 个（86%）石沉大海、无人问津或被吐槽</td>
+</tr>
+
+<tr>
+<td>中等回报机会</td>
+<td>几乎无外部机会</td>
+<td>假设 6 个（12%）引起小范围讨论，带来跨界连接、高薪内推或副业机会</td>
+</tr>
+
+<tr>
+<td>命中“重大跃迁机遇”的概率</td>
+<td>绑定单一晋升路径，5 年内概率 $\approx 5\%$</td>
+<td>即使单次触发重大机遇（核心岗位直聘、现象级工具变现、高潜力合伙）的概率只有 $p = 3\%$，50 次独立尝试的综合概率 $P = 1 - (1 - 0.03)^{50} \approx 78.2\%$</td>
+</tr>
+
+<tr>
+<td>5 年后分布结果</td>
+<td>极窄的正态分布：年薪大概率落在 20–35 万，且暴露于裁员、年龄左尾风险</td>
+<td>保底不低于小 A（主业仍在），但拿到极大跃迁的概率是小 A 的 10 倍以上；哪怕 50 次都没爆，也沉淀了可公开检索的硬核作品集</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="5-落地的三条检验标准">5. 落地的三条检验标准</h2>
+
+<p>把这套逻辑落地到日常执行，关键不是“激励自己”，而是把行动改造成“批量制造期权”的结构，只需对照三条标准：</p>
+
+<ol>
+<li><strong>单次成本封顶</strong>：单次投入时间控制在 2 到 4 周；如果失败一次会伤筋动骨，说明还在赌博，不是在做期权。</li>
+<li><strong>结果公开可索引</strong>：如果输出物没有一个公开 URL，陌生人无法在另一端发现它，投入就只是内部消耗，有效试验次数 $N = 0$。</li>
+<li><strong>收益脱离工时</strong>：作品上线后能够靠平台在睡着后 24 小时持续产生反馈；只有代码、内容、产品、系统这类数字与声誉资产，才具备无上限的右尾收益。</li>
+</ol>
+
+<p>大多数人把一生耗在试图用 5 年时间把那个本就极难改变的 $p$ 从 $2\%$ 提升到 $5\%$；而系统性制造运气的人，只做三件事：把单次成本 $c$ 封死，把独立公开试验次数 $N$ 拉高，再把上行空间 $U$ 打开，剩下的交给大数定律。</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">文章作者</span>
+    <span class="item-content">zhengxz</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">上次更新</span>
+    <span class="item-content">
+        2026-12-15
+        
+    </span>
+  </p>
+  
+  
+</div>
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="/tags/%E6%A6%82%E7%8E%87%E6%80%9D%E7%BB%B4/">概率思维</a>
+          <a href="/tags/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E6%94%B6%E7%9B%8A/">非对称收益</a>
+          <a href="/tags/%E6%9D%A0%E9%93%83%E7%AD%96%E7%95%A5/">杠铃策略</a>
+          <a href="/tags/%E5%86%B3%E7%AD%96%E6%A1%86%E6%9E%B6/">决策框架</a>
+          <a href="/tags/%E9%95%BF%E6%9C%9F%E4%B8%BB%E4%B9%89/">长期主义</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="/post/anthropic-agent-memory-components/">
+            <span class="next-text nav-default">Anthropic 的 Agent 记忆与 Dreaming</span>
+            <span class="next-text nav-mobile">下一篇</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+  <a href="https://alexzheng13.github.io/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    主题 - 
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy; 
+    2019 - 
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>zhengxz</span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="/js/main.min.6388abde34e31667698edd963050a5a5d32866b5dbe6b270a37d5bee36bc8beb.js"></script>
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$','$'], ['\\(','\\)']],
+        }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

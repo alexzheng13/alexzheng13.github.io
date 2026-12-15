@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>Engineering Luck with Asymmetric Bets - Blowing in the wind</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bobo-color-theme");
+      theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }());
+</script>
+
+<meta id="theme-color-meta" name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="zhengxz" /><meta name="description" content="How power-law distributions, independent trial count N, Jensen&#39;s inequality, and the barbell strategy turn luck into a low-cost, high-frequency, public asymmetric system." /><meta name="keywords" content="Hugo, theme, even" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.59.1 with theme even" />
+
+
+<link rel="canonical" href="https://alexzheng13.github.io/en/post/engineering-luck-asymmetric-bets/" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<meta name="site-language-route" data-language="zh-cn" content="/post/engineering-luck-asymmetric-bets/">
+<meta name="site-language-route" data-language="en" content="/en/post/engineering-luck-asymmetric-bets/">
+<meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
+
+<meta property="og:title" content="Engineering Luck with Asymmetric Bets" />
+<meta property="og:description" content="How power-law distributions, independent trial count N, Jensen&#39;s inequality, and the barbell strategy turn luck into a low-cost, high-frequency, public asymmetric system." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://alexzheng13.github.io/en/post/engineering-luck-asymmetric-bets/" />
+<meta property="article:published_time" content="2026-12-15T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-15T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta itemprop="name" content="Engineering Luck with Asymmetric Bets">
+<meta itemprop="description" content="How power-law distributions, independent trial count N, Jensen&#39;s inequality, and the barbell strategy turn luck into a low-cost, high-frequency, public asymmetric system.">
+
+
+<meta itemprop="datePublished" content="2026-12-15T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2026-12-15T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="1538">
+
+
+
+<meta itemprop="keywords" content="Probability,Asymmetric Bets,Barbell Strategy,Decision Making,Convexity," />
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Engineering Luck with Asymmetric Bets"/>
+<meta name="twitter:description" content="How power-law distributions, independent trial count N, Jensen&#39;s inequality, and the barbell strategy turn luck into a low-cost, high-frequency, public asymmetric system."/>
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/en/about/" class="logo">Bobo</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="/en/post/">
+        <li class="mobile-menu-item">Blog</li>
+      </a><a href="/en/categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="/en/about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/post/engineering-luck-asymmetric-bets/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/en/post/engineering-luck-asymmetric-bets/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="mobile-theme-toggle">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+  </div>
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="/en/about/" class="logo">Bobo</a>
+</div>
+
+
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/post/engineering-luck-asymmetric-bets/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/en/post/engineering-luck-asymmetric-bets/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="/en/post/">Blog</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/en/categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/en/about/">About</a>
+      </li>
+    <li class="menu-item theme-toggle-item">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+    </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">Engineering Luck with Asymmetric Bets</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-15 </span>
+        <div class="post-category">
+            <a href="/en/categories/life-reflections/"> Life &amp; Reflections </a>
+            </div>
+          <span class="more-meta"> 1538 words </span>
+          <span class="more-meta"> 8 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-two-structural-traps-behind-linear-strategies">1. Two structural traps behind linear strategies</a>
+<ul>
+<li><a href="#1-1-playing-a-power-law-world-with-mediocristan-rules">1.1 Playing a power-law world with Mediocristan rules</a></li>
+<li><a href="#1-2-psychological-aversion-to-low-win-rates">1.2 Psychological aversion to low win rates</a></li>
+</ul></li>
+<li><a href="#2-the-math-and-probability-behind-engineered-luck">2. The math and probability behind engineered luck</a>
+<ul>
+<li><a href="#2-1-overcoming-low-single-shot-probability-p-with-independent-trials-n">2.1 Overcoming low single-shot probability $p$ with independent trials $N$</a></li>
+<li><a href="#2-2-asymmetric-payoffs-and-being-long-volatility-convexity">2.2 Asymmetric payoffs and being long volatility (Convexity)</a></li>
+<li><a href="#2-3-zero-ruin-tolerance-and-the-barbell-strategy">2.3 Zero ruin tolerance and the barbell strategy</a></li>
+</ul></li>
+<li><a href="#3-real-world-examples">3. Real-world examples</a></li>
+<li><a href="#4-a-five-year-comparison-of-two-ordinary-paths">4. A five-year comparison of two ordinary paths</a></li>
+<li><a href="#5-three-execution-criteria">5. Three execution criteria</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <blockquote>
+<p>Instead of trying to raise the odds of any single attempt succeeding, redesign your actions into a low-cost, high-frequency, publicly exposed asymmetric betting system—accepting a 90%+ failure rate up front, capping the downside, and exposing the upside to nonlinear random outcomes.</p>
+</blockquote>
+
+<p>Luck is neither mysticism nor a side effect of personality. Mathematically, it is governed by the number of independent trials N, the convexity of your payoff function, and your external luck surface area.</p>
+
+<h2 id="1-two-structural-traps-behind-linear-strategies">1. Two structural traps behind linear strategies</h2>
+
+<p>Most people stall when pursuing outsized opportunities because of two systemic mismatches.</p>
+
+<h3 id="1-1-playing-a-power-law-world-with-mediocristan-rules">1.1 Playing a power-law world with Mediocristan rules</h3>
+
+<p>The human brain evolved in normal-distribution environments (height, stamina, hunting, farming). In those settings, single-event upside is strictly capped while a single mistake can be fatal, so the optimal strategy is stability, avoiding errors, and raising your average score.</p>
+
+<p>Modern internet distribution, software, capital, research, and media follow a power law (Pareto / Power Law) with no upper cap. Long-term outcomes are decided not by scoring reliably around the mean, but by the top 1% right-tail events. Obsessing over never making mistakes and hitting a safe passing grade applies Mediocristan habits to an Extremistan game.</p>
+
+<h3 id="1-2-psychological-aversion-to-low-win-rates">1.2 Psychological aversion to low win rates</h3>
+
+<ul>
+<li><strong>Loss aversion (Prospect Theory, Kahneman &amp; Tversky)</strong>: The pain of a loss feels 2 to 2.5 times stronger than the pleasure of an equivalent gain. Faced with a high-expected-value game where 19 attempts get zero response and the 20th pays 100x, the brain quits around failure #4 and retreats to narrow paths that offer small, predictable feedback every time.</li>
+<li><strong>Ancestral fear of social ostracism</strong>: In small ancestral tribes, 20 public failures risked exile and real survival danger. On the modern internet, shipping 20 public projects that fail carries virtually zero objective cost, yet the amygdala still flags silence or criticism as an existential threat.</li>
+</ul>
+
+<p>As a result, most people say they want rare breakthroughs while systematically avoiding public exposure and high-failure-rate attempts—optimizing instead for 90% certainty along a single track.</p>
+
+<h2 id="2-the-math-and-probability-behind-engineered-luck">2. The math and probability behind engineered luck</h2>
+
+<p>Systematically engineering luck relies on three mathematical mechanisms.</p>
+
+<h3 id="2-1-overcoming-low-single-shot-probability-p-with-independent-trials-n">2.1 Overcoming low single-shot probability $p$ with independent trials $N$</h3>
+
+<p>Without inherited capital, connections, or outlier pedigree, the single-shot probability of landing a life-changing break is low, say $p = 2\%$.</p>
+
+<ul>
+<li><strong>The traditional path</strong>: Spend five years sharpening fundamentals to raise single-shot probability $p$ from $2\%$ to $5\%$ (a 2.5x improvement), take $N = 1$ shot, and end up with a $5\%$ hit rate.</li>
+<li><strong>The engineering path</strong>: Hold $p$ as given, drive per-attempt cost down toward $c \approx 0$, and run $N$ independent (weakly correlated) trials. The probability of hitting at least once is:</li>
+</ul>
+
+<div class="math-display">
+\[
+P(\text{at least one hit}) = 1 - (1 - p)^N \approx 1 - e^{-Np}
+\]
+</div>
+
+<p>Even if each individual attempt still has only $p = 2\%$:</p>
+
+<ul>
+<li>At $N = 50$, $P = 1 - 0.98^{50} \approx 63.6\%$;</li>
+<li>At $N = 100$, $P = 1 - 0.98^{100} \approx 86.7\%$.</li>
+</ul>
+
+<blockquote>
+<p><strong>Key constraint</strong>: $N$ must consist of distinct, independent samples. Sending the exact same resume to 100 identical companies gives correlation $\rho \to 1$, collapsing effective sample size to $N&#95;{\text{eff}} \approx 1$. That is repeating one sample, not generating luck.</p>
+</blockquote>
+
+<h3 id="2-2-asymmetric-payoffs-and-being-long-volatility-convexity">2.2 Asymmetric payoffs and being long volatility (Convexity)</h3>
+
+<p>Design each attempt as an asymmetric option: downside is capped at a small, controllable cost $c$, while upside $U$ has no ceiling (code, products, audience, equity, compounding breakthroughs). This makes the payoff function $f(x)$ convex.</p>
+
+<p>By Jensen&rsquo;s inequality:</p>
+
+<div class="math-display">
+\[
+E[f(X)] > f(E[X])
+\]
+</div>
+
+<p>In Black-Scholes option pricing, a call option&rsquo;s value increases monotonically with underlying volatility $\sigma$ ($\frac{\partial C}{\partial \sigma} &gt; 0$). That maps directly to two real-world postures:</p>
+
+<ul>
+<li><strong>Short volatility</strong>: Relying on a single day job and linear promotion track yields steady pay in calm periods, but leaves you exposed to large downside when industry cycles turn, layoffs hit, or AI reshapes roles.</li>
+<li><strong>Long volatility</strong>: Splitting discretionary effort into dozens of low-cost options puts you long volatility. When external shocks arrive (new tools, new paradigms, new demand), one or two of those call options expand non-linearly.</li>
+</ul>
+
+<p>When maximum loss per trial is tiny relative to potential upside, a low win rate does not drag down expected value:</p>
+
+<div class="math-display">
+\[
+E[\text{Payoff}] = N \cdot \bigl(p \cdot U - (1 - p) \cdot c\bigr)
+\]
+</div>
+
+<p>At a payoff ratio $U/c = 1000$ and a win rate of just $p = 1\%$, expected payoff per trial is still $+9.01c$. By contrast, a &ldquo;safe&rdquo; bet with a $90\%$ win rate and a $1.1:1$ payoff ratio yields only $+0.89c$ per trial and never touches the right tail.</p>
+
+<h3 id="2-3-zero-ruin-tolerance-and-the-barbell-strategy">2.3 Zero ruin tolerance and the barbell strategy</h3>
+
+<p>One iron rule cannot be violated: <strong>single-trial cost $c$ must be small enough that 50 consecutive failures never threaten survival</strong> (cash flow, burnout, or reputation ruin). Otherwise real compounding follows the geometric/time average (Kelly criterion) rather than the arithmetic average. The practical allocation is a barbell structure:</p>
+
+<ul>
+<li><strong>80% ultra-conservative</strong>: Protect your primary income and survival floor at a solid 75–80/100 instead of burning out for a <sup>95</sup>&frasl;<sub>100</sub> performance review.</li>
+<li><strong>20% ultra-aggressive</strong>: Put all remaining discretionary energy into low-cost, public, uncapped independent bets.</li>
+</ul>
+
+<h2 id="3-real-world-examples">3. Real-world examples</h2>
+
+<ol>
+<li><strong>Pieter Levels (indie maker, &ldquo;12 startups in 12 months&rdquo;)</strong>: Without big-tech credentials or venture funding, he used a minimal tech stack to compress launch cost down to a few days plus a domain and server, shipping 70+ independent projects. Over 95% went nowhere, while roughly four (Nomad List, Remote OK, PhotoAI, InteriorAI) caught the remote-work and generative-AI waves and generated millions in annual revenue. In hindsight it looks like foresight; across the full distribution it is right-tail capture over $N \approx 70$ trials.</li>
+<li><strong>Amazon and Jeff Bezos&rsquo;s &ldquo;1,000-run home run&rdquo; rule</strong>: In his 2016 shareholder letter, Bezos noted that in baseball a home run scores at most 4 runs, whereas in a power-law business a single hit can score 1,000 runs. Experiments like Fire Phone and Auctions lost hundreds of millions, yet bounded downside kept the experimentation engine intact and produced AWS and Prime. As Bezos wrote: &ldquo;Given a 10 percent chance of a 100 times payoff, you should take that bet every time.&rdquo;</li>
+<li><strong>Y Combinator as a zero-capital personal mini-VC</strong>: Top venture firms do not win through an uncanny hit rate; most of the thousands of companies YC has funded fail or remain modest, while a tiny tail produces over 90% of returns. An ordinary individual without capital can run a zero-capital personal mini-VC using spare time—treating each 30–50 hour block as one &ldquo;deal&rdquo; invested across 50 public, asymmetric independent assets.</li>
+</ol>
+
+<h2 id="4-a-five-year-comparison-of-two-ordinary-paths">4. A five-year comparison of two ordinary paths</h2>
+
+<p>Assume Person A and Person B start from the exact same baseline: age 25, ordinary degree, no connections or safety net, working 5 days a week with 10 free hours per week (2,500 hours over 5 years).</p>
+
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Person A: Linear honors-student strategy (99% of people)</th>
+<th>Person B: Barbell + high-frequency public options</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>80% primary job focus</td>
+<td>Aims for perfection (<sup>95</sup>&frasl;<sub>100</sub>), regularly works unpaid overtime</td>
+<td>Maintains a solid 75–80/100 baseline to protect cash flow and job security</td>
+</tr>
+
+<tr>
+<td>2,500 spare hours allocation</td>
+<td>Certifications, video courses, private notes, solo study (output stays on local disk or in memory)</td>
+<td>Split into 50 independent lightweight units (~50 hours each): open-source tools/plugins, deep technical breakdowns, niche micro-products, high-quality OSS PRs</td>
+</tr>
+
+<tr>
+<td>External luck surface</td>
+<td>Limited to direct manager and a few teammates ($N&#95;{\text{eff}} \approx 1$)</td>
+<td>Everything shipped publicly on GitHub, personal blog, X, Hacker News, or niche communities—connecting passively <sup>24</sup>&frasl;<sub>7</sub></td>
+</tr>
+
+<tr>
+<td>Psychological feel &amp; failure rate</td>
+<td>Respectable, stable, zero public embarrassment, &gt; 90% win rate</td>
+<td>Counter-intuitive early on: ~43 of 50 (86%) receive silence, indifference, or criticism</td>
+</tr>
+
+<tr>
+<td>Mid-tier payoff events</td>
+<td>Almost no external inbound opportunities</td>
+<td>Suppose 6 of 50 (12%) spark niche discussion, bringing cross-domain contacts, referrals, or side income</td>
+</tr>
+
+<tr>
+<td>Odds of a step-change breakthrough</td>
+<td>Tied to a single promotion ladder; 5-year odds $\approx 5\%$</td>
+<td>Even if per-project odds of triggering a major break (direct senior offer, breakout tool revenue, high-upside partnership) are $p = 3\%$, combined 50-trial odds reach $P = 1 - (1 - 0.03)^{50} \approx 78.2\%$</td>
+</tr>
+
+<tr>
+<td>Distribution after 5 years</td>
+<td>Narrow normal distribution: income likely stays in a modest band while exposed to layoff/age left-tail risk</td>
+<td>Floor is no lower than Person A&rsquo;s (day job intact), while odds of an order-of-magnitude leap are 10x+ higher; even if all 50 fail to go viral, a searchable public portfolio remains</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="5-three-execution-criteria">5. Three execution criteria</h2>
+
+<p>Putting this framework into practice does not depend on motivating yourself; it depends on structuring every unit of spare effort as an option that passes three checks:</p>
+
+<ol>
+<li><strong>Capped cost</strong>: Keep each bet to 2–4 weeks of effort. If a single failure causes serious financial, physical, or reputational damage, it is gambling rather than an option.</li>
+<li><strong>Publicly indexable output</strong>: Every deliverable needs a public URL where strangers can discover it. Unshared work leaves effective trial count at $N = 0$.</li>
+<li><strong>Returns decoupled from hours worked</strong>: Once live, the asset should keep accumulating feedback <sup>24</sup>&frasl;<sub>7</sub> while you sleep. Only code, content, products, and systems carry uncapped right-tail convexity.</li>
+</ol>
+
+<p>Most people spend years trying to nudge an inelastic $p$ from $2\%$ to $5\%$. Engineering luck requires only three moves: cap single-trial cost $c$, scale independent public trials $N$, and leave upside $U$ uncapped—then let the law of large numbers work.</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content">zhengxz</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-15
+        
+    </span>
+  </p>
+  
+  
+</div>
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="/en/tags/probability/">Probability</a>
+          <a href="/en/tags/asymmetric-bets/">Asymmetric Bets</a>
+          <a href="/en/tags/barbell-strategy/">Barbell Strategy</a>
+          <a href="/en/tags/decision-making/">Decision Making</a>
+          <a href="/en/tags/convexity/">Convexity</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="/en/post/anthropic-agent-memory-components/">
+            <span class="next-text nav-default">Anthropic Agent Memory and Dreaming</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+  <a href="https://alexzheng13.github.io/en/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - 
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy; 
+    2019 - 
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>zhengxz</span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="/js/main.min.6388abde34e31667698edd963050a5a5d32866b5dbe6b270a37d5bee36bc8beb.js"></script>
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$','$'], ['\\(','\\)']],
+        }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

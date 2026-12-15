@@ -6,10 +6,19 @@
     <description>Recent content in Categories on Blowing in the wind</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 06 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
     
 	<atom:link href="https://alexzheng13.github.io/en/categories/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>Life &amp; Reflections</title>
+      <link>https://alexzheng13.github.io/en/categories/life-reflections/</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/en/categories/life-reflections/</guid>
+      <description></description>
+    </item>
     
     <item>
       <title>AI Agents</title>
@@ -26,15 +35,6 @@
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
       
       <guid>https://alexzheng13.github.io/en/categories/reinforcement-learning/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Life &amp; Reflections</title>
-      <link>https://alexzheng13.github.io/en/categories/life-reflections/</link>
-      <pubDate>Mon, 19 Oct 2026 09:00:16 +0200</pubDate>
-      
-      <guid>https://alexzheng13.github.io/en/categories/life-reflections/</guid>
       <description></description>
     </item>
     

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>长期主义 on Blowing in the wind</title>
+    <link>https://alexzheng13.github.io/tags/%E9%95%BF%E6%9C%9F%E4%B8%BB%E4%B9%89/</link>
+    <description>Recent content in 长期主义 on Blowing in the wind</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    
+	<atom:link href="https://alexzheng13.github.io/tags/%E9%95%BF%E6%9C%9F%E4%B8%BB%E4%B9%89/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>把运气变成概率工程</title>
+      <link>https://alexzheng13.github.io/post/engineering-luck-asymmetric-bets/</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/post/engineering-luck-asymmetric-bets/</guid>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;不要试图提高自己“单次成功”的概率，而是把行动改造成一个“低成本、高频、公开暴露的非对称赌局系统”——直接接受 90% 以上的失败率，把下行封死，把上行暴露给非线性放大的随机结果。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;运气不是玄学，也不是性格带来的副产品；在数学上，它由独立试验次数 N、收益函数的凸性（Convexity）以及外部曝光面共同决定。&lt;/p&gt;</description>
+    </item>
+    
+  </channel>
+</rss>

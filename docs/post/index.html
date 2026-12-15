@@ -66,7 +66,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://alexzheng13.github.io/post/" />
 
-<meta property="og:updated_time" content="2026-11-06T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:updated_time" content="2026-12-15T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
 <meta itemprop="name" content="Posts">
 <meta itemprop="description" content="Hugo theme even example site.">
 
@@ -243,7 +243,7 @@
   <aside class="blog-archive-sidebar" aria-labelledby="blog-archive-title">
     <div class="blog-archive-sidebar-header">
       <h1 id="blog-archive-title">文章归档</h1>
-      <p>按年份浏览全部 41 篇文章</p>
+      <p>按年份浏览全部 42 篇文章</p>
       <a class="blog-rss-subscribe" href="https://alexzheng13.github.io/index.xml" type="application/rss+xml">
         <span class="iconfont icon-rss" aria-hidden="true"></span>
         订阅 RSS
@@ -252,6 +252,10 @@
 
     <nav class="blog-archive-years" aria-label="按年份排列的文章">
           <h2 class="blog-archive-year" id="year-2026">2026</h2>
+        <a class="blog-archive-index-item" href="/post/engineering-luck-asymmetric-bets/">
+          <time datetime="2026-12-15">12-15</time>
+          <span>把运气变成概率工程</span>
+        </a>
         <a class="blog-archive-index-item" href="/post/anthropic-agent-memory-components/">
           <time datetime="2026-11-06">11-06</time>
           <span>Anthropic 的 Agent 记忆与 Dreaming</span>
@@ -425,6 +429,41 @@
   <div class="blog-recent-posts" aria-label="最近文章">
       <article class="blog-summary-card">
         <header>
+          <h2><a href="/post/engineering-luck-asymmetric-bets/">把运气变成概率工程</a></h2>
+          <div class="blog-summary-meta">
+            <time datetime="2026-12-15">2026年12月15日</time>
+            <span aria-hidden="true">·</span>
+            <span>预计阅读 7 分钟</span>
+          </div>
+        </header>
+
+        <div class="blog-summary-excerpt post">
+          <div class="post-content">
+            <div class="post-summary"><blockquote>
+<p>不要试图提高自己“单次成功”的概率，而是把行动改造成一个“低成本、高频、公开暴露的非对称赌局系统”——直接接受 90% 以上的失败率，把下行封死，把上行暴露给非线性放大的随机结果。</p>
+</blockquote>
+
+<p>运气不是玄学，也不是性格带来的副产品；在数学上，它由独立试验次数 N、收益函数的凸性（Convexity）以及外部曝光面共同决定。</p></div>
+          </div>
+        </div>
+
+        <footer class="blog-summary-footer">
+            <div class="blog-summary-tags" aria-label="标签">
+              <span class="blog-summary-tags-label">标签</span>
+              <ul>
+                  <li><a href="/tags/%E6%A6%82%E7%8E%87%E6%80%9D%E7%BB%B4/">概率思维</a></li>
+                  <li><a href="/tags/%E9%9D%9E%E5%AF%B9%E7%A7%B0%E6%94%B6%E7%9B%8A/">非对称收益</a></li>
+                  <li><a href="/tags/%E6%9D%A0%E9%93%83%E7%AD%96%E7%95%A5/">杠铃策略</a></li>
+                  <li><a href="/tags/%E5%86%B3%E7%AD%96%E6%A1%86%E6%9E%B6/">决策框架</a></li>
+                  <li><a href="/tags/%E9%95%BF%E6%9C%9F%E4%B8%BB%E4%B9%89/">长期主义</a></li>
+              </ul>
+            </div>
+          <a class="blog-summary-read-more" href="/post/engineering-luck-asymmetric-bets/">阅读全文<span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </article>
+      <article class="blog-summary-card">
+        <header>
           <h2><a href="/post/anthropic-agent-memory-components/">Anthropic 的 Agent 记忆与 Dreaming</a></h2>
           <div class="blog-summary-meta">
             <time datetime="2026-11-06">2026年11月06日</time>
@@ -557,40 +596,6 @@
               </ul>
             </div>
           <a class="blog-summary-read-more" href="/post/reinforcement-learning-4-instructgpt-rlhf/">阅读全文<span aria-hidden="true">→</span>
-          </a>
-        </footer>
-      </article>
-      <article class="blog-summary-card">
-        <header>
-          <h2><a href="/post/anthropic-agent-skills/">Anthropic Agent Skills</a></h2>
-          <div class="blog-summary-meta">
-            <time datetime="2026-10-24">2026年10月24日</time>
-            <span aria-hidden="true">·</span>
-            <span>预计阅读 10 分钟</span>
-          </div>
-        </header>
-
-        <div class="blog-summary-excerpt post">
-          <div class="post-content">
-            <div class="post-summary"><p>让一个模型“帮我写篇博客”并不难。难的是让它每次都记得保留源码、正确处理公式、补齐中英文版本，并在发布前检查页面。模型可能具备这些单项能力，却不了解这套具体的工作方法。</p>
-
-<p>Anthropic 的 Agent Skills 解决的就是这类问题：把做事的方法、参考材料与脚本放进一个可复用的目录，让 Agent 在相关任务出现时再读取和使用。</p></div>
-          </div>
-        </div>
-
-        <footer class="blog-summary-footer">
-            <div class="blog-summary-tags" aria-label="标签">
-              <span class="blog-summary-tags-label">标签</span>
-              <ul>
-                  <li><a href="/tags/anthropic/">Anthropic</a></li>
-                  <li><a href="/tags/agent-skills/">Agent Skills</a></li>
-                  <li><a href="/tags/skills/">Skills</a></li>
-                  <li><a href="/tags/context-engineering/">Context Engineering</a></li>
-                  <li><a href="/tags/mcp/">MCP</a></li>
-                  <li><a href="/tags/ai-agents/">AI Agents</a></li>
-              </ul>
-            </div>
-          <a class="blog-summary-read-more" href="/post/anthropic-agent-skills/">阅读全文<span aria-hidden="true">→</span>
           </a>
         </footer>
       </article>

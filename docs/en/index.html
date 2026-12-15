@@ -66,7 +66,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://alexzheng13.github.io/en/" />
 
-<meta property="og:updated_time" content="2026-11-06T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:updated_time" content="2026-12-15T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
 <meta itemprop="name" content="Blowing in the wind">
 <meta itemprop="description" content="Hugo theme even example site.">
 
@@ -209,6 +209,33 @@
       <div class="content-wrapper">
         <div id="content" class="content">
           <section id="posts" class="posts">
+      <article class="post">
+  <header class="post-header">
+    <h1 class="post-title"><a class="post-link" href="/en/post/engineering-luck-asymmetric-bets/">Engineering Luck with Asymmetric Bets</a></h1>
+    <div class="post-meta">
+      <span class="post-time"> 2026-12-15 </span>
+      <div class="post-category">
+          <a href="/en/categories/life-reflections/"> Life &amp; Reflections </a>
+          </div>
+        <span class="more-meta"> 1538 words </span>
+        <span class="more-meta"> 8 mins read </span>
+    </div>
+  </header>
+  
+  <div class="post-content">
+    <div class="post-summary">
+      <blockquote>
+<p>Instead of trying to raise the odds of any single attempt succeeding, redesign your actions into a low-cost, high-frequency, publicly exposed asymmetric betting system—accepting a 90%+ failure rate up front, capping the downside, and exposing the upside to nonlinear random outcomes.</p>
+</blockquote>
+
+<p>Luck is neither mysticism nor a side effect of personality. Mathematically, it is governed by the number of independent trials N, the convexity of your payoff function, and your external luck surface area.</p>
+    </div>
+    <div class="read-more">
+      <a href="/en/post/engineering-luck-asymmetric-bets/" class="read-more-link">Read more...</a>
+    </div>
+  </div>
+</article>
+
       <article class="post">
   <header class="post-header">
     <h1 class="post-title"><a class="post-link" href="/en/post/anthropic-agent-memory-components/">Anthropic Agent Memory and Dreaming</a></h1>
@@ -407,50 +434,6 @@ Retrieve → Working context → Next action
     </div>
     <div class="read-more">
       <a href="/en/post/cs329z-agent-memory-architectures/" class="read-more-link">Read more...</a>
-    </div>
-  </div>
-</article>
-
-      <article class="post">
-  <header class="post-header">
-    <h1 class="post-title"><a class="post-link" href="/en/post/cs329z-context-management-patterns/">CS 329Z: Context Management Patterns</a></h1>
-    <div class="post-meta">
-      <span class="post-time"> 2026-10-12 </span>
-      <div class="post-category">
-          <a href="/en/categories/ai-agents/"> AI Agents </a>
-          </div>
-        <span class="more-meta"> 2235 words </span>
-        <span class="more-meta"> 11 mins read </span>
-    </div>
-  </header>
-  
-  <div class="post-content">
-    <div class="post-summary">
-      <p>A coding agent usually begins a bug fix with a clear objective: find the cause, change the code, and run tests. Dozens of turns later, its context may be full of search results, file fragments, terminal logs, and abandoned approaches. The user&rsquo;s original constraints still exist somewhere in history, but the next decision may no longer use them correctly.</p>
-
-<p>Long tasks require information to accumulate and to be reorganized. <strong>Context management decides what enters each model call, what stays in external storage, and what can temporarily be hidden.</strong></p>
-
-<p>Stanford CS 329Z Lecture 6 identifies five patterns:</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span><span class="lnt">5
-</span></code></pre></td>
-<td class="lntd">
-<pre class="chroma"><code class="language-text" data-lang="text">Persistent event log   Store events and reconstruct model inputs
-Memory offloading     Move knowledge into memory or files
-Compaction            Replace longer histories with summaries
-Observation masking   Hide old tool outputs, retain action structure
-Context isolation     Give subtasks their own context</code></pre></td></tr></table>
-</div>
-</div>
-<p>This article explains each pattern through the same bug-fixing example. The lecture&rsquo;s context management section supplies the main framework; the handoff template, combined pipeline, and evaluation suggestions are my engineering synthesis.</p>
-    </div>
-    <div class="read-more">
-      <a href="/en/post/cs329z-context-management-patterns/" class="read-more-link">Read more...</a>
     </div>
   </div>
 </article>
