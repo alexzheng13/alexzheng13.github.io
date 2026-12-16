@@ -1,0 +1,85 @@
+{{- define "title" }}{{ T .Data.Plural }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+  {{ $name := .Data.Plural -}}
+  {{ $terms := .Data.Terms.ByCount -}}
+  {{ $length := len $terms -}}
+  {{ if eq $name "categories" -}}
+    {{ $isZh := hasPrefix (lower .Site.Language.Lang) "zh" -}}
+    {{ $.Scratch.Set "kgCats" (slice) -}}
+    {{ range $terms -}}
+      {{ $termKey := .Term -}}
+      {{ $pages := .Pages -}}
+      {{ $.Scratch.Set "catLabel" $termKey -}}
+      {{ range $pages -}}
+        {{ range (.Params.categories | default (slice)) -}}
+          {{ if or (eq (. | urlize) ($termKey | urlize)) (eq (lower .) (lower $termKey)) -}}
+            {{ $.Scratch.Set "catLabel" . -}}
+          {{ end -}}
+        {{ end -}}
+      {{ end -}}
+      {{ $catObj := dict "id" $termKey "label" ($.Scratch.Get "catLabel") "count" (len $pages) "url" (printf "%s/%s/" ($name | relLangURL) ($termKey | urlize)) -}}
+      {{ $.Scratch.Add "kgCats" (slice $catObj) -}}
+    {{ end -}}
+
+    {{ $.Scratch.Set "kgPosts" (slice) -}}
+    {{ range (where .Site.RegularPages "Section" "post") -}}
+      {{ $rawLinks := findRE `/(?:en/)?post/[^/")#?\s]+` .RawContent -}}
+      {{ $postObj := dict "id" .RelPermalink "title" .Title "date" (.Date.Format "2006-01-02") "url" .RelPermalink "categories" (.Params.categories | default (slice)) "tags" (.Params.tags | default (slice)) "links" ($rawLinks | default (slice)) -}}
+      {{ $.Scratch.Add "kgPosts" (slice $postObj) -}}
+    {{ end -}}
+
+    {{ $graphData := dict "lang" .Site.Language.Lang "categories" ($.Scratch.Get "kgCats") "posts" ($.Scratch.Get "kgPosts") -}}
+
+    <section class="kg-section" aria-label="{{ if $isZh }}知识图谱{{ else }}Knowledge Graph{{ end }}">
+      <div class="kg-workspace">
+        <div class="kg-stage">
+          <canvas class="kg-canvas" data-kg-canvas></canvas>
+          <div class="kg-tooltip" data-kg-tooltip hidden></div>
+        </div>
+        <aside class="kg-inspector" data-kg-inspector aria-label="{{ if $isZh }}节点文章{{ else }}Node articles{{ end }}"></aside>
+      </div>
+    </section>
+
+    <div class="terms kg-terms">
+      <div class="terms-title">
+        {{ if eq $length 0 -}}
+          {{ T "zeroCategoryCounter" }}
+        {{- else -}}
+          {{ T "categoryCounter" $length }}
+        {{- end }}
+      </div>
+      <div class="terms-tags">
+        {{ range $key, $value := $terms -}}
+          <a class="terms-link" data-kg-cat="{{ $value.Term }}" href="{{ $name | relLangURL }}/{{ $value.Term | urlize }}{{ if $.Site.Params.uglyURLs }}.html{{else}}/{{ end }}">
+            {{ $value.Term }}
+            <span class="terms-count">{{ len $value.Pages }}</span>
+          </a>
+        {{ end -}}
+      </div>
+    </div>
+
+    <script type="application/json" id="knowledge-graph-data">{{ replace ($graphData | jsonify) "</" "<\\/" | safeJS }}</script>
+    {{- $kgJSPath := "static/js/knowledge-graph.js" -}}
+    {{- $kgJSHash := md5 (readFile $kgJSPath) -}}
+    <script defer src="{{ "/js/knowledge-graph.js" | relURL }}?v={{ $kgJSHash }}"></script>
+  {{- else if eq $name "tags" -}}
+    <div class="terms">
+      <div class="terms-title">
+        {{ if eq $length 0 -}}
+          {{ T "zeroTagCounter" }}
+        {{- else -}}
+          {{ T "tagCounter" $length }}
+        {{- end }}
+      </div>
+      <div class="terms-tags">
+        {{- range $key, $value := $terms }}
+          <a class="terms-link" href="{{ $name | relLangURL }}/{{ $value.Term | urlize }}{{ if $.Site.Params.uglyURLs }}.html{{else}}/{{ end }}">
+            {{ $value.Term }}
+            <span class="terms-count">{{ len $value.Pages }}</span>
+          </a>
+        {{ end -}}
+      </div>
+    </div>
+  {{- end }}
+{{- end }}
