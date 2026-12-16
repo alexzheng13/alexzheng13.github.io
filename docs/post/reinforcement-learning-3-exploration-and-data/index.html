@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-3-exploration-and-data/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-3-exploration-and-data/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,30 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-探索与利用为什么不可避免">1. 探索与利用为什么不可避免？</a></li>
-<li><a href="#2-epsilon-greedy-简单-稳定-但很粗糙">2. $\epsilon$-greedy：简单、稳定、但很粗糙</a>
-<ul>
-<li><a href="#2-1-让探索随时间衰减">2.1 让探索随时间衰减</a></li>
-</ul></li>
-<li><a href="#3-ucb-优先尝试-不确定但可能很好-的动作">3. UCB：优先尝试“不确定但可能很好”的动作</a></li>
-<li><a href="#4-thompson-sampling-对可能的世界进行采样">4. Thompson Sampling：对可能的世界进行采样</a></li>
-<li><a href="#5-on-policy-与-off-policy-数据是谁产生的">5. On-policy 与 Off-policy：数据是谁产生的？</a></li>
-<li><a href="#6-online-与-offline-训练时还能否继续交互">6. Online 与 Offline：训练时还能否继续交互？</a></li>
-<li><a href="#7-数据来源决定算法的能力边界">7. 数据来源决定算法的能力边界</a></li>
-<li><a href="#8-奖励设计-当指标成为目标">8. 奖励设计：当指标成为目标</a></li>
-<li><a href="#9-从环境奖励走向大模型后训练">9. 从环境奖励走向大模型后训练</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>强化学习不只是“拿到数据以后怎样更新参数”，它还必须决定：<strong>下一条训练数据应该从哪里来？</strong></p>
 
@@ -615,7 +592,30 @@ $$</p>
 <p>这几章仍在继续整理。与其把未完成的段落混入本文，不如先保留清晰边界：前三篇解决“经典 RL 怎样定义问题、学习价值或策略、获得数据”；后续再专门回答“这些思想怎样进入大模型和 Agent”。</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-探索与利用为什么不可避免">1. 探索与利用为什么不可避免？</a></li>
+<li><a href="#2-epsilon-greedy-简单-稳定-但很粗糙">2. $\epsilon$-greedy：简单、稳定、但很粗糙</a>
+<ul>
+<li><a href="#2-1-让探索随时间衰减">2.1 让探索随时间衰减</a></li>
+</ul></li>
+<li><a href="#3-ucb-优先尝试-不确定但可能很好-的动作">3. UCB：优先尝试“不确定但可能很好”的动作</a></li>
+<li><a href="#4-thompson-sampling-对可能的世界进行采样">4. Thompson Sampling：对可能的世界进行采样</a></li>
+<li><a href="#5-on-policy-与-off-policy-数据是谁产生的">5. On-policy 与 Off-policy：数据是谁产生的？</a></li>
+<li><a href="#6-online-与-offline-训练时还能否继续交互">6. Online 与 Offline：训练时还能否继续交互？</a></li>
+<li><a href="#7-数据来源决定算法的能力边界">7. 数据来源决定算法的能力边界</a></li>
+<li><a href="#8-奖励设计-当指标成为目标">8. 奖励设计：当指标成为目标</a></li>
+<li><a href="#9-从环境奖励走向大模型后训练">9. 从环境奖励走向大模型后训练</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

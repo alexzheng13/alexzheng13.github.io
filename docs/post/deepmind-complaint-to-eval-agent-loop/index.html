@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/deepmind-complaint-to-eval-agent-loop/">
 <meta name="site-language-route" data-language="en" content="/en/post/deepmind-complaint-to-eval-agent-loop/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,39 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-访谈披露的四步闭环">1. 访谈披露的四步闭环</a>
-<ul>
-<li><a href="#1-1-主动向真实社区收集痛点">1.1 主动向真实社区收集痛点</a></li>
-<li><a href="#1-2-自动化-agent-抓取-解析与聚类">1.2 自动化 Agent 抓取、解析与聚类</a></li>
-<li><a href="#1-3-直接映射到内部评测集-internal-evals">1.3 直接映射到内部评测集（Internal Evals）</a></li>
-<li><a href="#1-4-动态提升评测指标优先级-metric-promotion">1.4 动态提升评测指标优先级（Metric Promotion）</a></li>
-</ul></li>
-<li><a href="#2-背后的三个驱动因素">2. 背后的三个驱动因素</a>
-<ul>
-<li><a href="#2-1-内部评测与公开榜单失灵">2.1 内部评测与公开榜单失灵</a></li>
-<li><a href="#2-2-后训练瓶颈转向-找盲区">2.2 后训练瓶颈转向“找盲区”</a></li>
-<li><a href="#2-3-为-牺牲-2-能力换取体验-提供量化依据">2.3 为“牺牲 2% 能力换取体验”提供量化依据</a></li>
-</ul></li>
-<li><a href="#3-创业与产品团队的可复刻工程架构">3. 创业与产品团队的可复刻工程架构</a>
-<ul>
-<li><a href="#3-1-多渠道信号采集层-ingestion">3.1 多渠道信号采集层（Ingestion）</a></li>
-<li><a href="#3-2-归因与聚类-agent-triage-clustering">3.2 归因与聚类 Agent（Triage &amp; Clustering）</a></li>
-<li><a href="#3-3-评测映射与缺口检测-eval-coverage-gap-check">3.3 评测映射与缺口检测（Eval Coverage Gap Check）</a></li>
-<li><a href="#3-4-半自动合成行为-rubric-评测集-rubric-based-eval-generation">3.4 半自动合成行为 Rubric 评测集（Rubric-based Eval Generation）</a></li>
-<li><a href="#3-5-发版门禁与反向反馈-release-gate">3.5 发版门禁与反向反馈（Release Gate）</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>大模型在公开榜单上的推理跑分越来越高，但这些数字已经很难预测真实用户在高频日常使用中是否顺手。真正暴露体验问题的，往往是用户在对话里碰到的具体别扭之处——语气说教、过度冗长、排版僵硬或敷衍省略。</p>
 
@@ -402,7 +370,39 @@
 <p>每次修改 Prompt、替换基座模型或完成微调后，自动运行这批用户痛点回归集；修复上线后，可以回溯原帖追踪社区后续反馈，让外部抱怨持续校准内部优化方向。</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-访谈披露的四步闭环">1. 访谈披露的四步闭环</a>
+<ul>
+<li><a href="#1-1-主动向真实社区收集痛点">1.1 主动向真实社区收集痛点</a></li>
+<li><a href="#1-2-自动化-agent-抓取-解析与聚类">1.2 自动化 Agent 抓取、解析与聚类</a></li>
+<li><a href="#1-3-直接映射到内部评测集-internal-evals">1.3 直接映射到内部评测集（Internal Evals）</a></li>
+<li><a href="#1-4-动态提升评测指标优先级-metric-promotion">1.4 动态提升评测指标优先级（Metric Promotion）</a></li>
+</ul></li>
+<li><a href="#2-背后的三个驱动因素">2. 背后的三个驱动因素</a>
+<ul>
+<li><a href="#2-1-内部评测与公开榜单失灵">2.1 内部评测与公开榜单失灵</a></li>
+<li><a href="#2-2-后训练瓶颈转向-找盲区">2.2 后训练瓶颈转向“找盲区”</a></li>
+<li><a href="#2-3-为-牺牲-2-能力换取体验-提供量化依据">2.3 为“牺牲 2% 能力换取体验”提供量化依据</a></li>
+</ul></li>
+<li><a href="#3-创业与产品团队的可复刻工程架构">3. 创业与产品团队的可复刻工程架构</a>
+<ul>
+<li><a href="#3-1-多渠道信号采集层-ingestion">3.1 多渠道信号采集层（Ingestion）</a></li>
+<li><a href="#3-2-归因与聚类-agent-triage-clustering">3.2 归因与聚类 Agent（Triage &amp; Clustering）</a></li>
+<li><a href="#3-3-评测映射与缺口检测-eval-coverage-gap-check">3.3 评测映射与缺口检测（Eval Coverage Gap Check）</a></li>
+<li><a href="#3-4-半自动合成行为-rubric-评测集-rubric-based-eval-generation">3.4 半自动合成行为 Rubric 评测集（Rubric-based Eval Generation）</a></li>
+<li><a href="#3-5-发版门禁与反向反馈-release-gate">3.5 发版门禁与反向反馈（Release Gate）</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

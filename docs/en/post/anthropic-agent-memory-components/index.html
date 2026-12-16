@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-memory-components/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-memory-components/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,39 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-from-a-test-failure-to-project-memory">1. From a test failure to project memory</a>
-<ul>
-<li><a href="#four-memory-layers">Four memory layers</a></li>
-</ul></li>
-<li><a href="#2-selecting-experience">2. Selecting experience</a></li>
-<li><a href="#3-revising-old-experience-with-dreaming">3. Revising old experience with Dreaming</a></li>
-<li><a href="#4-organizing-notes-into-a-wiki">4. Organizing notes into a wiki</a>
-<ul>
-<li><a href="#keeping-source-search-available">Keeping source search available</a></li>
-</ul></li>
-<li><a href="#5-loading-memory-through-a-short-index">5. Loading memory through a short index</a></li>
-<li><a href="#6-the-cookbook-workflow">6. The Cookbook workflow</a>
-<ul>
-<li><a href="#lead-arrange-execution-and-report">Lead: arrange execution and report</a></li>
-<li><a href="#analyzer-verify-one-session-at-a-time">Analyzer: verify one session at a time</a></li>
-<li><a href="#organizer-consolidate-after-analysis-finishes">Organizer: consolidate after analysis finishes</a></li>
-<li><a href="#checking-the-processed-sessions">Checking the processed sessions</a></li>
-</ul></li>
-<li><a href="#7-concurrent-writes-and-lost-updates">7. Concurrent writes and lost updates</a></li>
-<li><a href="#8-testing-memory-in-subsequent-tasks">8. Testing memory in subsequent tasks</a></li>
-<li><a href="#references">References</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>A test command once needed an environment variable. After a code fix, it no longer does. An agent following an old memory might keep adding that unnecessary step. Across sessions, an experience can survive while the conditions that made it useful disappear.</p>
 
@@ -637,7 +605,39 @@ Check the linked page before applying a version-sensitive rule.</code></pre></td
 <p>Related: <a href="/en/post/langchain-agent-builder-memory-system/">LangChain Agent Builder Memory</a> · <a href="/en/post/cs329z-agent-memory-architectures/">Agent Memory Architectures</a> · <a href="/en/post/memvid-memory-architecture/">Memvid Memory Architecture</a></p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-from-a-test-failure-to-project-memory">1. From a test failure to project memory</a>
+<ul>
+<li><a href="#four-memory-layers">Four memory layers</a></li>
+</ul></li>
+<li><a href="#2-selecting-experience">2. Selecting experience</a></li>
+<li><a href="#3-revising-old-experience-with-dreaming">3. Revising old experience with Dreaming</a></li>
+<li><a href="#4-organizing-notes-into-a-wiki">4. Organizing notes into a wiki</a>
+<ul>
+<li><a href="#keeping-source-search-available">Keeping source search available</a></li>
+</ul></li>
+<li><a href="#5-loading-memory-through-a-short-index">5. Loading memory through a short index</a></li>
+<li><a href="#6-the-cookbook-workflow">6. The Cookbook workflow</a>
+<ul>
+<li><a href="#lead-arrange-execution-and-report">Lead: arrange execution and report</a></li>
+<li><a href="#analyzer-verify-one-session-at-a-time">Analyzer: verify one session at a time</a></li>
+<li><a href="#organizer-consolidate-after-analysis-finishes">Organizer: consolidate after analysis finishes</a></li>
+<li><a href="#checking-the-processed-sessions">Checking the processed sessions</a></li>
+</ul></li>
+<li><a href="#7-concurrent-writes-and-lost-updates">7. Concurrent writes and lost updates</a></li>
+<li><a href="#8-testing-memory-in-subsequent-tasks">8. Testing memory in subsequent tasks</a></li>
+<li><a href="#references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

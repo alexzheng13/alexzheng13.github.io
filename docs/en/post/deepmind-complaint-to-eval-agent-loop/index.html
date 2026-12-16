@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/deepmind-complaint-to-eval-agent-loop/">
 <meta name="site-language-route" data-language="en" content="/en/post/deepmind-complaint-to-eval-agent-loop/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,39 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-the-four-step-closed-loop">1. The four-step closed loop</a>
-<ul>
-<li><a href="#1-1-soliciting-friction-directly-from-the-community">1.1 Soliciting friction directly from the community</a></li>
-<li><a href="#1-2-automated-agent-scraping-parsing-and-clustering">1.2 Automated Agent scraping, parsing, and clustering</a></li>
-<li><a href="#1-3-direct-mapping-to-internal-evals">1.3 Direct mapping to internal evals</a></li>
-<li><a href="#1-4-dynamic-metric-promotion">1.4 Dynamic metric promotion</a></li>
-</ul></li>
-<li><a href="#2-three-drivers-behind-the-loop">2. Three drivers behind the loop</a>
-<ul>
-<li><a href="#2-1-internal-harnesses-and-public-leaderboards-miss-daily-friction">2.1 Internal harnesses and public leaderboards miss daily friction</a></li>
-<li><a href="#2-2-finding-blind-spots-replaces-compute-as-the-post-training-bottleneck">2.2 Finding blind spots replaces compute as the post-training bottleneck</a></li>
-<li><a href="#2-3-quantifying-the-trade-2-capability-for-feel-decision">2.3 Quantifying the &ldquo;trade 2% capability for feel&rdquo; decision</a></li>
-</ul></li>
-<li><a href="#3-a-replicable-five-layer-blueprint-for-ai-product-teams">3. A replicable five-layer blueprint for AI product teams</a>
-<ul>
-<li><a href="#3-1-multi-channel-signal-ingestion">3.1 Multi-channel signal ingestion</a></li>
-<li><a href="#3-2-triage-and-clustering-agent">3.2 Triage and clustering Agent</a></li>
-<li><a href="#3-3-eval-coverage-gap-check">3.3 Eval coverage gap check</a></li>
-<li><a href="#3-4-semi-automated-rubric-based-eval-generation">3.4 Semi-automated rubric-based eval generation</a></li>
-<li><a href="#3-5-release-gate-and-closed-loop-verification">3.5 Release gate and closed-loop verification</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Higher reasoning scores on public leaderboards no longer predict whether people actually enjoy using a frontier model in daily work. The friction that breaks user trust—preachy tone, excessive verbosity, rigid formatting, or lazy shortcuts—shows up immediately in real conversations rather than static benchmarks.</p>
 
@@ -400,7 +368,39 @@
 <p>Run the user-pain regression suite automatically on every prompt edit, base-model swap, or fine-tuning checkpoint. Once a fix ships, trace back to the original community threads to verify whether user sentiment changes, completing the flywheel.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-the-four-step-closed-loop">1. The four-step closed loop</a>
+<ul>
+<li><a href="#1-1-soliciting-friction-directly-from-the-community">1.1 Soliciting friction directly from the community</a></li>
+<li><a href="#1-2-automated-agent-scraping-parsing-and-clustering">1.2 Automated Agent scraping, parsing, and clustering</a></li>
+<li><a href="#1-3-direct-mapping-to-internal-evals">1.3 Direct mapping to internal evals</a></li>
+<li><a href="#1-4-dynamic-metric-promotion">1.4 Dynamic metric promotion</a></li>
+</ul></li>
+<li><a href="#2-three-drivers-behind-the-loop">2. Three drivers behind the loop</a>
+<ul>
+<li><a href="#2-1-internal-harnesses-and-public-leaderboards-miss-daily-friction">2.1 Internal harnesses and public leaderboards miss daily friction</a></li>
+<li><a href="#2-2-finding-blind-spots-replaces-compute-as-the-post-training-bottleneck">2.2 Finding blind spots replaces compute as the post-training bottleneck</a></li>
+<li><a href="#2-3-quantifying-the-trade-2-capability-for-feel-decision">2.3 Quantifying the &ldquo;trade 2% capability for feel&rdquo; decision</a></li>
+</ul></li>
+<li><a href="#3-a-replicable-five-layer-blueprint-for-ai-product-teams">3. A replicable five-layer blueprint for AI product teams</a>
+<ul>
+<li><a href="#3-1-multi-channel-signal-ingestion">3.1 Multi-channel signal ingestion</a></li>
+<li><a href="#3-2-triage-and-clustering-agent">3.2 Triage and clustering Agent</a></li>
+<li><a href="#3-3-eval-coverage-gap-check">3.3 Eval coverage gap check</a></li>
+<li><a href="#3-4-semi-automated-rubric-based-eval-generation">3.4 Semi-automated rubric-based eval generation</a></li>
+<li><a href="#3-5-release-gate-and-closed-loop-verification">3.5 Release gate and closed-loop verification</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

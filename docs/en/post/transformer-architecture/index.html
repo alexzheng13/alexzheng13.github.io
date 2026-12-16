@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/transformer-architecture/">
 <meta name="site-language-route" data-language="en" content="/en/post/transformer-architecture/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -276,42 +276,7 @@ This article starts from a simple GPT implementation and explains the role and t
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-token-embedding">1. Token Embedding</a></li>
-<li><a href="#2-position-embedding">2. Position Embedding</a></li>
-<li><a href="#3-transformer-blocks">3. Transformer Blocks</a>
-<ul>
-<li><a href="#what-s-in-a-transformer-block">What’s in a Transformer Block?</a></li>
-<li><a href="#3-1-layernorm">3.1 LayerNorm</a></li>
-<li><a href="#3-2-multi-head-self-attention">3.2 Multi-Head Self-Attention</a>
-<ul>
-<li><a href="#generate-q-k-v">Generate Q, K, V</a></li>
-<li><a href="#split-multiple-heads">Split multiple Heads</a></li>
-<li><a href="#calculate-attention-score">Calculate Attention Score</a></li>
-<li><a href="#causal-mask">Causal Mask</a></li>
-<li><a href="#weighted-sum-of-value">Weighted sum of Value</a></li>
-<li><a href="#splice-all-heads">Splice all Heads</a></li>
-</ul></li>
-<li><a href="#3-3-the-first-residual-connection">3.3 The first Residual Connection</a></li>
-<li><a href="#3-4-feed-forward-network">3.4 Feed-Forward Network</a></li>
-<li><a href="#3-5-second-residual-connection">3.5 Second Residual Connection</a></li>
-</ul></li>
-<li><a href="#4-final-layernorm">4. Final LayerNorm</a></li>
-<li><a href="#5-lm-head">5. LM Head</a></li>
-<li><a href="#6-cross-entropy-loss">6. Cross-Entropy Loss</a></li>
-<li><a href="#7-let-s-look-at-the-matrix-meaning-of-multi-head-attention-again">7. Let’s look at the matrix meaning of Multi-Head Attention again</a></li>
-<li><a href="#8-complete-minimal-implementation">8. Complete minimal implementation</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Transformer appears to be made up of many components, but a GPT-style forward path can be summarized as:</p>
 <div class="highlight"><div class="chroma">
@@ -1057,7 +1022,42 @@ $$</p>
 <p>Looking back at Transformer from this minimal implementation, the core is three things: embedding establishes the initial representation, attention exchanges information between tokens, FFN performs non-linear transformation on the representation of each token; after multi-layer stacking, LM Head converts the representation into the prediction score of the next token.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-token-embedding">1. Token Embedding</a></li>
+<li><a href="#2-position-embedding">2. Position Embedding</a></li>
+<li><a href="#3-transformer-blocks">3. Transformer Blocks</a>
+<ul>
+<li><a href="#what-s-in-a-transformer-block">What’s in a Transformer Block?</a></li>
+<li><a href="#3-1-layernorm">3.1 LayerNorm</a></li>
+<li><a href="#3-2-multi-head-self-attention">3.2 Multi-Head Self-Attention</a>
+<ul>
+<li><a href="#generate-q-k-v">Generate Q, K, V</a></li>
+<li><a href="#split-multiple-heads">Split multiple Heads</a></li>
+<li><a href="#calculate-attention-score">Calculate Attention Score</a></li>
+<li><a href="#causal-mask">Causal Mask</a></li>
+<li><a href="#weighted-sum-of-value">Weighted sum of Value</a></li>
+<li><a href="#splice-all-heads">Splice all Heads</a></li>
+</ul></li>
+<li><a href="#3-3-the-first-residual-connection">3.3 The first Residual Connection</a></li>
+<li><a href="#3-4-feed-forward-network">3.4 Feed-Forward Network</a></li>
+<li><a href="#3-5-second-residual-connection">3.5 Second Residual Connection</a></li>
+</ul></li>
+<li><a href="#4-final-layernorm">4. Final LayerNorm</a></li>
+<li><a href="#5-lm-head">5. LM Head</a></li>
+<li><a href="#6-cross-entropy-loss">6. Cross-Entropy Loss</a></li>
+<li><a href="#7-let-s-look-at-the-matrix-meaning-of-multi-head-attention-again">7. Let’s look at the matrix meaning of Multi-Head Attention again</a></li>
+<li><a href="#8-complete-minimal-implementation">8. Complete minimal implementation</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

@@ -57,7 +57,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-recursive-self-improvement/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-recursive-self-improvement/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -248,48 +248,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-从辅助工具到改进循环的一部分">1. 从辅助工具到改进循环的一部分</a></li>
-<li><a href="#2-外部趋势-agent-可以可靠完成的任务正在变长">2. 外部趋势：Agent 可以可靠完成的任务正在变长</a></li>
-<li><a href="#3-anthropic-内部-claude-已经参与了多少工作">3. Anthropic 内部：Claude 已经参与了多少工作？</a>
-<ul>
-<li><a href="#3-1-超过-80-的合并代码由-claude-编写">3.1 超过 80% 的合并代码由 Claude 编写</a></li>
-<li><a href="#3-2-ai-开始完成原本不会被安排的工作">3.2 AI 开始完成原本不会被安排的工作</a></li>
-<li><a href="#3-3-代码质量从可用走向接近人类">3.3 代码质量从可用走向接近人类</a></li>
-</ul></li>
-<li><a href="#4-从工程执行到研究执行">4. 从工程执行到研究执行</a>
-<ul>
-<li><a href="#4-1-在目标明确时-实验优化已表现出超人能力">4.1 在目标明确时，实验优化已表现出超人能力</a></li>
-<li><a href="#4-2-agent-已能自己设计一组实验-但问题仍由人选择">4.2 Agent 已能自己设计一组实验，但问题仍由人选择</a></li>
-</ul></li>
-<li><a href="#5-真正缺失的一环-research-taste">5. 真正缺失的一环：Research Taste</a></li>
-<li><a href="#6-工作方式将怎样改变">6. 工作方式将怎样改变？</a></li>
-<li><a href="#7-三种可能的未来">7. 三种可能的未来</a>
-<ul>
-<li><a href="#未来一-能力曲线进入平台期-但今天的能力广泛扩散">未来一：能力曲线进入平台期，但今天的能力广泛扩散</a></li>
-<li><a href="#未来二-持续复合加速-但人类保留方向权">未来二：持续复合加速，但人类保留方向权</a></li>
-<li><a href="#未来三-完整递归自我改进">未来三：完整递归自我改进</a></li>
-</ul></li>
-<li><a href="#8-我对这条趋势的进一步思考">8. 我对这条趋势的进一步思考</a>
-<ul>
-<li><a href="#8-1-rsi-更像系统能力-而不是单一模型能力">8.1 RSI 更像系统能力，而不是单一模型能力</a></li>
-<li><a href="#8-2-加速会先表现为并行化-而不是-一个超级研究员">8.2 加速会先表现为并行化，而不是“一个超级研究员”</a></li>
-<li><a href="#8-3-验证能力必须至少和生成能力同步增长">8.3 验证能力必须至少和生成能力同步增长</a></li>
-<li><a href="#8-4-人类角色会从生产者转向治理者">8.4 人类角色会从生产者转向治理者</a></li>
-</ul></li>
-<li><a href="#9-结语-我们尚未进入闭环-但已经进入反馈阶段">9. 结语：我们尚未进入闭环，但已经进入反馈阶段</a></li>
-<li><a href="#参考资料">参考资料</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Anthropic 内部正在发生一个值得关注的变化：AI 不再只是被研究和开发的产品，也开始参与开发 AI 的过程。从补全代码，到自主修改代码库、运行实验、组织并行 Agent，Claude 正逐渐进入模型研发循环本身。</p>
 
@@ -655,7 +614,48 @@ AI：实现、运行、搜索、并行化、记录与初步评价
 </blockquote>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-从辅助工具到改进循环的一部分">1. 从辅助工具到改进循环的一部分</a></li>
+<li><a href="#2-外部趋势-agent-可以可靠完成的任务正在变长">2. 外部趋势：Agent 可以可靠完成的任务正在变长</a></li>
+<li><a href="#3-anthropic-内部-claude-已经参与了多少工作">3. Anthropic 内部：Claude 已经参与了多少工作？</a>
+<ul>
+<li><a href="#3-1-超过-80-的合并代码由-claude-编写">3.1 超过 80% 的合并代码由 Claude 编写</a></li>
+<li><a href="#3-2-ai-开始完成原本不会被安排的工作">3.2 AI 开始完成原本不会被安排的工作</a></li>
+<li><a href="#3-3-代码质量从可用走向接近人类">3.3 代码质量从可用走向接近人类</a></li>
+</ul></li>
+<li><a href="#4-从工程执行到研究执行">4. 从工程执行到研究执行</a>
+<ul>
+<li><a href="#4-1-在目标明确时-实验优化已表现出超人能力">4.1 在目标明确时，实验优化已表现出超人能力</a></li>
+<li><a href="#4-2-agent-已能自己设计一组实验-但问题仍由人选择">4.2 Agent 已能自己设计一组实验，但问题仍由人选择</a></li>
+</ul></li>
+<li><a href="#5-真正缺失的一环-research-taste">5. 真正缺失的一环：Research Taste</a></li>
+<li><a href="#6-工作方式将怎样改变">6. 工作方式将怎样改变？</a></li>
+<li><a href="#7-三种可能的未来">7. 三种可能的未来</a>
+<ul>
+<li><a href="#未来一-能力曲线进入平台期-但今天的能力广泛扩散">未来一：能力曲线进入平台期，但今天的能力广泛扩散</a></li>
+<li><a href="#未来二-持续复合加速-但人类保留方向权">未来二：持续复合加速，但人类保留方向权</a></li>
+<li><a href="#未来三-完整递归自我改进">未来三：完整递归自我改进</a></li>
+</ul></li>
+<li><a href="#8-我对这条趋势的进一步思考">8. 我对这条趋势的进一步思考</a>
+<ul>
+<li><a href="#8-1-rsi-更像系统能力-而不是单一模型能力">8.1 RSI 更像系统能力，而不是单一模型能力</a></li>
+<li><a href="#8-2-加速会先表现为并行化-而不是-一个超级研究员">8.2 加速会先表现为并行化，而不是“一个超级研究员”</a></li>
+<li><a href="#8-3-验证能力必须至少和生成能力同步增长">8.3 验证能力必须至少和生成能力同步增长</a></li>
+<li><a href="#8-4-人类角色会从生产者转向治理者">8.4 人类角色会从生产者转向治理者</a></li>
+</ul></li>
+<li><a href="#9-结语-我们尚未进入闭环-但已经进入反馈阶段">9. 结语：我们尚未进入闭环，但已经进入反馈阶段</a></li>
+<li><a href="#参考资料">参考资料</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

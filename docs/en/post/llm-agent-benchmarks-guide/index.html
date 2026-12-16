@@ -56,7 +56,7 @@ This guide maps common evaluations from static question answering to agents comp
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/llm-agent-benchmarks-guide/">
 <meta name="site-language-route" data-language="en" content="/en/post/llm-agent-benchmarks-guide/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,68 +245,7 @@ This guide maps common evaluations from static question answering to agents comp
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-are-we-evaluating-a-model-or-a-system">1. Are we evaluating a model or a system?</a></li>
-<li><a href="#2-quick-reference">2. Quick reference</a></li>
-<li><a href="#3-composite-indices-evaluation-suites-and-leaderboards">3. Composite indices, evaluation suites, and leaderboards</a>
-<ul>
-<li><a href="#artificial-analysis-intelligence-index">Artificial Analysis Intelligence Index</a></li>
-<li><a href="#lmarena-preference-rather-than-objective-correctness">LMArena: preference rather than objective correctness</a></li>
-<li><a href="#helm-a-transparent-evaluation-framework">HELM: a transparent evaluation framework</a></li>
-<li><a href="#livebench-and-the-open-llm-leaderboard">LiveBench and the Open LLM Leaderboard</a></li>
-</ul></li>
-<li><a href="#4-knowledge-commonsense-and-textual-reasoning">4. Knowledge, commonsense, and textual reasoning</a>
-<ul>
-<li><a href="#arc-e-and-arc-c">ARC-E and ARC-C</a></li>
-<li><a href="#hellaswag-and-winogrande">HellaSwag and WinoGrande</a></li>
-<li><a href="#mmlu-and-mmlu-pro">MMLU and MMLU-Pro</a></li>
-<li><a href="#gpqa">GPQA</a></li>
-</ul></li>
-<li><a href="#5-mathematical-reasoning">5. Mathematical reasoning</a>
-<ul>
-<li><a href="#gsm8k">GSM8K</a></li>
-<li><a href="#math-math-500-and-aime">MATH, MATH-500, and AIME</a></li>
-</ul></li>
-<li><a href="#6-function-level-code-generation">6. Function-level code generation</a>
-<ul>
-<li><a href="#humaneval-and-mbpp">HumanEval and MBPP</a></li>
-<li><a href="#livecodebench">LiveCodeBench</a></li>
-</ul></li>
-<li><a href="#7-repository-level-engineering-swe-bench-and-swe-agent">7. Repository-level engineering: SWE-bench and SWE-agent</a>
-<ul>
-<li><a href="#swe-bench">SWE-bench</a></li>
-<li><a href="#swe-agent">SWE-agent</a></li>
-</ul></li>
-<li><a href="#8-function-calling-and-tool-use">8. Function calling and tool use</a>
-<ul>
-<li><a href="#bfcl">BFCL</a></li>
-<li><a href="#toolbench">ToolBench</a></li>
-<li><a href="#τ-bench">τ-bench</a></li>
-</ul></li>
-<li><a href="#9-general-browser-and-computer-use-agents">9. General, browser, and computer-use agents</a>
-<ul>
-<li><a href="#gaia">GAIA</a></li>
-<li><a href="#agentbench">AgentBench</a></li>
-<li><a href="#webarena">WebArena</a></li>
-<li><a href="#osworld">OSWorld</a></li>
-<li><a href="#paperbench">PaperBench</a></li>
-</ul></li>
-<li><a href="#10-reading-the-metrics">10. Reading the metrics</a></li>
-<li><a href="#11-selecting-benchmarks-for-your-use-case">11. Selecting benchmarks for your use case</a></li>
-<li><a href="#12-why-high-benchmark-scores-do-not-guarantee-product-reliability">12. Why high benchmark scores do not guarantee product reliability</a></li>
-<li><a href="#conclusion">Conclusion</a></li>
-<li><a href="#primary-references">Primary references</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Model reports often list the Artificial Analysis Intelligence Index, LMArena, HELM, ARC-E, MMLU, GSM8K, SWE-bench, GAIA, WebArena, and OSWorld side by side. Their scores are not interchangeable: the list mixes composite indices and leaderboards with individual benchmarks, each using different tasks, tools, environments, inference budgets, and scoring rules.</p>
 
@@ -937,7 +876,68 @@ long-horizon professional work
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-are-we-evaluating-a-model-or-a-system">1. Are we evaluating a model or a system?</a></li>
+<li><a href="#2-quick-reference">2. Quick reference</a></li>
+<li><a href="#3-composite-indices-evaluation-suites-and-leaderboards">3. Composite indices, evaluation suites, and leaderboards</a>
+<ul>
+<li><a href="#artificial-analysis-intelligence-index">Artificial Analysis Intelligence Index</a></li>
+<li><a href="#lmarena-preference-rather-than-objective-correctness">LMArena: preference rather than objective correctness</a></li>
+<li><a href="#helm-a-transparent-evaluation-framework">HELM: a transparent evaluation framework</a></li>
+<li><a href="#livebench-and-the-open-llm-leaderboard">LiveBench and the Open LLM Leaderboard</a></li>
+</ul></li>
+<li><a href="#4-knowledge-commonsense-and-textual-reasoning">4. Knowledge, commonsense, and textual reasoning</a>
+<ul>
+<li><a href="#arc-e-and-arc-c">ARC-E and ARC-C</a></li>
+<li><a href="#hellaswag-and-winogrande">HellaSwag and WinoGrande</a></li>
+<li><a href="#mmlu-and-mmlu-pro">MMLU and MMLU-Pro</a></li>
+<li><a href="#gpqa">GPQA</a></li>
+</ul></li>
+<li><a href="#5-mathematical-reasoning">5. Mathematical reasoning</a>
+<ul>
+<li><a href="#gsm8k">GSM8K</a></li>
+<li><a href="#math-math-500-and-aime">MATH, MATH-500, and AIME</a></li>
+</ul></li>
+<li><a href="#6-function-level-code-generation">6. Function-level code generation</a>
+<ul>
+<li><a href="#humaneval-and-mbpp">HumanEval and MBPP</a></li>
+<li><a href="#livecodebench">LiveCodeBench</a></li>
+</ul></li>
+<li><a href="#7-repository-level-engineering-swe-bench-and-swe-agent">7. Repository-level engineering: SWE-bench and SWE-agent</a>
+<ul>
+<li><a href="#swe-bench">SWE-bench</a></li>
+<li><a href="#swe-agent">SWE-agent</a></li>
+</ul></li>
+<li><a href="#8-function-calling-and-tool-use">8. Function calling and tool use</a>
+<ul>
+<li><a href="#bfcl">BFCL</a></li>
+<li><a href="#toolbench">ToolBench</a></li>
+<li><a href="#τ-bench">τ-bench</a></li>
+</ul></li>
+<li><a href="#9-general-browser-and-computer-use-agents">9. General, browser, and computer-use agents</a>
+<ul>
+<li><a href="#gaia">GAIA</a></li>
+<li><a href="#agentbench">AgentBench</a></li>
+<li><a href="#webarena">WebArena</a></li>
+<li><a href="#osworld">OSWorld</a></li>
+<li><a href="#paperbench">PaperBench</a></li>
+</ul></li>
+<li><a href="#10-reading-the-metrics">10. Reading the metrics</a></li>
+<li><a href="#11-selecting-benchmarks-for-your-use-case">11. Selecting benchmarks for your use case</a></li>
+<li><a href="#12-why-high-benchmark-scores-do-not-guarantee-product-reliability">12. Why high benchmark scores do not guarantee product reliability</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+<li><a href="#primary-references">Primary references</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

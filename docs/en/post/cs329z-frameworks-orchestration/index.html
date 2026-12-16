@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/cs329z-frameworks-orchestration/">
 <meta name="site-language-route" data-language="en" content="/en/post/cs329z-frameworks-orchestration/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,40 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-the-three-pillars-of-an-ai-system">1. The three pillars of an AI system</a></li>
-<li><a href="#2-the-framework-landscape-separate-layers-before-choosing-tools">2. The framework landscape: separate layers before choosing tools</a></li>
-<li><a href="#3-dspy-langgraph-and-temporal-solve-different-problems">3. DSPy, LangGraph, and Temporal solve different problems</a>
-<ul>
-<li><a href="#3-1-dspy-optimize-the-llm-program-instead-of-hand-tuning-every-prompt">3.1 DSPy: optimize the LLM program instead of hand-tuning every prompt</a></li>
-<li><a href="#3-2-langgraph-represent-the-agent-as-a-stateful-graph">3.2 LangGraph: represent the agent as a stateful graph</a></li>
-<li><a href="#3-3-temporal-make-an-already-designed-process-finish-reliably">3.3 Temporal: make an already-designed process finish reliably</a></li>
-</ul></li>
-<li><a href="#4-what-is-an-agent-harness">4. What is an agent harness?</a></li>
-<li><a href="#5-three-harness-philosophies-openhands-pi-agent-and-openclaw">5. Three harness philosophies: OpenHands, Pi Agent, and OpenClaw</a>
-<ul>
-<li><a href="#5-1-openhands-event-history-and-a-persistent-terminal">5.1 OpenHands: event history and a persistent terminal</a></li>
-<li><a href="#5-2-pi-agent-a-tiny-tool-surface-and-branching-history">5.2 Pi Agent: a tiny tool surface and branching history</a></li>
-<li><a href="#5-3-openclaw-a-long-lived-personal-agent">5.3 OpenClaw: a long-lived personal agent</a></li>
-</ul></li>
-<li><a href="#6-the-same-model-can-become-a-different-agent-under-a-different-harness">6. The same model can become a different agent under a different harness</a></li>
-<li><a href="#7-meta-harness-search-the-harness-design-space-automatically">7. Meta-Harness: search the harness design space automatically</a></li>
-<li><a href="#8-why-agents-need-durable-orchestration">8. Why agents need durable orchestration</a></li>
-<li><a href="#9-telemetry-without-a-trace-an-agent-cannot-be-debugged">9. Telemetry: without a trace, an agent cannot be debugged</a></li>
-<li><a href="#10-shepherd-make-execution-inspectable-and-reversible">10. Shepherd: make execution inspectable and reversible</a></li>
-<li><a href="#11-let-evals-choose-the-architecture-not-framework-popularity">11. Let evals choose the architecture, not framework popularity</a></li>
-<li><a href="#conclusion-the-model-is-the-engine-the-harness-determines-how-it-works">Conclusion: the model is the engine; the harness determines how it works</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>A model that can call tools is not yet a production-ready agent.</p>
 
@@ -744,7 +711,40 @@ Evals          decide whether the system actually improved</code></pre></td></tr
 <p>Once a task grows from one model call into dozens of steps, several hours, or a persistent service, product quality is determined not only by the model but by the harness and runtime infrastructure built around it.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-the-three-pillars-of-an-ai-system">1. The three pillars of an AI system</a></li>
+<li><a href="#2-the-framework-landscape-separate-layers-before-choosing-tools">2. The framework landscape: separate layers before choosing tools</a></li>
+<li><a href="#3-dspy-langgraph-and-temporal-solve-different-problems">3. DSPy, LangGraph, and Temporal solve different problems</a>
+<ul>
+<li><a href="#3-1-dspy-optimize-the-llm-program-instead-of-hand-tuning-every-prompt">3.1 DSPy: optimize the LLM program instead of hand-tuning every prompt</a></li>
+<li><a href="#3-2-langgraph-represent-the-agent-as-a-stateful-graph">3.2 LangGraph: represent the agent as a stateful graph</a></li>
+<li><a href="#3-3-temporal-make-an-already-designed-process-finish-reliably">3.3 Temporal: make an already-designed process finish reliably</a></li>
+</ul></li>
+<li><a href="#4-what-is-an-agent-harness">4. What is an agent harness?</a></li>
+<li><a href="#5-three-harness-philosophies-openhands-pi-agent-and-openclaw">5. Three harness philosophies: OpenHands, Pi Agent, and OpenClaw</a>
+<ul>
+<li><a href="#5-1-openhands-event-history-and-a-persistent-terminal">5.1 OpenHands: event history and a persistent terminal</a></li>
+<li><a href="#5-2-pi-agent-a-tiny-tool-surface-and-branching-history">5.2 Pi Agent: a tiny tool surface and branching history</a></li>
+<li><a href="#5-3-openclaw-a-long-lived-personal-agent">5.3 OpenClaw: a long-lived personal agent</a></li>
+</ul></li>
+<li><a href="#6-the-same-model-can-become-a-different-agent-under-a-different-harness">6. The same model can become a different agent under a different harness</a></li>
+<li><a href="#7-meta-harness-search-the-harness-design-space-automatically">7. Meta-Harness: search the harness design space automatically</a></li>
+<li><a href="#8-why-agents-need-durable-orchestration">8. Why agents need durable orchestration</a></li>
+<li><a href="#9-telemetry-without-a-trace-an-agent-cannot-be-debugged">9. Telemetry: without a trace, an agent cannot be debugged</a></li>
+<li><a href="#10-shepherd-make-execution-inspectable-and-reversible">10. Shepherd: make execution inspectable and reversible</a></li>
+<li><a href="#11-let-evals-choose-the-architecture-not-framework-popularity">11. Let evals choose the architecture, not framework popularity</a></li>
+<li><a href="#conclusion-the-model-is-the-engine-the-harness-determines-how-it-works">Conclusion: the model is the engine; the harness determines how it works</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

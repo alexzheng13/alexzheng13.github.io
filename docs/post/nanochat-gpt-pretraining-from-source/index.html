@@ -57,7 +57,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/nanochat-gpt-pretraining-from-source/">
 <meta name="site-language-route" data-language="en" content="/en/post/nanochat-gpt-pretraining-from-source/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -250,54 +250,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#0-默认参数-先看训练脚本暴露了什么">0. 默认参数：先看训练脚本暴露了什么</a></li>
-<li><a href="#1-seed-可复现从哪里开始">1. Seed：可复现从哪里开始</a></li>
-<li><a href="#2-distributed-data-parallel">2. Distributed Data Parallel</a>
-<ul>
-<li><a href="#为什么计时前后需要-synchronize">为什么计时前后需要 synchronize</a></li>
-</ul></li>
-<li><a href="#3-w-b-只让主进程记录实验">3. W&amp;B：只让主进程记录实验</a></li>
-<li><a href="#4-build-model-meta-从-depth-推导模型尺寸">4. <code>build_model_meta</code>：从 depth 推导模型尺寸</a></li>
-<li><a href="#5-gpt-初始化与前向数据流">5. GPT 初始化与前向数据流</a>
-<ul>
-<li><a href="#5-1-meta-device-分配存储-初始化权重">5.1 Meta device → 分配存储 → 初始化权重</a></li>
-<li><a href="#5-2-embedding-blocks-与-lm-head">5.2 Embedding、Blocks 与 LM Head</a></li>
-<li><a href="#5-3-沿张量形状走一遍">5.3 沿张量形状走一遍</a></li>
-<li><a href="#5-4-value-embedding">5.4 Value Embedding</a></li>
-<li><a href="#5-5-输出-logits-与-loss">5.5 输出 logits 与 loss</a></li>
-<li><a href="#5-6-init-weights">5.6 <code>init_weights</code></a></li>
-</ul></li>
-<li><a href="#6-决定训练时长-batch-学习率与权重衰减">6. 决定训练时长、batch、学习率与权重衰减</a>
-<ul>
-<li><a href="#6-1-用参数量估计-token-horizon">6.1 用参数量估计 token horizon</a></li>
-<li><a href="#6-2-估计总-batch-size">6.2 估计总 batch size</a></li>
-<li><a href="#6-3-根据-batch-缩放学习率">6.3 根据 batch 缩放学习率</a></li>
-<li><a href="#6-4-缩放-weight-decay">6.4 缩放 weight decay</a></li>
-</ul></li>
-<li><a href="#7-初始化-optimizer">7. 初始化 Optimizer</a></li>
-<li><a href="#8-初始化训练与验证-dataloader">8. 初始化训练与验证 DataLoader</a></li>
-<li><a href="#9-计算-grad-accum-steps">9. 计算 <code>grad_accum_steps</code></a></li>
-<li><a href="#10-单步训练">10. 单步训练</a>
-<ul>
-<li><a href="#10-1-梯度累积">10.1 梯度累积</a></li>
-<li><a href="#10-2-learning-rate-schedule">10.2 Learning-rate schedule</a></li>
-<li><a href="#10-3-muon-momentum-与-weight-decay">10.3 Muon momentum 与 weight decay</a></li>
-</ul></li>
-<li><a href="#11-nanochat-与标准简易-transformer-有什么不同">11. nanochat 与标准简易 Transformer 有什么不同</a></li>
-<li><a href="#总结">总结</a></li>
-<li><a href="#参考资料">参考资料</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>本文沿着 <code>scripts/base_train.py</code> 的执行顺序阅读 nanochat：从命令行参数、随机种子和 DDP 环境开始，依次进入模型构建、权重初始化、Scaling Laws、优化器、DataLoader、梯度累积与单步训练。重点不是抽象介绍 GPT，而是理解源码中的每一段配置如何落到真实训练过程里。</p>
 
@@ -1545,7 +1498,54 @@ $$</p>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#0-默认参数-先看训练脚本暴露了什么">0. 默认参数：先看训练脚本暴露了什么</a></li>
+<li><a href="#1-seed-可复现从哪里开始">1. Seed：可复现从哪里开始</a></li>
+<li><a href="#2-distributed-data-parallel">2. Distributed Data Parallel</a>
+<ul>
+<li><a href="#为什么计时前后需要-synchronize">为什么计时前后需要 synchronize</a></li>
+</ul></li>
+<li><a href="#3-w-b-只让主进程记录实验">3. W&amp;B：只让主进程记录实验</a></li>
+<li><a href="#4-build-model-meta-从-depth-推导模型尺寸">4. <code>build_model_meta</code>：从 depth 推导模型尺寸</a></li>
+<li><a href="#5-gpt-初始化与前向数据流">5. GPT 初始化与前向数据流</a>
+<ul>
+<li><a href="#5-1-meta-device-分配存储-初始化权重">5.1 Meta device → 分配存储 → 初始化权重</a></li>
+<li><a href="#5-2-embedding-blocks-与-lm-head">5.2 Embedding、Blocks 与 LM Head</a></li>
+<li><a href="#5-3-沿张量形状走一遍">5.3 沿张量形状走一遍</a></li>
+<li><a href="#5-4-value-embedding">5.4 Value Embedding</a></li>
+<li><a href="#5-5-输出-logits-与-loss">5.5 输出 logits 与 loss</a></li>
+<li><a href="#5-6-init-weights">5.6 <code>init_weights</code></a></li>
+</ul></li>
+<li><a href="#6-决定训练时长-batch-学习率与权重衰减">6. 决定训练时长、batch、学习率与权重衰减</a>
+<ul>
+<li><a href="#6-1-用参数量估计-token-horizon">6.1 用参数量估计 token horizon</a></li>
+<li><a href="#6-2-估计总-batch-size">6.2 估计总 batch size</a></li>
+<li><a href="#6-3-根据-batch-缩放学习率">6.3 根据 batch 缩放学习率</a></li>
+<li><a href="#6-4-缩放-weight-decay">6.4 缩放 weight decay</a></li>
+</ul></li>
+<li><a href="#7-初始化-optimizer">7. 初始化 Optimizer</a></li>
+<li><a href="#8-初始化训练与验证-dataloader">8. 初始化训练与验证 DataLoader</a></li>
+<li><a href="#9-计算-grad-accum-steps">9. 计算 <code>grad_accum_steps</code></a></li>
+<li><a href="#10-单步训练">10. 单步训练</a>
+<ul>
+<li><a href="#10-1-梯度累积">10.1 梯度累积</a></li>
+<li><a href="#10-2-learning-rate-schedule">10.2 Learning-rate schedule</a></li>
+<li><a href="#10-3-muon-momentum-与-weight-decay">10.3 Muon momentum 与 weight decay</a></li>
+</ul></li>
+<li><a href="#11-nanochat-与标准简易-transformer-有什么不同">11. nanochat 与标准简易 Transformer 有什么不同</a></li>
+<li><a href="#总结">总结</a></li>
+<li><a href="#参考资料">参考资料</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

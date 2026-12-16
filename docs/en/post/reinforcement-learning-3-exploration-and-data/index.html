@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-3-exploration-and-data/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-3-exploration-and-data/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,27 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-exploration-versus-exploitation">1. Exploration versus exploitation</a></li>
-<li><a href="#2-epsilon-greedy">2. $\epsilon$-greedy</a></li>
-<li><a href="#3-ucb-explore-uncertain-actions-selectively">3. UCB: explore uncertain actions selectively</a></li>
-<li><a href="#4-thompson-sampling">4. Thompson sampling</a></li>
-<li><a href="#5-on-policy-versus-off-policy">5. On-policy versus off-policy</a></li>
-<li><a href="#6-online-versus-offline">6. Online versus offline</a></li>
-<li><a href="#7-data-sources-define-the-capability-boundary">7. Data sources define the capability boundary</a></li>
-<li><a href="#8-reward-design-and-goodhart-s-law">8. Reward design and Goodhart&rsquo;s law</a></li>
-<li><a href="#9-the-bridge-to-llm-post-training">9. The bridge to LLM post-training</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Reinforcement learning must decide more than how to update parameters. It must also decide <strong>where the next training example should come from</strong>.</p>
 
@@ -539,7 +519,27 @@ $$</p>
 <p>The remaining articles will treat these as separate topics: RLHF; DPO and GRPO; and Agentic RL. Those notes are still being developed, so the first three articles keep a clean boundary around classical RL foundations, algorithms, exploration, and data.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-exploration-versus-exploitation">1. Exploration versus exploitation</a></li>
+<li><a href="#2-epsilon-greedy">2. $\epsilon$-greedy</a></li>
+<li><a href="#3-ucb-explore-uncertain-actions-selectively">3. UCB: explore uncertain actions selectively</a></li>
+<li><a href="#4-thompson-sampling">4. Thompson sampling</a></li>
+<li><a href="#5-on-policy-versus-off-policy">5. On-policy versus off-policy</a></li>
+<li><a href="#6-online-versus-offline">6. Online versus offline</a></li>
+<li><a href="#7-data-sources-define-the-capability-boundary">7. Data sources define the capability boundary</a></li>
+<li><a href="#8-reward-design-and-goodhart-s-law">8. Reward design and Goodhart&rsquo;s law</a></li>
+<li><a href="#9-the-bridge-to-llm-post-training">9. The bridge to LLM post-training</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

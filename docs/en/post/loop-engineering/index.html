@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/loop-engineering/">
 <meta name="site-language-route" data-language="en" content="/en/post/loop-engineering/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,70 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-what-does-each-perspective-design">1. What does each perspective design?</a></li>
-<li><a href="#2-harness-engineering-enable-work-inside-a-project">2. Harness engineering: enable work inside a project</a></li>
-<li><a href="#3-loop-engineering-progress-through-feedback">3. Loop engineering: progress through feedback</a>
-<ul>
-<li><a href="#goals-timers-and-events-why-does-the-loop-run-again">Goals, timers and events: why does the loop run again?</a></li>
-</ul></li>
-<li><a href="#4-putting-loops-to-work">4. Putting loops to work</a>
-<ul>
-<li><a href="#automations-opportunities-to-run">Automations: opportunities to run</a>
-<ul>
-<li><a href="#in-session-follow-up-return-to-the-same-piece-of-work">In-session follow-up: return to the same piece of work</a></li>
-<li><a href="#local-and-cloud-where-the-work-runs">Local and cloud: where the work runs</a></li>
-<li><a href="#events-and-self-managed-scheduling-let-changes-arrive">Events and self-managed scheduling: let changes arrive</a></li>
-</ul></li>
-<li><a href="#worktrees-isolated-file-changes">Worktrees: isolated file changes</a></li>
-<li><a href="#skills-reusable-working-methods">Skills: reusable working methods</a></li>
-<li><a href="#connectors-access-to-real-systems">Connectors: access to real systems</a></li>
-<li><a href="#sub-agents-separate-production-from-judgment">Sub-agents: separate production from judgment</a></li>
-<li><a href="#external-state-recoverable-progress">External state: recoverable progress</a></li>
-<li><a href="#a-complete-example-morning-issue-triage">A complete example: morning issue triage</a></li>
-<li><a href="#maker-checker-separation-needs-a-real-acceptance-boundary">Maker/Checker separation needs a real acceptance boundary</a>
-<ul>
-<li><a href="#who-can-mark-a-feature-passing">Who can mark a feature passing?</a></li>
-</ul></li>
-<li><a href="#autoresearch-a-repeatable-experiment-ratchet">autoresearch: a repeatable experiment ratchet</a>
-<ul>
-<li><a href="#what-stays-fixed-and-what-improves">What stays fixed, and what improves?</a></li>
-<li><a href="#the-nine-step-cycle">The nine-step cycle</a></li>
-<li><a href="#more-than-a-lower-score">More than a lower score</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#5-graph-engineering-make-collaboration-executable">5. Graph engineering: make collaboration executable</a>
-<ul>
-<li><a href="#four-components">Four components</a></li>
-<li><a href="#define-the-handoff-state-first">Define the handoff state first</a></li>
-<li><a href="#nodes-and-back-edges">Nodes and back edges</a></li>
-<li><a href="#checkpoints-and-recovery-state-is-only-part-of-the-problem">Checkpoints and recovery: state is only part of the problem</a></li>
-<li><a href="#graphs-and-workflows-do-not-reinvent-the-history">Graphs and workflows: do not reinvent the history</a></li>
-</ul></li>
-<li><a href="#6-who-can-change-a-goal-or-veto-a-result">6. Who can change a goal or veto a result?</a></li>
-<li><a href="#7-costs-shared-by-loops-and-graphs">7. Costs shared by loops and graphs</a>
-<ul>
-<li><a href="#verification-debt-production-outpaces-checking">Verification debt: production outpaces checking</a></li>
-<li><a href="#comprehension-rot-the-code-outgrows-the-team-s-mental-model">Comprehension rot: the code outgrows the team&rsquo;s mental model</a></li>
-<li><a href="#cognitive-surrender-outsourcing-the-judgment-too">Cognitive surrender: outsourcing the judgment too</a></li>
-<li><a href="#token-and-runtime-costs-paying-for-history-again">Token and runtime costs: paying for history again</a></li>
-<li><a href="#orchestration-tax-growing-the-review-queue">Orchestration tax: growing the review queue</a></li>
-</ul></li>
-<li><a href="#8-when-do-you-need-a-harness-loop-or-graph">8. When do you need a harness, loop or graph?</a>
-<ul>
-<li><a href="#references-and-templates">References and templates</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Repairing a login failure raises three sets of engineering questions: which files can the agent access and where can it run tests; how should it continue after a failure and when should it stop; and, if investigation, implementation and review are separate, who receives the work next?</p>
 
@@ -1243,7 +1180,70 @@ d4e5f6g  0.000000  0.0         crash     double width; out of memory</code></pre
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-what-does-each-perspective-design">1. What does each perspective design?</a></li>
+<li><a href="#2-harness-engineering-enable-work-inside-a-project">2. Harness engineering: enable work inside a project</a></li>
+<li><a href="#3-loop-engineering-progress-through-feedback">3. Loop engineering: progress through feedback</a>
+<ul>
+<li><a href="#goals-timers-and-events-why-does-the-loop-run-again">Goals, timers and events: why does the loop run again?</a></li>
+</ul></li>
+<li><a href="#4-putting-loops-to-work">4. Putting loops to work</a>
+<ul>
+<li><a href="#automations-opportunities-to-run">Automations: opportunities to run</a>
+<ul>
+<li><a href="#in-session-follow-up-return-to-the-same-piece-of-work">In-session follow-up: return to the same piece of work</a></li>
+<li><a href="#local-and-cloud-where-the-work-runs">Local and cloud: where the work runs</a></li>
+<li><a href="#events-and-self-managed-scheduling-let-changes-arrive">Events and self-managed scheduling: let changes arrive</a></li>
+</ul></li>
+<li><a href="#worktrees-isolated-file-changes">Worktrees: isolated file changes</a></li>
+<li><a href="#skills-reusable-working-methods">Skills: reusable working methods</a></li>
+<li><a href="#connectors-access-to-real-systems">Connectors: access to real systems</a></li>
+<li><a href="#sub-agents-separate-production-from-judgment">Sub-agents: separate production from judgment</a></li>
+<li><a href="#external-state-recoverable-progress">External state: recoverable progress</a></li>
+<li><a href="#a-complete-example-morning-issue-triage">A complete example: morning issue triage</a></li>
+<li><a href="#maker-checker-separation-needs-a-real-acceptance-boundary">Maker/Checker separation needs a real acceptance boundary</a>
+<ul>
+<li><a href="#who-can-mark-a-feature-passing">Who can mark a feature passing?</a></li>
+</ul></li>
+<li><a href="#autoresearch-a-repeatable-experiment-ratchet">autoresearch: a repeatable experiment ratchet</a>
+<ul>
+<li><a href="#what-stays-fixed-and-what-improves">What stays fixed, and what improves?</a></li>
+<li><a href="#the-nine-step-cycle">The nine-step cycle</a></li>
+<li><a href="#more-than-a-lower-score">More than a lower score</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#5-graph-engineering-make-collaboration-executable">5. Graph engineering: make collaboration executable</a>
+<ul>
+<li><a href="#four-components">Four components</a></li>
+<li><a href="#define-the-handoff-state-first">Define the handoff state first</a></li>
+<li><a href="#nodes-and-back-edges">Nodes and back edges</a></li>
+<li><a href="#checkpoints-and-recovery-state-is-only-part-of-the-problem">Checkpoints and recovery: state is only part of the problem</a></li>
+<li><a href="#graphs-and-workflows-do-not-reinvent-the-history">Graphs and workflows: do not reinvent the history</a></li>
+</ul></li>
+<li><a href="#6-who-can-change-a-goal-or-veto-a-result">6. Who can change a goal or veto a result?</a></li>
+<li><a href="#7-costs-shared-by-loops-and-graphs">7. Costs shared by loops and graphs</a>
+<ul>
+<li><a href="#verification-debt-production-outpaces-checking">Verification debt: production outpaces checking</a></li>
+<li><a href="#comprehension-rot-the-code-outgrows-the-team-s-mental-model">Comprehension rot: the code outgrows the team&rsquo;s mental model</a></li>
+<li><a href="#cognitive-surrender-outsourcing-the-judgment-too">Cognitive surrender: outsourcing the judgment too</a></li>
+<li><a href="#token-and-runtime-costs-paying-for-history-again">Token and runtime costs: paying for history again</a></li>
+<li><a href="#orchestration-tax-growing-the-review-queue">Orchestration tax: growing the review queue</a></li>
+</ul></li>
+<li><a href="#8-when-do-you-need-a-harness-loop-or-graph">8. When do you need a harness, loop or graph?</a>
+<ul>
+<li><a href="#references-and-templates">References and templates</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

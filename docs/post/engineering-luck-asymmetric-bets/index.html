@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/engineering-luck-asymmetric-bets/">
 <meta name="site-language-route" data-language="en" content="/en/post/engineering-luck-asymmetric-bets/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,32 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-多数人在策略上的两个底层误判">1. 多数人在策略上的两个底层误判</a>
-<ul>
-<li><a href="#1-1-把-幂律世界-当成-平均斯坦-来玩">1.1 把“幂律世界”当成“平均斯坦”来玩</a></li>
-<li><a href="#1-2-心理学上对低胜率的本能排斥">1.2 心理学上对低胜率的本能排斥</a></li>
-</ul></li>
-<li><a href="#2-背后的数学与概率机制">2. 背后的数学与概率机制</a>
-<ul>
-<li><a href="#2-1-用独立试验次数-n-覆盖低单次概率-p">2.1 用独立试验次数 $N$ 覆盖低单次概率 $p$</a></li>
-<li><a href="#2-2-收益不对称与做多波动率-convexity">2.2 收益不对称与做多波动率（Convexity）</a></li>
-<li><a href="#2-3-破产零容忍与杠铃策略-barbell-strategy">2.3 破产零容忍与杠铃策略（Barbell Strategy）</a></li>
-</ul></li>
-<li><a href="#3-真实商业案例">3. 真实商业案例</a></li>
-<li><a href="#4-两个普通人的-5-年演化对比">4. 两个普通人的 5 年演化对比</a></li>
-<li><a href="#5-落地的三条检验标准">5. 落地的三条检验标准</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <blockquote>
 <p>不要试图提高自己“单次成功”的概率，而是把行动改造成一个“低成本、高频、公开暴露的非对称赌局系统”——直接接受 90% 以上的失败率，把下行封死，把上行暴露给非线性放大的随机结果。</p>
@@ -440,7 +415,32 @@ E[\text{收益}] = N \cdot \bigl(p \cdot U - (1 - p) \cdot c\bigr)
 <p>大多数人把一生耗在试图用 5 年时间把那个本就极难改变的 $p$ 从 $2\%$ 提升到 $5\%$；而系统性制造运气的人，只做三件事：把单次成本 $c$ 封死，把独立公开试验次数 $N$ 拉高，再把上行空间 $U$ 打开，剩下的交给大数定律。</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-多数人在策略上的两个底层误判">1. 多数人在策略上的两个底层误判</a>
+<ul>
+<li><a href="#1-1-把-幂律世界-当成-平均斯坦-来玩">1.1 把“幂律世界”当成“平均斯坦”来玩</a></li>
+<li><a href="#1-2-心理学上对低胜率的本能排斥">1.2 心理学上对低胜率的本能排斥</a></li>
+</ul></li>
+<li><a href="#2-背后的数学与概率机制">2. 背后的数学与概率机制</a>
+<ul>
+<li><a href="#2-1-用独立试验次数-n-覆盖低单次概率-p">2.1 用独立试验次数 $N$ 覆盖低单次概率 $p$</a></li>
+<li><a href="#2-2-收益不对称与做多波动率-convexity">2.2 收益不对称与做多波动率（Convexity）</a></li>
+<li><a href="#2-3-破产零容忍与杠铃策略-barbell-strategy">2.3 破产零容忍与杠铃策略（Barbell Strategy）</a></li>
+</ul></li>
+<li><a href="#3-真实商业案例">3. 真实商业案例</a></li>
+<li><a href="#4-两个普通人的-5-年演化对比">4. 两个普通人的 5 年演化对比</a></li>
+<li><a href="#5-落地的三条检验标准">5. 落地的三条检验标准</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

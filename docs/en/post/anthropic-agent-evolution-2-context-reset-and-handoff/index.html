@@ -56,7 +56,7 @@ Anthropic&amp;rsquo;s first long-running agent harness answered with a simple pr
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-evolution-2-context-reset-and-handoff/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-evolution-2-context-reset-and-handoff/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,29 +245,7 @@ Anthropic&rsquo;s first long-running agent harness answered with a simple princi
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-why-is-compaction-not-enough">1. Why Is Compaction Not Enough?</a></li>
-<li><a href="#2-two-roles-initializer-and-coding-agent">2. Two Roles: Initializer and Coding Agent</a>
-<ul>
-<li><a href="#2-1-initializer-agent">2.1 Initializer Agent</a></li>
-<li><a href="#2-2-coding-agent">2.2 Coding Agent</a></li>
-</ul></li>
-<li><a href="#3-what-does-a-structured-handoff-carry">3. What Does a Structured Handoff Carry?</a></li>
-<li><a href="#4-why-one-feature-at-a-time">4. Why One Feature at a Time?</a></li>
-<li><a href="#5-testing-is-part-of-the-handoff">5. Testing Is Part of the Handoff</a></li>
-<li><a href="#6-limits-of-this-generation">6. Limits of This Generation</a></li>
-<li><a href="#sources">Sources</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>The central tension in long-running work is not whether a model can write code. It is that a task may last hours or days while every context window is finite. Replaying the entire history eventually creates both capacity and noise problems.</p>
 
@@ -399,7 +377,29 @@ Anthropic&rsquo;s first long-running agent harness answered with a simple princi
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-why-is-compaction-not-enough">1. Why Is Compaction Not Enough?</a></li>
+<li><a href="#2-two-roles-initializer-and-coding-agent">2. Two Roles: Initializer and Coding Agent</a>
+<ul>
+<li><a href="#2-1-initializer-agent">2.1 Initializer Agent</a></li>
+<li><a href="#2-2-coding-agent">2.2 Coding Agent</a></li>
+</ul></li>
+<li><a href="#3-what-does-a-structured-handoff-carry">3. What Does a Structured Handoff Carry?</a></li>
+<li><a href="#4-why-one-feature-at-a-time">4. Why One Feature at a Time?</a></li>
+<li><a href="#5-testing-is-part-of-the-handoff">5. Testing Is Part of the Handoff</a></li>
+<li><a href="#6-limits-of-this-generation">6. Limits of This Generation</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

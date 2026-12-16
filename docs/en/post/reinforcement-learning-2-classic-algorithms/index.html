@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-2-classic-algorithms/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-2-classic-algorithms/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,31 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-model-based-and-model-free-learning">1. Model-based and model-free learning</a></li>
-<li><a href="#2-dp-mc-and-td-three-ways-to-estimate-value">2. DP, MC, and TD: three ways to estimate value</a>
-<ul>
-<li><a href="#2-1-dynamic-programming">2.1 Dynamic programming</a></li>
-<li><a href="#2-2-monte-carlo">2.2 Monte Carlo</a></li>
-<li><a href="#2-3-temporal-difference-learning">2.3 Temporal difference learning</a></li>
-</ul></li>
-<li><a href="#3-q-learning">3. Q-Learning</a></li>
-<li><a href="#4-dqn-replacing-the-q-table-with-a-network">4. DQN: replacing the Q-table with a network</a></li>
-<li><a href="#5-policy-gradients">5. Policy gradients</a></li>
-<li><a href="#6-actor-critic">6. Actor-Critic</a></li>
-<li><a href="#7-ppo-constrain-policy-updates">7. PPO: constrain policy updates</a></li>
-<li><a href="#8-what-each-method-solves">8. What each method solves</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p><a href="/en/post/reinforcement-learning-1-foundations/">Part I</a> established MDPs, value functions, and Bellman equations. Now the practical question is: <strong>when the environment is unknown, states cannot be enumerated, and policies are neural networks, how do we actually learn values or policies?</strong></p>
 
@@ -586,7 +562,31 @@ $$</p>
 <p>These algorithms are not a simple replacement chain. The right method depends on action type, sampling cost, available data, and whether interaction is possible. Part III focuses on exactly those data questions.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-model-based-and-model-free-learning">1. Model-based and model-free learning</a></li>
+<li><a href="#2-dp-mc-and-td-three-ways-to-estimate-value">2. DP, MC, and TD: three ways to estimate value</a>
+<ul>
+<li><a href="#2-1-dynamic-programming">2.1 Dynamic programming</a></li>
+<li><a href="#2-2-monte-carlo">2.2 Monte Carlo</a></li>
+<li><a href="#2-3-temporal-difference-learning">2.3 Temporal difference learning</a></li>
+</ul></li>
+<li><a href="#3-q-learning">3. Q-Learning</a></li>
+<li><a href="#4-dqn-replacing-the-q-table-with-a-network">4. DQN: replacing the Q-table with a network</a></li>
+<li><a href="#5-policy-gradients">5. Policy gradients</a></li>
+<li><a href="#6-actor-critic">6. Actor-Critic</a></li>
+<li><a href="#7-ppo-constrain-policy-updates">7. PPO: constrain policy updates</a></li>
+<li><a href="#8-what-each-method-solves">8. What each method solves</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

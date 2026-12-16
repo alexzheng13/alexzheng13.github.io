@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/cs329z-context-management-patterns/">
 <meta name="site-language-route" data-language="en" content="/en/post/cs329z-context-management-patterns/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,40 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-两个原则-保持专注-保留连续性">1. 两个原则：保持专注，保留连续性</a>
-<ul>
-<li><a href="#保持专注-只带入当前任务真正需要的信息">保持专注：只带入当前任务真正需要的信息</a></li>
-<li><a href="#保留连续性-压缩之后还能接着工作">保留连续性：压缩之后还能接着工作</a></li>
-<li><a href="#连续性与-kv-cache-是两个层面">连续性与 KV Cache 是两个层面</a></li>
-</ul></li>
-<li><a href="#2-persistent-event-log-历史完整保存-模型输入按需构建">2. Persistent Event Log：历史完整保存，模型输入按需构建</a></li>
-<li><a href="#3-memory-offloading-把知识放到窗口之外">3. Memory Offloading：把知识放到窗口之外</a></li>
-<li><a href="#4-compaction-把历史压缩成可继续执行的状态">4. Compaction：把历史压缩成可继续执行的状态</a></li>
-<li><a href="#5-observation-masking-先处理最占空间的旧工具输出">5. Observation Masking：先处理最占空间的旧工具输出</a>
-<ul>
-<li><a href="#它与-compaction-的差别">它与 Compaction 的差别</a></li>
-<li><a href="#实验说明了什么">实验说明了什么？</a></li>
-</ul></li>
-<li><a href="#6-context-isolation-让子任务拥有自己的上下文">6. Context Isolation：让子任务拥有自己的上下文</a>
-<ul>
-<li><a href="#progressive-disclosure-需要时再加载">Progressive Disclosure：需要时再加载</a></li>
-</ul></li>
-<li><a href="#7-五种模式怎样组合">7. 五种模式怎样组合？</a></li>
-<li><a href="#8-用-write-select-compress-isolate-检查设计">8. 用 Write、Select、Compress、Isolate 检查设计</a></li>
-<li><a href="#9-怎样判断上下文管理有效">9. 怎样判断上下文管理有效？</a></li>
-<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>一个编码 Agent 刚开始修 Bug 时，往往很清楚目标：找到原因、修改代码、运行测试。几十轮之后，上下文里却堆满了搜索结果、文件片段、终端日志和已经放弃的方案。用户最初提出的约束仍在历史里，但下一次决策未必还能正确利用它们。</p>
 
@@ -720,7 +687,40 @@ Observation: 保留当前完整输出</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-两个原则-保持专注-保留连续性">1. 两个原则：保持专注，保留连续性</a>
+<ul>
+<li><a href="#保持专注-只带入当前任务真正需要的信息">保持专注：只带入当前任务真正需要的信息</a></li>
+<li><a href="#保留连续性-压缩之后还能接着工作">保留连续性：压缩之后还能接着工作</a></li>
+<li><a href="#连续性与-kv-cache-是两个层面">连续性与 KV Cache 是两个层面</a></li>
+</ul></li>
+<li><a href="#2-persistent-event-log-历史完整保存-模型输入按需构建">2. Persistent Event Log：历史完整保存，模型输入按需构建</a></li>
+<li><a href="#3-memory-offloading-把知识放到窗口之外">3. Memory Offloading：把知识放到窗口之外</a></li>
+<li><a href="#4-compaction-把历史压缩成可继续执行的状态">4. Compaction：把历史压缩成可继续执行的状态</a></li>
+<li><a href="#5-observation-masking-先处理最占空间的旧工具输出">5. Observation Masking：先处理最占空间的旧工具输出</a>
+<ul>
+<li><a href="#它与-compaction-的差别">它与 Compaction 的差别</a></li>
+<li><a href="#实验说明了什么">实验说明了什么？</a></li>
+</ul></li>
+<li><a href="#6-context-isolation-让子任务拥有自己的上下文">6. Context Isolation：让子任务拥有自己的上下文</a>
+<ul>
+<li><a href="#progressive-disclosure-需要时再加载">Progressive Disclosure：需要时再加载</a></li>
+</ul></li>
+<li><a href="#7-五种模式怎样组合">7. 五种模式怎样组合？</a></li>
+<li><a href="#8-用-write-select-compress-isolate-检查设计">8. 用 Write、Select、Compress、Isolate 检查设计</a></li>
+<li><a href="#9-怎样判断上下文管理有效">9. 怎样判断上下文管理有效？</a></li>
+<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

@@ -56,7 +56,7 @@ This first article in the “Anthropic Agent Evolution” series establishes the
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-evolution-1-from-workflows-to-agents/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-evolution-1-from-workflows-to-agents/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,31 +245,7 @@ This first article in the “Anthropic Agent Evolution” series establishes the
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-the-starting-point-the-augmented-llm">1. The Starting Point: The Augmented LLM</a></li>
-<li><a href="#2-workflows-encode-known-paths-in-software">2. Workflows: Encode Known Paths in Software</a>
-<ul>
-<li><a href="#2-1-prompt-chaining">2.1 Prompt Chaining</a></li>
-<li><a href="#2-2-routing">2.2 Routing</a></li>
-<li><a href="#2-3-parallelization">2.3 Parallelization</a></li>
-<li><a href="#2-4-orchestrator-workers">2.4 Orchestrator–Workers</a></li>
-<li><a href="#2-5-evaluator-optimizer">2.5 Evaluator–Optimizer</a></li>
-</ul></li>
-<li><a href="#3-agents-let-the-model-direct-the-process">3. Agents: Let the Model Direct the Process</a></li>
-<li><a href="#4-why-does-the-model-need-a-harness">4. Why Does the Model Need a Harness?</a></li>
-<li><a href="#5-a-practical-complexity-ladder">5. A Practical Complexity Ladder</a></li>
-<li><a href="#sources">Sources</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>“Agent” is often used as a broad label for any system that calls tools or takes multiple steps. Anthropic&rsquo;s engineering work offers a more useful distinction: <strong>a workflow follows code paths defined in advance; an agent lets the model dynamically choose its process from environmental feedback.</strong></p>
 
@@ -419,7 +395,31 @@ This first article in the “Anthropic Agent Evolution” series establishes the
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-the-starting-point-the-augmented-llm">1. The Starting Point: The Augmented LLM</a></li>
+<li><a href="#2-workflows-encode-known-paths-in-software">2. Workflows: Encode Known Paths in Software</a>
+<ul>
+<li><a href="#2-1-prompt-chaining">2.1 Prompt Chaining</a></li>
+<li><a href="#2-2-routing">2.2 Routing</a></li>
+<li><a href="#2-3-parallelization">2.3 Parallelization</a></li>
+<li><a href="#2-4-orchestrator-workers">2.4 Orchestrator–Workers</a></li>
+<li><a href="#2-5-evaluator-optimizer">2.5 Evaluator–Optimizer</a></li>
+</ul></li>
+<li><a href="#3-agents-let-the-model-direct-the-process">3. Agents: Let the Model Direct the Process</a></li>
+<li><a href="#4-why-does-the-model-need-a-harness">4. Why Does the Model Need a Harness?</a></li>
+<li><a href="#5-a-practical-complexity-ladder">5. A Practical Complexity Ladder</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

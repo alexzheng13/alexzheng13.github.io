@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-4-instructgpt-rlhf/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-4-instructgpt-rlhf/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,56 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-data-and-outputs-of-the-three-stages">1. Data and outputs of the three stages</a></li>
-<li><a href="#2-step-1-sft-learns-from-demonstrations">2. Step 1: SFT learns from demonstrations</a>
-<ul>
-<li><a href="#from-plausible-continuation-to-useful-task-completion">From plausible continuation to useful task completion</a></li>
-<li><a href="#what-the-sft-loss-optimizes">What the SFT loss optimizes</a></li>
-<li><a href="#source-examples-and-the-chat-template">Source: examples and the chat template</a></li>
-<li><a href="#source-training-settings-and-loss-masking">Source: training settings and loss masking</a></li>
-</ul></li>
-<li><a href="#3-step-2-a-reward-model-learns-comparisons">3. Step 2: a Reward Model learns comparisons</a>
-<ul>
-<li><a href="#preference-data-need-not-define-one-perfect-answer">Preference data need not define one perfect answer</a></li>
-<li><a href="#from-a-score-difference-to-a-preference-probability">From a score difference to a preference probability</a></li>
-<li><a href="#source-a-scalar-head-on-the-last-valid-token">Source: a scalar head on the last valid token</a></li>
-<li><a href="#accuracy-margins-and-the-limits-of-score-interpretation">Accuracy, margins and the limits of score interpretation</a></li>
-<li><a href="#why-saving-only-the-head-breaks-the-handoff">Why saving only the head breaks the handoff</a></li>
-</ul></li>
-<li><a href="#4-step-3-ppo-learns-from-reward">4. Step 3: PPO learns from reward</a>
-<ul>
-<li><a href="#language-generation-as-sequential-decision-making">Language generation as sequential decision-making</a></li>
-<li><a href="#four-logical-roles-two-trainable-roles">Four logical roles, two trainable roles</a></li>
-<li><a href="#why-subtract-a-kl-penalty">Why subtract a KL penalty?</a></li>
-<li><a href="#critic-and-advantage-better-than-expected-by-how-much">Critic and advantage: better than expected by how much?</a></li>
-<li><a href="#ppo-clipping-and-reference-kl-serve-different-purposes">PPO clipping and reference KL serve different purposes</a></li>
-</ul></li>
-<li><a href="#5-reading-the-ppo-implementation">5. Reading the PPO implementation</a>
-<ul>
-<li><a href="#initializing-actor-and-reference">Initializing Actor and Reference</a></li>
-<li><a href="#the-reward-can-be-heuristic-or-mixed">The reward can be heuristic or mixed</a></li>
-<li><a href="#advantage-without-a-critic-or-gae">Advantage without a Critic or GAE</a></li>
-<li><a href="#averaging-log-probabilities-changes-what-the-ratio-means">Averaging log probabilities changes what the ratio means</a></li>
-<li><a href="#clipping-is-written-down-but-rollouts-are-not-reused">Clipping is written down, but rollouts are not reused</a></li>
-<li><a href="#kl-does-not-contribute-to-the-gradient">KL does not contribute to the gradient</a></li>
-</ul></li>
-<li><a href="#6-how-to-tell-whether-rlhf-actually-helped">6. How to tell whether RLHF actually helped</a></li>
-<li><a href="#7-source-downloads-execution-order-and-provenance">7. Source downloads, execution order and provenance</a>
-<ul>
-<li><a href="#sources-and-license">Sources and license</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>A pretrained language model learns patterns in text by predicting the next token. Training it to answer questions and follow instructions also requires demonstrations and preference data.</p>
 
@@ -1157,7 +1108,56 @@ python rlhf_ppo_train.py</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-data-and-outputs-of-the-three-stages">1. Data and outputs of the three stages</a></li>
+<li><a href="#2-step-1-sft-learns-from-demonstrations">2. Step 1: SFT learns from demonstrations</a>
+<ul>
+<li><a href="#from-plausible-continuation-to-useful-task-completion">From plausible continuation to useful task completion</a></li>
+<li><a href="#what-the-sft-loss-optimizes">What the SFT loss optimizes</a></li>
+<li><a href="#source-examples-and-the-chat-template">Source: examples and the chat template</a></li>
+<li><a href="#source-training-settings-and-loss-masking">Source: training settings and loss masking</a></li>
+</ul></li>
+<li><a href="#3-step-2-a-reward-model-learns-comparisons">3. Step 2: a Reward Model learns comparisons</a>
+<ul>
+<li><a href="#preference-data-need-not-define-one-perfect-answer">Preference data need not define one perfect answer</a></li>
+<li><a href="#from-a-score-difference-to-a-preference-probability">From a score difference to a preference probability</a></li>
+<li><a href="#source-a-scalar-head-on-the-last-valid-token">Source: a scalar head on the last valid token</a></li>
+<li><a href="#accuracy-margins-and-the-limits-of-score-interpretation">Accuracy, margins and the limits of score interpretation</a></li>
+<li><a href="#why-saving-only-the-head-breaks-the-handoff">Why saving only the head breaks the handoff</a></li>
+</ul></li>
+<li><a href="#4-step-3-ppo-learns-from-reward">4. Step 3: PPO learns from reward</a>
+<ul>
+<li><a href="#language-generation-as-sequential-decision-making">Language generation as sequential decision-making</a></li>
+<li><a href="#four-logical-roles-two-trainable-roles">Four logical roles, two trainable roles</a></li>
+<li><a href="#why-subtract-a-kl-penalty">Why subtract a KL penalty?</a></li>
+<li><a href="#critic-and-advantage-better-than-expected-by-how-much">Critic and advantage: better than expected by how much?</a></li>
+<li><a href="#ppo-clipping-and-reference-kl-serve-different-purposes">PPO clipping and reference KL serve different purposes</a></li>
+</ul></li>
+<li><a href="#5-reading-the-ppo-implementation">5. Reading the PPO implementation</a>
+<ul>
+<li><a href="#initializing-actor-and-reference">Initializing Actor and Reference</a></li>
+<li><a href="#the-reward-can-be-heuristic-or-mixed">The reward can be heuristic or mixed</a></li>
+<li><a href="#advantage-without-a-critic-or-gae">Advantage without a Critic or GAE</a></li>
+<li><a href="#averaging-log-probabilities-changes-what-the-ratio-means">Averaging log probabilities changes what the ratio means</a></li>
+<li><a href="#clipping-is-written-down-but-rollouts-are-not-reused">Clipping is written down, but rollouts are not reused</a></li>
+<li><a href="#kl-does-not-contribute-to-the-gradient">KL does not contribute to the gradient</a></li>
+</ul></li>
+<li><a href="#6-how-to-tell-whether-rlhf-actually-helped">6. How to tell whether RLHF actually helped</a></li>
+<li><a href="#7-source-downloads-execution-order-and-provenance">7. Source downloads, execution order and provenance</a>
+<ul>
+<li><a href="#sources-and-license">Sources and license</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

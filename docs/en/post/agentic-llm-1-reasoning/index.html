@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/agentic-llm-1-reasoning/">
 <meta name="site-language-route" data-language="en" content="/en/post/agentic-llm-1-reasoning/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,60 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-first-define-the-boundary-what-is-an-agentic-llm">1. First define the boundary: what is an Agentic LLM?</a>
-<ul>
-<li><a href="#1-1-from-training-a-model-to-using-it">1.1 From training a model to using it</a></li>
-</ul></li>
-<li><a href="#2-why-a-model-may-know-but-still-fail-to-do">2. Why a model may “know” but still fail to “do”</a></li>
-<li><a href="#3-show-examples-before-asking-in-context-learning">3. Show examples before asking: in-context learning</a>
-<ul>
-<li><a href="#zero-shot">Zero-shot</a></li>
-<li><a href="#few-shot">Few-shot</a></li>
-</ul></li>
-<li><a href="#4-make-the-process-visible-chain-of-thought">4. Make the process visible: Chain of Thought</a></li>
-<li><a href="#5-do-not-trust-the-first-path-verification-and-voting">5. Do not trust the first path: verification and voting</a>
-<ul>
-<li><a href="#5-1-self-verification">5.1 Self-verification</a></li>
-<li><a href="#5-2-self-consistency">5.2 Self-consistency</a></li>
-</ul></li>
-<li><a href="#6-let-programs-execute-precisely-pal-interpreters-and-debuggers">6. Let programs execute precisely: PAL, interpreters, and debuggers</a>
-<ul>
-<li><a href="#6-1-program-aided-language-models">6.1 Program-Aided Language Models</a></li>
-<li><a href="#6-2-interpreters-debuggers-and-self-debugging">6.2 Interpreters, debuggers, and self-debugging</a></li>
-</ul></li>
-<li><a href="#7-from-one-chain-to-a-backtrackable-search-tree">7. From one chain to a backtrackable search tree</a>
-<ul>
-<li><a href="#7-1-tree-of-thoughts">7.1 Tree of Thoughts</a></li>
-</ul></li>
-<li><a href="#8-failure-is-not-the-end-self-reflection-and-reusable-experience">8. Failure is not the end: self-reflection and reusable experience</a>
-<ul>
-<li><a href="#8-1-self-refine">8.1 Self-Refine</a></li>
-<li><a href="#8-2-react-the-bridge-from-reasoning-to-action">8.2 ReAct: the bridge from reasoning to action</a></li>
-<li><a href="#8-3-reflexion-extracting-reusable-experience-from-a-trajectory">8.3 Reflexion: extracting reusable experience from a trajectory</a></li>
-<li><a href="#8-4-buffer-of-thoughts">8.4 Buffer of Thoughts</a></li>
-<li><a href="#8-5-other-prompt-improvement-loops">8.5 Other prompt-improvement loops</a></li>
-</ul></li>
-<li><a href="#9-reasoning-also-needs-research-retrieval-augmentation">9. Reasoning also needs research: retrieval augmentation</a></li>
-<li><a href="#10-write-successful-reasoning-back-into-the-model-rlvr-and-grpo">10. Write successful reasoning back into the model: RLVR and GRPO</a>
-<ul>
-<li><a href="#10-1-rlvr">10.1 RLVR</a></li>
-<li><a href="#10-2-grpo">10.2 GRPO</a></li>
-</ul></li>
-<li><a href="#11-a-unified-view-the-model-proposes-the-system-structures-and-verifies">11. A unified view: the model proposes; the system structures and verifies</a></li>
-<li><a href="#12-after-reasoning-action-and-interaction">12. After Reasoning: Action and Interaction</a></li>
-<li><a href="#references">References</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>A model that can answer a question is not necessarily able to complete a task.</p>
 
@@ -1049,7 +996,60 @@ Slow: 17 × 6
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-first-define-the-boundary-what-is-an-agentic-llm">1. First define the boundary: what is an Agentic LLM?</a>
+<ul>
+<li><a href="#1-1-from-training-a-model-to-using-it">1.1 From training a model to using it</a></li>
+</ul></li>
+<li><a href="#2-why-a-model-may-know-but-still-fail-to-do">2. Why a model may “know” but still fail to “do”</a></li>
+<li><a href="#3-show-examples-before-asking-in-context-learning">3. Show examples before asking: in-context learning</a>
+<ul>
+<li><a href="#zero-shot">Zero-shot</a></li>
+<li><a href="#few-shot">Few-shot</a></li>
+</ul></li>
+<li><a href="#4-make-the-process-visible-chain-of-thought">4. Make the process visible: Chain of Thought</a></li>
+<li><a href="#5-do-not-trust-the-first-path-verification-and-voting">5. Do not trust the first path: verification and voting</a>
+<ul>
+<li><a href="#5-1-self-verification">5.1 Self-verification</a></li>
+<li><a href="#5-2-self-consistency">5.2 Self-consistency</a></li>
+</ul></li>
+<li><a href="#6-let-programs-execute-precisely-pal-interpreters-and-debuggers">6. Let programs execute precisely: PAL, interpreters, and debuggers</a>
+<ul>
+<li><a href="#6-1-program-aided-language-models">6.1 Program-Aided Language Models</a></li>
+<li><a href="#6-2-interpreters-debuggers-and-self-debugging">6.2 Interpreters, debuggers, and self-debugging</a></li>
+</ul></li>
+<li><a href="#7-from-one-chain-to-a-backtrackable-search-tree">7. From one chain to a backtrackable search tree</a>
+<ul>
+<li><a href="#7-1-tree-of-thoughts">7.1 Tree of Thoughts</a></li>
+</ul></li>
+<li><a href="#8-failure-is-not-the-end-self-reflection-and-reusable-experience">8. Failure is not the end: self-reflection and reusable experience</a>
+<ul>
+<li><a href="#8-1-self-refine">8.1 Self-Refine</a></li>
+<li><a href="#8-2-react-the-bridge-from-reasoning-to-action">8.2 ReAct: the bridge from reasoning to action</a></li>
+<li><a href="#8-3-reflexion-extracting-reusable-experience-from-a-trajectory">8.3 Reflexion: extracting reusable experience from a trajectory</a></li>
+<li><a href="#8-4-buffer-of-thoughts">8.4 Buffer of Thoughts</a></li>
+<li><a href="#8-5-other-prompt-improvement-loops">8.5 Other prompt-improvement loops</a></li>
+</ul></li>
+<li><a href="#9-reasoning-also-needs-research-retrieval-augmentation">9. Reasoning also needs research: retrieval augmentation</a></li>
+<li><a href="#10-write-successful-reasoning-back-into-the-model-rlvr-and-grpo">10. Write successful reasoning back into the model: RLVR and GRPO</a>
+<ul>
+<li><a href="#10-1-rlvr">10.1 RLVR</a></li>
+<li><a href="#10-2-grpo">10.2 GRPO</a></li>
+</ul></li>
+<li><a href="#11-a-unified-view-the-model-proposes-the-system-structures-and-verifies">11. A unified view: the model proposes; the system structures and verifies</a></li>
+<li><a href="#12-after-reasoning-action-and-interaction">12. After Reasoning: Action and Interaction</a></li>
+<li><a href="#references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

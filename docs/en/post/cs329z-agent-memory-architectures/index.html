@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/cs329z-agent-memory-architectures/">
 <meta name="site-language-route" data-language="en" content="/en/post/cs329z-agent-memory-architectures/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,67 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-what-does-an-agent-lose-without-memory">1. What does an agent lose without memory?</a></li>
-<li><a href="#2-four-memory-types-current-state-experience-facts-and-skills">2. Four memory types: current state, experience, facts, and skills</a>
-<ul>
-<li><a href="#parametric-versus-contextual-memory-is-a-separate-axis">Parametric versus contextual memory is a separate axis</a></li>
-</ul></li>
-<li><a href="#3-architecture-begins-with-what-when-and-how">3. Architecture begins with What, When, and How</a>
-<ul>
-<li><a href="#what-should-be-stored-and-retrieved">What should be stored and retrieved?</a></li>
-<li><a href="#when-should-reads-and-writes-happen">When should reads and writes happen?</a></li>
-<li><a href="#how-should-information-be-stored-and-found">How should information be stored and found?</a></li>
-</ul></li>
-<li><a href="#4-pattern-one-learn-procedures-and-skills-from-experience">4. Pattern one: learn procedures and skills from experience</a>
-<ul>
-<li><a href="#voyager-store-successful-behavior-as-executable-code">Voyager: store successful behavior as executable code</a></li>
-<li><a href="#awm-induce-repeatable-workflows-from-trajectories">AWM: induce repeatable workflows from trajectories</a></li>
-<li><a href="#skill-files-package-methods-for-on-demand-use">Skill files: package methods for on-demand use</a></li>
-</ul></li>
-<li><a href="#5-pattern-two-connect-limited-context-to-tiered-memory">5. Pattern two: connect limited context to tiered memory</a>
-<ul>
-<li><a href="#memgpt-let-the-model-participate-in-memory-management">MemGPT: let the model participate in memory management</a></li>
-<li><a href="#memoryos-add-a-middle-tier-and-long-term-personal-memory">MemoryOS: add a middle tier and long-term personal memory</a></li>
-</ul></li>
-<li><a href="#6-pattern-three-reflect-on-experience-to-form-reusable-conclusions">6. Pattern three: reflect on experience to form reusable conclusions</a>
-<ul>
-<li><a href="#reflexion-preserve-improvements-derived-from-feedback">Reflexion: preserve improvements derived from feedback</a></li>
-<li><a href="#generative-agents-memory-streams-retrieval-planning-and-reflection">Generative Agents: memory streams, retrieval, planning, and reflection</a></li>
-</ul></li>
-<li><a href="#7-pattern-four-maintain-update-and-forget">7. Pattern four: maintain, update, and forget</a>
-<ul>
-<li><a href="#sleep-time-compute-process-context-between-requests">Sleep-time compute: process context between requests</a></li>
-<li><a href="#a-mem-actively-organize-the-memory-itself">A-Mem: actively organize the memory itself</a></li>
-<li><a href="#mem0-assign-explicit-update-actions-to-new-information">Mem0: assign explicit update actions to new information</a></li>
-</ul></li>
-<li><a href="#8-how-the-four-architecture-patterns-fit-together">8. How the four architecture patterns fit together</a></li>
-<li><a href="#9-evaluation-from-recalling-an-answer-to-completing-a-task">9. Evaluation: from recalling an answer to completing a task</a>
-<ul>
-<li><a href="#locomo-retrieval-and-correct-use-are-separate">LoCoMo: retrieval and correct use are separate</a></li>
-<li><a href="#personamem-track-changing-preferences">PersonaMem: track changing preferences</a></li>
-<li><a href="#longmemeval-v2-turn-environment-experience-into-colleague-like-knowledge">LongMemEval-V2: turn environment experience into colleague-like knowledge</a></li>
-<li><a href="#memoryarena-experience-must-improve-later-action">MemoryArena: experience must improve later action</a></li>
-</ul></li>
-<li><a href="#10-three-unresolved-problems">10. Three unresolved problems</a>
-<ul>
-<li><a href="#what-should-be-remembered-or-forgotten">What should be remembered or forgotten?</a></li>
-<li><a href="#trust-privacy-and-user-control">Trust, privacy, and user control</a></li>
-<li><a href="#retrieved-memory-can-still-be-misused">Retrieved memory can still be misused</a></li>
-</ul></li>
-<li><a href="#11-a-practical-memory-record">11. A practical memory record</a></li>
-<li><a href="#sources-and-further-reading">Sources and further reading</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>An assistant can give an excellent answer in one conversation, then ask you to explain your preferences, project, and completed work all over again in the next. It may reason well without connecting that ability to an ongoing history.</p>
 
@@ -857,7 +797,67 @@ NOOP     Leave the current memory unchanged</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-what-does-an-agent-lose-without-memory">1. What does an agent lose without memory?</a></li>
+<li><a href="#2-four-memory-types-current-state-experience-facts-and-skills">2. Four memory types: current state, experience, facts, and skills</a>
+<ul>
+<li><a href="#parametric-versus-contextual-memory-is-a-separate-axis">Parametric versus contextual memory is a separate axis</a></li>
+</ul></li>
+<li><a href="#3-architecture-begins-with-what-when-and-how">3. Architecture begins with What, When, and How</a>
+<ul>
+<li><a href="#what-should-be-stored-and-retrieved">What should be stored and retrieved?</a></li>
+<li><a href="#when-should-reads-and-writes-happen">When should reads and writes happen?</a></li>
+<li><a href="#how-should-information-be-stored-and-found">How should information be stored and found?</a></li>
+</ul></li>
+<li><a href="#4-pattern-one-learn-procedures-and-skills-from-experience">4. Pattern one: learn procedures and skills from experience</a>
+<ul>
+<li><a href="#voyager-store-successful-behavior-as-executable-code">Voyager: store successful behavior as executable code</a></li>
+<li><a href="#awm-induce-repeatable-workflows-from-trajectories">AWM: induce repeatable workflows from trajectories</a></li>
+<li><a href="#skill-files-package-methods-for-on-demand-use">Skill files: package methods for on-demand use</a></li>
+</ul></li>
+<li><a href="#5-pattern-two-connect-limited-context-to-tiered-memory">5. Pattern two: connect limited context to tiered memory</a>
+<ul>
+<li><a href="#memgpt-let-the-model-participate-in-memory-management">MemGPT: let the model participate in memory management</a></li>
+<li><a href="#memoryos-add-a-middle-tier-and-long-term-personal-memory">MemoryOS: add a middle tier and long-term personal memory</a></li>
+</ul></li>
+<li><a href="#6-pattern-three-reflect-on-experience-to-form-reusable-conclusions">6. Pattern three: reflect on experience to form reusable conclusions</a>
+<ul>
+<li><a href="#reflexion-preserve-improvements-derived-from-feedback">Reflexion: preserve improvements derived from feedback</a></li>
+<li><a href="#generative-agents-memory-streams-retrieval-planning-and-reflection">Generative Agents: memory streams, retrieval, planning, and reflection</a></li>
+</ul></li>
+<li><a href="#7-pattern-four-maintain-update-and-forget">7. Pattern four: maintain, update, and forget</a>
+<ul>
+<li><a href="#sleep-time-compute-process-context-between-requests">Sleep-time compute: process context between requests</a></li>
+<li><a href="#a-mem-actively-organize-the-memory-itself">A-Mem: actively organize the memory itself</a></li>
+<li><a href="#mem0-assign-explicit-update-actions-to-new-information">Mem0: assign explicit update actions to new information</a></li>
+</ul></li>
+<li><a href="#8-how-the-four-architecture-patterns-fit-together">8. How the four architecture patterns fit together</a></li>
+<li><a href="#9-evaluation-from-recalling-an-answer-to-completing-a-task">9. Evaluation: from recalling an answer to completing a task</a>
+<ul>
+<li><a href="#locomo-retrieval-and-correct-use-are-separate">LoCoMo: retrieval and correct use are separate</a></li>
+<li><a href="#personamem-track-changing-preferences">PersonaMem: track changing preferences</a></li>
+<li><a href="#longmemeval-v2-turn-environment-experience-into-colleague-like-knowledge">LongMemEval-V2: turn environment experience into colleague-like knowledge</a></li>
+<li><a href="#memoryarena-experience-must-improve-later-action">MemoryArena: experience must improve later action</a></li>
+</ul></li>
+<li><a href="#10-three-unresolved-problems">10. Three unresolved problems</a>
+<ul>
+<li><a href="#what-should-be-remembered-or-forgotten">What should be remembered or forgotten?</a></li>
+<li><a href="#trust-privacy-and-user-control">Trust, privacy, and user control</a></li>
+<li><a href="#retrieved-memory-can-still-be-misused">Retrieved memory can still be misused</a></li>
+</ul></li>
+<li><a href="#11-a-practical-memory-record">11. A practical memory record</a></li>
+<li><a href="#sources-and-further-reading">Sources and further reading</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

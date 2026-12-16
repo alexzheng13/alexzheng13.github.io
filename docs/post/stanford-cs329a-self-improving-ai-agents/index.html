@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/stanford-cs329a-self-improving-ai-agents/">
 <meta name="site-language-route" data-language="en" content="/en/post/stanford-cs329a-self-improving-ai-agents/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,40 +245,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-什么是-self-improving-agent">1. 什么是 Self-Improving Agent？</a></li>
-<li><a href="#2-测试时计算扩展-不要只生成一次">2. 测试时计算扩展：不要只生成一次</a>
-<ul>
-<li><a href="#三种常见策略">三种常见策略</a>
-<ul>
-<li><a href="#2-1-并行采样-best-of-n">2.1 并行采样：Best-of-N</a></li>
-<li><a href="#2-2-顺序修正-sequential-revisions">2.2 顺序修正：Sequential Revisions</a></li>
-<li><a href="#2-3-搜索-beam-search-tree-search">2.3 搜索：Beam Search / Tree Search</a></li>
-</ul></li>
-</ul></li>
-<li><a href="#3-验证器-自我改进系统的瓶颈">3. 验证器：自我改进系统的瓶颈</a>
-<ul>
-<li><a href="#验证器为什么会失败">验证器为什么会失败？</a></li>
-</ul></li>
-<li><a href="#4-工具与环境反馈-让推理接触现实">4. 工具与环境反馈：让推理接触现实</a></li>
-<li><a href="#5-规划与多步推理-搜索一棵行动树">5. 规划与多步推理：搜索一棵行动树</a></li>
-<li><a href="#6-从测试时扩展走向训练时扩展">6. 从测试时扩展走向训练时扩展</a></li>
-<li><a href="#7-deep-research-从静态-rag-到动态搜索">7. Deep Research：从静态 RAG 到动态搜索</a></li>
-<li><a href="#8-如何评估长程-agent">8. 如何评估长程 Agent？</a></li>
-<li><a href="#9-一个统一的工程架构">9. 一个统一的工程架构</a></li>
-<li><a href="#10-结论-反馈质量决定改进上限">10. 结论：反馈质量决定改进上限</a></li>
-<li><a href="#参考资料">参考资料</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Self-Improving AI Agent 并不是一个会无限递归修改自己的神秘系统。更实际的理解是：Agent 在生成、行动、观察和验证之间形成闭环，把推理时获得的反馈用于改进当前答案、后续决策，甚至下一轮训练。</p>
 
@@ -626,7 +593,40 @@ $$</p>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-什么是-self-improving-agent">1. 什么是 Self-Improving Agent？</a></li>
+<li><a href="#2-测试时计算扩展-不要只生成一次">2. 测试时计算扩展：不要只生成一次</a>
+<ul>
+<li><a href="#三种常见策略">三种常见策略</a>
+<ul>
+<li><a href="#2-1-并行采样-best-of-n">2.1 并行采样：Best-of-N</a></li>
+<li><a href="#2-2-顺序修正-sequential-revisions">2.2 顺序修正：Sequential Revisions</a></li>
+<li><a href="#2-3-搜索-beam-search-tree-search">2.3 搜索：Beam Search / Tree Search</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#3-验证器-自我改进系统的瓶颈">3. 验证器：自我改进系统的瓶颈</a>
+<ul>
+<li><a href="#验证器为什么会失败">验证器为什么会失败？</a></li>
+</ul></li>
+<li><a href="#4-工具与环境反馈-让推理接触现实">4. 工具与环境反馈：让推理接触现实</a></li>
+<li><a href="#5-规划与多步推理-搜索一棵行动树">5. 规划与多步推理：搜索一棵行动树</a></li>
+<li><a href="#6-从测试时扩展走向训练时扩展">6. 从测试时扩展走向训练时扩展</a></li>
+<li><a href="#7-deep-research-从静态-rag-到动态搜索">7. Deep Research：从静态 RAG 到动态搜索</a></li>
+<li><a href="#8-如何评估长程-agent">8. 如何评估长程 Agent？</a></li>
+<li><a href="#9-一个统一的工程架构">9. 一个统一的工程架构</a></li>
+<li><a href="#10-结论-反馈质量决定改进上限">10. 结论：反馈质量决定改进上限</a></li>
+<li><a href="#参考资料">参考资料</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

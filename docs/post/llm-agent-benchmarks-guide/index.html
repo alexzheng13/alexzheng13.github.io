@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/llm-agent-benchmarks-guide/">
 <meta name="site-language-route" data-language="en" content="/en/post/llm-agent-benchmarks-guide/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,85 +245,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-benchmark-测的到底是模型-还是系统">1. Benchmark 测的到底是模型，还是系统</a></li>
-<li><a href="#2-一张快速索引表">2. 一张快速索引表</a></li>
-<li><a href="#3-综合指数-评测套件与排行榜">3. 综合指数、评测套件与排行榜</a>
-<ul>
-<li><a href="#3-1-artificial-analysis-intelligence-index">3.1 Artificial Analysis Intelligence Index</a></li>
-<li><a href="#3-2-lmarena-人类偏好-不是客观正确率">3.2 LMArena：人类偏好，不是客观正确率</a></li>
-<li><a href="#3-3-helm-透明-可复现的评测框架">3.3 HELM：透明、可复现的评测框架</a></li>
-<li><a href="#3-4-livebench-与-open-llm-leaderboard">3.4 LiveBench 与 Open LLM Leaderboard</a></li>
-</ul></li>
-<li><a href="#4-知识-常识与文本推理">4. 知识、常识与文本推理</a>
-<ul>
-<li><a href="#4-1-arc-e-与-arc-c-小学科学选择题">4.1 ARC-E 与 ARC-C：小学科学选择题</a></li>
-<li><a href="#4-2-hellaswag-哪个后续事件最合理">4.2 HellaSwag：哪个后续事件最合理</a></li>
-<li><a href="#4-3-winogrande-常识驱动的指代消解">4.3 WinoGrande：常识驱动的指代消解</a></li>
-<li><a href="#4-4-mmlu-与-mmlu-pro-多学科知识地图">4.4 MMLU 与 MMLU-Pro：多学科知识地图</a></li>
-<li><a href="#4-5-gpqa-研究生级-google-proof-科学问题">4.5 GPQA：研究生级“Google-Proof”科学问题</a></li>
-</ul></li>
-<li><a href="#5-数学推理">5. 数学推理</a>
-<ul>
-<li><a href="#5-1-gsm8k-多步小学数学文字题">5.1 GSM8K：多步小学数学文字题</a></li>
-<li><a href="#5-2-math-math-500-竞赛级数学">5.2 MATH / MATH-500：竞赛级数学</a></li>
-<li><a href="#5-3-aime-更高难度-答案易验证">5.3 AIME：更高难度、答案易验证</a></li>
-</ul></li>
-<li><a href="#6-函数级代码生成">6. 函数级代码生成</a>
-<ul>
-<li><a href="#6-1-humaneval">6.1 HumanEval</a></li>
-<li><a href="#6-2-mbpp">6.2 MBPP</a></li>
-<li><a href="#6-3-livecodebench">6.3 LiveCodeBench</a></li>
-</ul></li>
-<li><a href="#7-仓库级软件工程-swe-bench-与-swe-agent">7. 仓库级软件工程：SWE-bench 与 SWE-agent</a>
-<ul>
-<li><a href="#7-1-swe-bench-是什么">7.1 SWE-bench 是什么</a></li>
-<li><a href="#7-2-swe-agent-是什么">7.2 SWE-agent 是什么</a></li>
-</ul></li>
-<li><a href="#8-function-calling-与工具使用">8. Function Calling 与工具使用</a>
-<ul>
-<li><a href="#8-1-bfcl-函数名和参数能否调用正确">8.1 BFCL：函数名和参数能否调用正确</a></li>
-<li><a href="#8-2-toolbench-在大量-api-中选择和组合工具">8.2 ToolBench：在大量 API 中选择和组合工具</a></li>
-<li><a href="#8-3-τ-bench-工具-用户和业务政策同时存在">8.3 τ-bench：工具、用户和业务政策同时存在</a></li>
-</ul></li>
-<li><a href="#9-通用-agent-网页和电脑操作">9. 通用 Agent、网页和电脑操作</a>
-<ul>
-<li><a href="#9-1-gaia-通用-ai-助手">9.1 GAIA：通用 AI 助手</a></li>
-<li><a href="#9-2-agentbench-横跨多种交互环境">9.2 AgentBench：横跨多种交互环境</a></li>
-<li><a href="#9-3-webarena-在可复现网站中完成任务">9.3 WebArena：在可复现网站中完成任务</a></li>
-<li><a href="#9-4-osworld-真实桌面与跨应用操作">9.4 OSWorld：真实桌面与跨应用操作</a></li>
-<li><a href="#9-5-paperbench-复现一篇研究论文">9.5 PaperBench：复现一篇研究论文</a></li>
-</ul></li>
-<li><a href="#10-常见指标应该怎样读">10. 常见指标应该怎样读</a>
-<ul>
-<li><a href="#accuracy-exact-match">Accuracy / Exact Match</a></li>
-<li><a href="#pass-k">pass@k</a></li>
-<li><a href="#resolved-task-success-rate">% Resolved / Task Success Rate</a></li>
-<li><a href="#llm-as-a-judge-rubric-score">LLM-as-a-Judge / Rubric score</a></li>
-<li><a href="#成本-延迟与稳定性">成本、延迟与稳定性</a></li>
-</ul></li>
-<li><a href="#11-如何为自己的模型选择-benchmark">11. 如何为自己的模型选择 benchmark</a></li>
-<li><a href="#12-为什么-benchmark-高分不等于产品可靠">12. 为什么 Benchmark 高分不等于产品可靠</a>
-<ul>
-<li><a href="#数据污染与-benchmark-饱和">数据污染与 benchmark 饱和</a></li>
-<li><a href="#prompt-scaffold-与预算不一致">Prompt、scaffold 与预算不一致</a></li>
-<li><a href="#测试覆盖不足">测试覆盖不足</a></li>
-<li><a href="#平均分隐藏能力结构">平均分隐藏能力结构</a></li>
-<li><a href="#agent-具有随机性">Agent 具有随机性</a></li>
-</ul></li>
-<li><a href="#总结">总结</a></li>
-<li><a href="#主要资料">主要资料</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>看模型发布报告时，我们经常会遇到一长串名字：Artificial Analysis Intelligence Index、LMArena、HELM、ARC-E、MMLU、GSM8K、SWE-bench、GAIA、WebArena、OSWorld……它们的分数不能直接横向比较，因为这里既有综合指数和排行榜，也有单项 benchmark；各自测量的能力、输入形式、可用工具和评分方式都不同。</p>
 
@@ -1149,7 +1071,85 @@ LLM       = 解题框架内部使用的模型</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-benchmark-测的到底是模型-还是系统">1. Benchmark 测的到底是模型，还是系统</a></li>
+<li><a href="#2-一张快速索引表">2. 一张快速索引表</a></li>
+<li><a href="#3-综合指数-评测套件与排行榜">3. 综合指数、评测套件与排行榜</a>
+<ul>
+<li><a href="#3-1-artificial-analysis-intelligence-index">3.1 Artificial Analysis Intelligence Index</a></li>
+<li><a href="#3-2-lmarena-人类偏好-不是客观正确率">3.2 LMArena：人类偏好，不是客观正确率</a></li>
+<li><a href="#3-3-helm-透明-可复现的评测框架">3.3 HELM：透明、可复现的评测框架</a></li>
+<li><a href="#3-4-livebench-与-open-llm-leaderboard">3.4 LiveBench 与 Open LLM Leaderboard</a></li>
+</ul></li>
+<li><a href="#4-知识-常识与文本推理">4. 知识、常识与文本推理</a>
+<ul>
+<li><a href="#4-1-arc-e-与-arc-c-小学科学选择题">4.1 ARC-E 与 ARC-C：小学科学选择题</a></li>
+<li><a href="#4-2-hellaswag-哪个后续事件最合理">4.2 HellaSwag：哪个后续事件最合理</a></li>
+<li><a href="#4-3-winogrande-常识驱动的指代消解">4.3 WinoGrande：常识驱动的指代消解</a></li>
+<li><a href="#4-4-mmlu-与-mmlu-pro-多学科知识地图">4.4 MMLU 与 MMLU-Pro：多学科知识地图</a></li>
+<li><a href="#4-5-gpqa-研究生级-google-proof-科学问题">4.5 GPQA：研究生级“Google-Proof”科学问题</a></li>
+</ul></li>
+<li><a href="#5-数学推理">5. 数学推理</a>
+<ul>
+<li><a href="#5-1-gsm8k-多步小学数学文字题">5.1 GSM8K：多步小学数学文字题</a></li>
+<li><a href="#5-2-math-math-500-竞赛级数学">5.2 MATH / MATH-500：竞赛级数学</a></li>
+<li><a href="#5-3-aime-更高难度-答案易验证">5.3 AIME：更高难度、答案易验证</a></li>
+</ul></li>
+<li><a href="#6-函数级代码生成">6. 函数级代码生成</a>
+<ul>
+<li><a href="#6-1-humaneval">6.1 HumanEval</a></li>
+<li><a href="#6-2-mbpp">6.2 MBPP</a></li>
+<li><a href="#6-3-livecodebench">6.3 LiveCodeBench</a></li>
+</ul></li>
+<li><a href="#7-仓库级软件工程-swe-bench-与-swe-agent">7. 仓库级软件工程：SWE-bench 与 SWE-agent</a>
+<ul>
+<li><a href="#7-1-swe-bench-是什么">7.1 SWE-bench 是什么</a></li>
+<li><a href="#7-2-swe-agent-是什么">7.2 SWE-agent 是什么</a></li>
+</ul></li>
+<li><a href="#8-function-calling-与工具使用">8. Function Calling 与工具使用</a>
+<ul>
+<li><a href="#8-1-bfcl-函数名和参数能否调用正确">8.1 BFCL：函数名和参数能否调用正确</a></li>
+<li><a href="#8-2-toolbench-在大量-api-中选择和组合工具">8.2 ToolBench：在大量 API 中选择和组合工具</a></li>
+<li><a href="#8-3-τ-bench-工具-用户和业务政策同时存在">8.3 τ-bench：工具、用户和业务政策同时存在</a></li>
+</ul></li>
+<li><a href="#9-通用-agent-网页和电脑操作">9. 通用 Agent、网页和电脑操作</a>
+<ul>
+<li><a href="#9-1-gaia-通用-ai-助手">9.1 GAIA：通用 AI 助手</a></li>
+<li><a href="#9-2-agentbench-横跨多种交互环境">9.2 AgentBench：横跨多种交互环境</a></li>
+<li><a href="#9-3-webarena-在可复现网站中完成任务">9.3 WebArena：在可复现网站中完成任务</a></li>
+<li><a href="#9-4-osworld-真实桌面与跨应用操作">9.4 OSWorld：真实桌面与跨应用操作</a></li>
+<li><a href="#9-5-paperbench-复现一篇研究论文">9.5 PaperBench：复现一篇研究论文</a></li>
+</ul></li>
+<li><a href="#10-常见指标应该怎样读">10. 常见指标应该怎样读</a>
+<ul>
+<li><a href="#accuracy-exact-match">Accuracy / Exact Match</a></li>
+<li><a href="#pass-k">pass@k</a></li>
+<li><a href="#resolved-task-success-rate">% Resolved / Task Success Rate</a></li>
+<li><a href="#llm-as-a-judge-rubric-score">LLM-as-a-Judge / Rubric score</a></li>
+<li><a href="#成本-延迟与稳定性">成本、延迟与稳定性</a></li>
+</ul></li>
+<li><a href="#11-如何为自己的模型选择-benchmark">11. 如何为自己的模型选择 benchmark</a></li>
+<li><a href="#12-为什么-benchmark-高分不等于产品可靠">12. 为什么 Benchmark 高分不等于产品可靠</a>
+<ul>
+<li><a href="#数据污染与-benchmark-饱和">数据污染与 benchmark 饱和</a></li>
+<li><a href="#prompt-scaffold-与预算不一致">Prompt、scaffold 与预算不一致</a></li>
+<li><a href="#测试覆盖不足">测试覆盖不足</a></li>
+<li><a href="#平均分隐藏能力结构">平均分隐藏能力结构</a></li>
+<li><a href="#agent-具有随机性">Agent 具有随机性</a></li>
+</ul></li>
+<li><a href="#总结">总结</a></li>
+<li><a href="#主要资料">主要资料</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/cs329z-rag-agentic-retrieval/">
 <meta name="site-language-route" data-language="en" content="/en/post/cs329z-rag-agentic-retrieval/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,65 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-为什么模型还需要检索">1. 为什么模型还需要检索？</a>
-<ul>
-<li><a href="#1-1-retriever-reader-rag-的最小抽象">1.1 Retriever–Reader：RAG 的最小抽象</a></li>
-</ul></li>
-<li><a href="#2-rag-不是一种固定架构">2. RAG 不是一种固定架构</a></li>
-<li><a href="#3-chunking-检索质量从切分开始">3. Chunking：检索质量从切分开始</a>
-<ul>
-<li><a href="#3-1-固定长度切分">3.1 固定长度切分</a></li>
-<li><a href="#3-2-从结构切分到动态切分">3.2 从结构切分到动态切分</a></li>
-</ul></li>
-<li><a href="#4-contextual-retrieval-先补背景-再做混合检索">4. Contextual Retrieval：先补背景，再做混合检索</a>
-<ul>
-<li><a href="#4-1-late-chunking-先理解全文-再汇聚局部">4.1 Late Chunking：先理解全文，再汇聚局部</a></li>
-</ul></li>
-<li><a href="#5-retriever-从精确词项到语义匹配">5. Retriever：从精确词项到语义匹配</a>
-<ul>
-<li><a href="#5-1-bm25-精确匹配仍不可替代">5.1 BM25：精确匹配仍不可替代</a></li>
-<li><a href="#5-2-dpr-把查询与-passage-放到同一个向量空间">5.2 DPR：把查询与 Passage 放到同一个向量空间</a></li>
-<li><a href="#5-3-colbert-保留-token-级证据">5.3 ColBERT：保留 Token 级证据</a></li>
-</ul></li>
-<li><a href="#6-hybrid-search-与-reranking">6. Hybrid Search 与 Reranking</a>
-<ul>
-<li><a href="#6-1-rrf-融合名次-而不是硬凑分数">6.1 RRF：融合名次，而不是硬凑分数</a></li>
-<li><a href="#6-2-cross-encoder-让-query-与-passage-共同注意">6.2 Cross-Encoder：让 Query 与 Passage 共同注意</a></li>
-</ul></li>
-<li><a href="#7-怎样评估-retriever">7. 怎样评估 Retriever？</a>
-<ul>
-<li><a href="#7-1-hit-k-与-failed-k">7.1 Hit@K 与 Failed@K</a></li>
-<li><a href="#7-2-recall-k">7.2 Recall@K</a></li>
-<li><a href="#7-3-mrr-k">7.3 MRR@K</a></li>
-<li><a href="#7-4-ndcg-k">7.4 nDCG@K</a></li>
-</ul></li>
-<li><a href="#8-graphrag-当答案依赖关系与全局结构">8. GraphRAG：当答案依赖关系与全局结构</a></li>
-<li><a href="#9-agentic-rag-把-retrieval-变成-action">9. Agentic RAG：把 Retrieval 变成 Action</a>
-<ul>
-<li><a href="#9-1-self-rag-让模型反思检索与证据">9.1 Self-RAG：让模型反思检索与证据</a></li>
-<li><a href="#9-2-crag-让-critic-决定如何处理结果">9.2 CRAG：让 Critic 决定如何处理结果</a></li>
-<li><a href="#9-3-search-r1-用强化学习训练搜索策略">9.3 Search-R1：用强化学习训练搜索策略</a></li>
-</ul></li>
-<li><a href="#10-rag-的失败通常发生在哪里">10. RAG 的失败通常发生在哪里？</a>
-<ul>
-<li><a href="#10-1-retrieval-层">10.1 Retrieval 层</a></li>
-<li><a href="#10-2-reader-层">10.2 Reader 层</a></li>
-<li><a href="#10-3-agent-loop-层">10.3 Agent Loop 层</a></li>
-</ul></li>
-<li><a href="#11-一条更实用的落地顺序">11. 一条更实用的落地顺序</a></li>
-<li><a href="#结语-rag-的核心是证据控制">结语：RAG 的核心是证据控制</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>RAG 经常被概括为“从向量数据库中找几段文本，再塞进 Prompt”。这个描述没有错，但它忽略了真正困难的部分：<strong>怎样切分知识、怎样兼顾语义与精确匹配、怎样重排、怎样判断证据是否足够，以及什么时候应该再次检索。</strong></p>
 
@@ -923,7 +865,65 @@ Agent Policy 决定何时检索、如何修正、何时停止</code></pre></td><
 <p>经典 RAG 解决的是“给定查询，找哪些内容”；Agentic RAG 继续追问“现在是否该查、该怎么查、查到的够不够”。当 Retrieval 成为 Action，RAG 就不再只是知识外挂，而开始成为 Agent 感知外部世界、验证判断并修正行动的核心机制。</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-为什么模型还需要检索">1. 为什么模型还需要检索？</a>
+<ul>
+<li><a href="#1-1-retriever-reader-rag-的最小抽象">1.1 Retriever–Reader：RAG 的最小抽象</a></li>
+</ul></li>
+<li><a href="#2-rag-不是一种固定架构">2. RAG 不是一种固定架构</a></li>
+<li><a href="#3-chunking-检索质量从切分开始">3. Chunking：检索质量从切分开始</a>
+<ul>
+<li><a href="#3-1-固定长度切分">3.1 固定长度切分</a></li>
+<li><a href="#3-2-从结构切分到动态切分">3.2 从结构切分到动态切分</a></li>
+</ul></li>
+<li><a href="#4-contextual-retrieval-先补背景-再做混合检索">4. Contextual Retrieval：先补背景，再做混合检索</a>
+<ul>
+<li><a href="#4-1-late-chunking-先理解全文-再汇聚局部">4.1 Late Chunking：先理解全文，再汇聚局部</a></li>
+</ul></li>
+<li><a href="#5-retriever-从精确词项到语义匹配">5. Retriever：从精确词项到语义匹配</a>
+<ul>
+<li><a href="#5-1-bm25-精确匹配仍不可替代">5.1 BM25：精确匹配仍不可替代</a></li>
+<li><a href="#5-2-dpr-把查询与-passage-放到同一个向量空间">5.2 DPR：把查询与 Passage 放到同一个向量空间</a></li>
+<li><a href="#5-3-colbert-保留-token-级证据">5.3 ColBERT：保留 Token 级证据</a></li>
+</ul></li>
+<li><a href="#6-hybrid-search-与-reranking">6. Hybrid Search 与 Reranking</a>
+<ul>
+<li><a href="#6-1-rrf-融合名次-而不是硬凑分数">6.1 RRF：融合名次，而不是硬凑分数</a></li>
+<li><a href="#6-2-cross-encoder-让-query-与-passage-共同注意">6.2 Cross-Encoder：让 Query 与 Passage 共同注意</a></li>
+</ul></li>
+<li><a href="#7-怎样评估-retriever">7. 怎样评估 Retriever？</a>
+<ul>
+<li><a href="#7-1-hit-k-与-failed-k">7.1 Hit@K 与 Failed@K</a></li>
+<li><a href="#7-2-recall-k">7.2 Recall@K</a></li>
+<li><a href="#7-3-mrr-k">7.3 MRR@K</a></li>
+<li><a href="#7-4-ndcg-k">7.4 nDCG@K</a></li>
+</ul></li>
+<li><a href="#8-graphrag-当答案依赖关系与全局结构">8. GraphRAG：当答案依赖关系与全局结构</a></li>
+<li><a href="#9-agentic-rag-把-retrieval-变成-action">9. Agentic RAG：把 Retrieval 变成 Action</a>
+<ul>
+<li><a href="#9-1-self-rag-让模型反思检索与证据">9.1 Self-RAG：让模型反思检索与证据</a></li>
+<li><a href="#9-2-crag-让-critic-决定如何处理结果">9.2 CRAG：让 Critic 决定如何处理结果</a></li>
+<li><a href="#9-3-search-r1-用强化学习训练搜索策略">9.3 Search-R1：用强化学习训练搜索策略</a></li>
+</ul></li>
+<li><a href="#10-rag-的失败通常发生在哪里">10. RAG 的失败通常发生在哪里？</a>
+<ul>
+<li><a href="#10-1-retrieval-层">10.1 Retrieval 层</a></li>
+<li><a href="#10-2-reader-层">10.2 Reader 层</a></li>
+<li><a href="#10-3-agent-loop-层">10.3 Agent Loop 层</a></li>
+</ul></li>
+<li><a href="#11-一条更实用的落地顺序">11. 一条更实用的落地顺序</a></li>
+<li><a href="#结语-rag-的核心是证据控制">结语：RAG 的核心是证据控制</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/langchain-agent-builder-memory-system/">
 <meta name="site-language-route" data-language="en" content="/en/post/langchain-agent-builder-memory-system/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,43 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-为什么先为重复任务做记忆">1. 为什么先为重复任务做记忆？</a></li>
-<li><a href="#2-记住事实-与记住做法-是不同的事">2. 记住事实，与记住做法，是不同的事</a></li>
-<li><a href="#3-为什么把记忆表示为文件">3. 为什么把记忆表示为文件？</a>
-<ul>
-<li><a href="#看到的是文件-底层可以是数据库">看到的是文件，底层可以是数据库</a></li>
-</ul></li>
-<li><a href="#4-一次纠正-怎样变成下一次的行为">4. 一次纠正，怎样变成下一次的行为？</a></li>
-<li><a href="#5-怎么知道该改-agents-md-而不是别的文件">5. 怎么知道该改 AGENTS.md，而不是别的文件？</a></li>
-<li><a href="#6-glob-与-grep-怎样配合找记忆">6. glob 与 grep 怎样配合找记忆？</a></li>
-<li><a href="#7-为什么文件式记忆仍然不好做">7. 为什么文件式记忆仍然不好做？</a>
-<ul>
-<li><a href="#判断记不记-记到哪里-需要清楚的指令">判断记不记、记到哪里，需要清楚的指令</a></li>
-<li><a href="#改完不代表文件可用">改完不代表文件可用</a></li>
-<li><a href="#添加个案-不等于总结出规则">添加个案，不等于总结出规则</a></li>
-<li><a href="#能修改记忆-不等于可以随意修改">能修改记忆，不等于可以随意修改</a></li>
-</ul></li>
-<li><a href="#8-这怎样改善-agent-的构建体验">8. 这怎样改善 Agent 的构建体验？</a>
-<ul>
-<li><a href="#无代码-不必再学一套陌生规则">无代码，不必再学一套陌生规则</a></li>
-<li><a href="#构建过程变成试用-反馈与修正">构建过程变成试用、反馈与修正</a></li>
-<li><a href="#文件更便于迁移-但迁移仍有条件">文件更便于迁移，但迁移仍有条件</a></li>
-</ul></li>
-<li><a href="#9-原文当时还计划补什么">9. 原文当时还计划补什么？</a></li>
-<li><a href="#10-把整套机制连起来">10. 把整套机制连起来</a></li>
-<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>一个会议助手第一次把摘要写成大段文字，你纠正它：“以后用列表。”下一次整理另一场会议，它仍然沿用这个要求，而不需要重新提醒。</p>
 
@@ -626,7 +590,43 @@ skills/*/SKILL.md 找 skills 下一级目录中的技能说明
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-为什么先为重复任务做记忆">1. 为什么先为重复任务做记忆？</a></li>
+<li><a href="#2-记住事实-与记住做法-是不同的事">2. 记住事实，与记住做法，是不同的事</a></li>
+<li><a href="#3-为什么把记忆表示为文件">3. 为什么把记忆表示为文件？</a>
+<ul>
+<li><a href="#看到的是文件-底层可以是数据库">看到的是文件，底层可以是数据库</a></li>
+</ul></li>
+<li><a href="#4-一次纠正-怎样变成下一次的行为">4. 一次纠正，怎样变成下一次的行为？</a></li>
+<li><a href="#5-怎么知道该改-agents-md-而不是别的文件">5. 怎么知道该改 AGENTS.md，而不是别的文件？</a></li>
+<li><a href="#6-glob-与-grep-怎样配合找记忆">6. glob 与 grep 怎样配合找记忆？</a></li>
+<li><a href="#7-为什么文件式记忆仍然不好做">7. 为什么文件式记忆仍然不好做？</a>
+<ul>
+<li><a href="#判断记不记-记到哪里-需要清楚的指令">判断记不记、记到哪里，需要清楚的指令</a></li>
+<li><a href="#改完不代表文件可用">改完不代表文件可用</a></li>
+<li><a href="#添加个案-不等于总结出规则">添加个案，不等于总结出规则</a></li>
+<li><a href="#能修改记忆-不等于可以随意修改">能修改记忆，不等于可以随意修改</a></li>
+</ul></li>
+<li><a href="#8-这怎样改善-agent-的构建体验">8. 这怎样改善 Agent 的构建体验？</a>
+<ul>
+<li><a href="#无代码-不必再学一套陌生规则">无代码，不必再学一套陌生规则</a></li>
+<li><a href="#构建过程变成试用-反馈与修正">构建过程变成试用、反馈与修正</a></li>
+<li><a href="#文件更便于迁移-但迁移仍有条件">文件更便于迁移，但迁移仍有条件</a></li>
+</ul></li>
+<li><a href="#9-原文当时还计划补什么">9. 原文当时还计划补什么？</a></li>
+<li><a href="#10-把整套机制连起来">10. 把整套机制连起来</a></li>
+<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

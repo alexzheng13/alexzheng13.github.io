@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/cs329z-rag-agentic-retrieval/">
 <meta name="site-language-route" data-language="en" content="/en/post/cs329z-rag-agentic-retrieval/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,65 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-why-do-capable-models-still-need-retrieval">1. Why do capable models still need retrieval?</a>
-<ul>
-<li><a href="#1-1-retriever-reader-the-minimal-rag-abstraction">1.1 Retriever–Reader: the minimal RAG abstraction</a></li>
-</ul></li>
-<li><a href="#2-rag-is-not-one-fixed-architecture">2. RAG is not one fixed architecture</a></li>
-<li><a href="#3-chunking-retrieval-quality-starts-before-the-index">3. Chunking: retrieval quality starts before the index</a>
-<ul>
-<li><a href="#3-1-fixed-length-chunks">3.1 Fixed-length chunks</a></li>
-<li><a href="#3-2-structural-and-dynamic-chunking">3.2 Structural and dynamic chunking</a></li>
-</ul></li>
-<li><a href="#4-contextual-retrieval-add-context-then-combine-lexical-and-semantic-search">4. Contextual Retrieval: add context, then combine lexical and semantic search</a>
-<ul>
-<li><a href="#4-1-late-chunking-understand-the-document-before-pooling-the-chunk">4.1 Late Chunking: understand the document before pooling the chunk</a></li>
-</ul></li>
-<li><a href="#5-retrievers-from-exact-terms-to-semantic-matching">5. Retrievers: from exact terms to semantic matching</a>
-<ul>
-<li><a href="#5-1-bm25-exact-matching-still-matters">5.1 BM25: exact matching still matters</a></li>
-<li><a href="#5-2-dpr-put-queries-and-passages-in-one-vector-space">5.2 DPR: put queries and passages in one vector space</a></li>
-<li><a href="#5-3-colbert-preserve-token-level-evidence">5.3 ColBERT: preserve token-level evidence</a></li>
-</ul></li>
-<li><a href="#6-hybrid-search-and-reranking">6. Hybrid Search and reranking</a>
-<ul>
-<li><a href="#6-1-rrf-merge-ranks-rather-than-incompatible-scores">6.1 RRF: merge ranks rather than incompatible scores</a></li>
-<li><a href="#6-2-cross-encoders-let-the-query-and-passage-attend-jointly">6.2 Cross-Encoders: let the query and passage attend jointly</a></li>
-</ul></li>
-<li><a href="#7-how-should-a-retriever-be-evaluated">7. How should a Retriever be evaluated?</a>
-<ul>
-<li><a href="#7-1-hit-k-and-failed-k">7.1 Hit@K and Failed@K</a></li>
-<li><a href="#7-2-recall-k">7.2 Recall@K</a></li>
-<li><a href="#7-3-mrr-k">7.3 MRR@K</a></li>
-<li><a href="#7-4-ndcg-k">7.4 nDCG@K</a></li>
-</ul></li>
-<li><a href="#8-graphrag-when-the-answer-depends-on-relationships-and-global-structure">8. GraphRAG: when the answer depends on relationships and global structure</a></li>
-<li><a href="#9-agentic-rag-make-retrieval-an-action">9. Agentic RAG: make retrieval an action</a>
-<ul>
-<li><a href="#9-1-self-rag-reflect-on-retrieval-and-evidence">9.1 Self-RAG: reflect on retrieval and evidence</a></li>
-<li><a href="#9-2-crag-let-a-critic-decide-how-to-handle-the-result">9.2 CRAG: let a critic decide how to handle the result</a></li>
-<li><a href="#9-3-search-r1-learn-a-search-policy-with-reinforcement-learning">9.3 Search-R1: learn a search policy with reinforcement learning</a></li>
-</ul></li>
-<li><a href="#10-where-does-rag-fail">10. Where does RAG fail?</a>
-<ul>
-<li><a href="#10-1-retrieval-failures">10.1 Retrieval failures</a></li>
-<li><a href="#10-2-reader-failures">10.2 Reader failures</a></li>
-<li><a href="#10-3-agent-loop-failures">10.3 Agent-loop failures</a></li>
-</ul></li>
-<li><a href="#11-a-practical-implementation-order">11. A practical implementation order</a></li>
-<li><a href="#conclusion-rag-is-about-controlling-evidence">Conclusion: RAG is about controlling evidence</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>RAG is often summarized as “retrieve a few passages from a vector database and put them in the prompt.” That description is not wrong, but it hides the difficult questions: <strong>How should knowledge be chunked? How do we combine semantic and exact matching? How should candidates be reranked? How do we know whether the evidence is sufficient, and when should the system search again?</strong></p>
 
@@ -923,7 +865,65 @@ Agent policy determines when to search, how to revise, and when to stop.</code><
 <p>Classic RAG asks, “Given this query, what should I retrieve?” Agentic RAG adds, “Should I search now, how should I search, and is the evidence sufficient?” Once retrieval becomes an action, RAG is no longer only a knowledge attachment. It becomes a central mechanism through which an agent observes the external world, verifies its beliefs, and corrects its next move.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-why-do-capable-models-still-need-retrieval">1. Why do capable models still need retrieval?</a>
+<ul>
+<li><a href="#1-1-retriever-reader-the-minimal-rag-abstraction">1.1 Retriever–Reader: the minimal RAG abstraction</a></li>
+</ul></li>
+<li><a href="#2-rag-is-not-one-fixed-architecture">2. RAG is not one fixed architecture</a></li>
+<li><a href="#3-chunking-retrieval-quality-starts-before-the-index">3. Chunking: retrieval quality starts before the index</a>
+<ul>
+<li><a href="#3-1-fixed-length-chunks">3.1 Fixed-length chunks</a></li>
+<li><a href="#3-2-structural-and-dynamic-chunking">3.2 Structural and dynamic chunking</a></li>
+</ul></li>
+<li><a href="#4-contextual-retrieval-add-context-then-combine-lexical-and-semantic-search">4. Contextual Retrieval: add context, then combine lexical and semantic search</a>
+<ul>
+<li><a href="#4-1-late-chunking-understand-the-document-before-pooling-the-chunk">4.1 Late Chunking: understand the document before pooling the chunk</a></li>
+</ul></li>
+<li><a href="#5-retrievers-from-exact-terms-to-semantic-matching">5. Retrievers: from exact terms to semantic matching</a>
+<ul>
+<li><a href="#5-1-bm25-exact-matching-still-matters">5.1 BM25: exact matching still matters</a></li>
+<li><a href="#5-2-dpr-put-queries-and-passages-in-one-vector-space">5.2 DPR: put queries and passages in one vector space</a></li>
+<li><a href="#5-3-colbert-preserve-token-level-evidence">5.3 ColBERT: preserve token-level evidence</a></li>
+</ul></li>
+<li><a href="#6-hybrid-search-and-reranking">6. Hybrid Search and reranking</a>
+<ul>
+<li><a href="#6-1-rrf-merge-ranks-rather-than-incompatible-scores">6.1 RRF: merge ranks rather than incompatible scores</a></li>
+<li><a href="#6-2-cross-encoders-let-the-query-and-passage-attend-jointly">6.2 Cross-Encoders: let the query and passage attend jointly</a></li>
+</ul></li>
+<li><a href="#7-how-should-a-retriever-be-evaluated">7. How should a Retriever be evaluated?</a>
+<ul>
+<li><a href="#7-1-hit-k-and-failed-k">7.1 Hit@K and Failed@K</a></li>
+<li><a href="#7-2-recall-k">7.2 Recall@K</a></li>
+<li><a href="#7-3-mrr-k">7.3 MRR@K</a></li>
+<li><a href="#7-4-ndcg-k">7.4 nDCG@K</a></li>
+</ul></li>
+<li><a href="#8-graphrag-when-the-answer-depends-on-relationships-and-global-structure">8. GraphRAG: when the answer depends on relationships and global structure</a></li>
+<li><a href="#9-agentic-rag-make-retrieval-an-action">9. Agentic RAG: make retrieval an action</a>
+<ul>
+<li><a href="#9-1-self-rag-reflect-on-retrieval-and-evidence">9.1 Self-RAG: reflect on retrieval and evidence</a></li>
+<li><a href="#9-2-crag-let-a-critic-decide-how-to-handle-the-result">9.2 CRAG: let a critic decide how to handle the result</a></li>
+<li><a href="#9-3-search-r1-learn-a-search-policy-with-reinforcement-learning">9.3 Search-R1: learn a search policy with reinforcement learning</a></li>
+</ul></li>
+<li><a href="#10-where-does-rag-fail">10. Where does RAG fail?</a>
+<ul>
+<li><a href="#10-1-retrieval-failures">10.1 Retrieval failures</a></li>
+<li><a href="#10-2-reader-failures">10.2 Reader failures</a></li>
+<li><a href="#10-3-agent-loop-failures">10.3 Agent-loop failures</a></li>
+</ul></li>
+<li><a href="#11-a-practical-implementation-order">11. A practical implementation order</a></li>
+<li><a href="#conclusion-rag-is-about-controlling-evidence">Conclusion: RAG is about controlling evidence</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

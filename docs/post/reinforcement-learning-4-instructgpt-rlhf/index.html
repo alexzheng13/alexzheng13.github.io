@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-4-instructgpt-rlhf/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-4-instructgpt-rlhf/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,56 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-三阶段的数据与产物">1. 三阶段的数据与产物</a></li>
-<li><a href="#2-step-1-sft-用示范教模型怎样回答">2. Step 1：SFT，用示范教模型怎样回答</a>
-<ul>
-<li><a href="#从-合理续写-到-完成用户任务">从“合理续写”到“完成用户任务”</a></li>
-<li><a href="#sft-loss-到底在优化什么">SFT loss 到底在优化什么？</a></li>
-<li><a href="#源码-先构造数据-再应用-chat-template">源码：先构造数据，再应用 Chat Template</a></li>
-<li><a href="#源码-训练配置与一个容易忽略的-mask">源码：训练配置与一个容易忽略的 mask</a></li>
-</ul></li>
-<li><a href="#3-step-2-reward-model-用比较教裁判怎样打分">3. Step 2：Reward Model，用比较教裁判怎样打分</a>
-<ul>
-<li><a href="#偏好数据不要求一个唯一正确答案">偏好数据不要求一个唯一正确答案</a></li>
-<li><a href="#从分差到偏好概率-再到-loss">从分差到偏好概率，再到 loss</a></li>
-<li><a href="#源码-最后一个有效-token-接一个标量-head">源码：最后一个有效 token 接一个标量 head</a></li>
-<li><a href="#accuracy-和-margin-要一起看-但分差不是绝对质量">accuracy 和 margin 要一起看，但分差不是绝对质量</a></li>
-<li><a href="#代码衔接-为什么只保存-head-还不够">代码衔接：为什么只保存 head 还不够？</a></li>
-</ul></li>
-<li><a href="#4-step-3-ppo-让模型根据奖励练习">4. Step 3：PPO，让模型根据奖励练习</a>
-<ul>
-<li><a href="#把语言生成看成序列决策">把语言生成看成序列决策</a></li>
-<li><a href="#四个角色-只有两个需要更新">四个角色，只有两个需要更新</a></li>
-<li><a href="#为什么奖励里还要扣掉-kl">为什么奖励里还要扣掉 KL？</a></li>
-<li><a href="#critic-和-advantage-比预期好多少">Critic 和 Advantage：比预期好多少？</a></li>
-<li><a href="#ppo-clip-与-reference-kl-约束的不是同一件事">PPO clip 与 Reference KL 约束的不是同一件事</a></li>
-</ul></li>
-<li><a href="#5-阅读-ppo-源码-生成-评分-更新之间发生了什么">5. 阅读 PPO 源码：生成、评分、更新之间发生了什么</a>
-<ul>
-<li><a href="#actor-与-reference-的初始化">Actor 与 Reference 的初始化</a></li>
-<li><a href="#奖励可能来自规则-也可能是混合分数">奖励可能来自规则，也可能是混合分数</a></li>
-<li><a href="#优势-这里没有-critic-也没有-gae">优势：这里没有 Critic，也没有 GAE</a></li>
-<li><a href="#log-probability-取平均之后-比例的含义变了">log probability：取平均之后，比例的含义变了</a></li>
-<li><a href="#clip-写出来了-但没有多轮复用-rollout">clip 写出来了，但没有多轮复用 rollout</a></li>
-<li><a href="#kl-没有参与梯度计算">KL 没有参与梯度计算</a></li>
-</ul></li>
-<li><a href="#6-怎样知道三阶段真的带来了改进">6. 怎样知道三阶段真的带来了改进？</a></li>
-<li><a href="#7-代码文件-运行顺序与版本记录">7. 代码文件、运行顺序与版本记录</a>
-<ul>
-<li><a href="#来源与许可">来源与许可</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>预训练语言模型通过预测下一个 token 学习文本中的规律。要把它训练成能回答问题、遵循指令的助手，还需要示范回答和偏好数据。</p>
 
@@ -1163,7 +1114,56 @@ python rlhf_ppo_train.py</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-三阶段的数据与产物">1. 三阶段的数据与产物</a></li>
+<li><a href="#2-step-1-sft-用示范教模型怎样回答">2. Step 1：SFT，用示范教模型怎样回答</a>
+<ul>
+<li><a href="#从-合理续写-到-完成用户任务">从“合理续写”到“完成用户任务”</a></li>
+<li><a href="#sft-loss-到底在优化什么">SFT loss 到底在优化什么？</a></li>
+<li><a href="#源码-先构造数据-再应用-chat-template">源码：先构造数据，再应用 Chat Template</a></li>
+<li><a href="#源码-训练配置与一个容易忽略的-mask">源码：训练配置与一个容易忽略的 mask</a></li>
+</ul></li>
+<li><a href="#3-step-2-reward-model-用比较教裁判怎样打分">3. Step 2：Reward Model，用比较教裁判怎样打分</a>
+<ul>
+<li><a href="#偏好数据不要求一个唯一正确答案">偏好数据不要求一个唯一正确答案</a></li>
+<li><a href="#从分差到偏好概率-再到-loss">从分差到偏好概率，再到 loss</a></li>
+<li><a href="#源码-最后一个有效-token-接一个标量-head">源码：最后一个有效 token 接一个标量 head</a></li>
+<li><a href="#accuracy-和-margin-要一起看-但分差不是绝对质量">accuracy 和 margin 要一起看，但分差不是绝对质量</a></li>
+<li><a href="#代码衔接-为什么只保存-head-还不够">代码衔接：为什么只保存 head 还不够？</a></li>
+</ul></li>
+<li><a href="#4-step-3-ppo-让模型根据奖励练习">4. Step 3：PPO，让模型根据奖励练习</a>
+<ul>
+<li><a href="#把语言生成看成序列决策">把语言生成看成序列决策</a></li>
+<li><a href="#四个角色-只有两个需要更新">四个角色，只有两个需要更新</a></li>
+<li><a href="#为什么奖励里还要扣掉-kl">为什么奖励里还要扣掉 KL？</a></li>
+<li><a href="#critic-和-advantage-比预期好多少">Critic 和 Advantage：比预期好多少？</a></li>
+<li><a href="#ppo-clip-与-reference-kl-约束的不是同一件事">PPO clip 与 Reference KL 约束的不是同一件事</a></li>
+</ul></li>
+<li><a href="#5-阅读-ppo-源码-生成-评分-更新之间发生了什么">5. 阅读 PPO 源码：生成、评分、更新之间发生了什么</a>
+<ul>
+<li><a href="#actor-与-reference-的初始化">Actor 与 Reference 的初始化</a></li>
+<li><a href="#奖励可能来自规则-也可能是混合分数">奖励可能来自规则，也可能是混合分数</a></li>
+<li><a href="#优势-这里没有-critic-也没有-gae">优势：这里没有 Critic，也没有 GAE</a></li>
+<li><a href="#log-probability-取平均之后-比例的含义变了">log probability：取平均之后，比例的含义变了</a></li>
+<li><a href="#clip-写出来了-但没有多轮复用-rollout">clip 写出来了，但没有多轮复用 rollout</a></li>
+<li><a href="#kl-没有参与梯度计算">KL 没有参与梯度计算</a></li>
+</ul></li>
+<li><a href="#6-怎样知道三阶段真的带来了改进">6. 怎样知道三阶段真的带来了改进？</a></li>
+<li><a href="#7-代码文件-运行顺序与版本记录">7. 代码文件、运行顺序与版本记录</a>
+<ul>
+<li><a href="#来源与许可">来源与许可</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

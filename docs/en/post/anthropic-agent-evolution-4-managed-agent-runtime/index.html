@@ -56,7 +56,7 @@ Anthropic Managed Agents answers by decoupling the brain, hands, and session beh
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-evolution-4-managed-agent-runtime/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-evolution-4-managed-agent-runtime/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,32 +245,7 @@ Anthropic Managed Agents answers by decoupling the brain, hands, and session beh
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-four-components-of-an-agent-runtime">1. Four Components of an Agent Runtime</a></li>
-<li><a href="#2-why-does-the-single-container-design-fail">2. Why Does the Single-Container Design Fail?</a></li>
-<li><a href="#3-decouple-the-brain-from-the-hands">3. Decouple the Brain From the Hands</a></li>
-<li><a href="#4-a-session-is-not-a-context-window">4. A Session Is Not a Context Window</a></li>
-<li><a href="#5-security-boundary-credentials-must-stay-outside-the-sandbox">5. Security Boundary: Credentials Must Stay Outside the Sandbox</a></li>
-<li><a href="#6-comparison-with-the-codex-agents-api">6. Comparison With the Codex Agents API</a>
-<ul>
-<li><a href="#6-1-no-environment">6.1 No Environment</a></li>
-<li><a href="#6-2-openai-hosted-environment">6.2 OpenAI-Hosted Environment</a></li>
-<li><a href="#6-3-self-hosted-environment">6.3 Self-Hosted Environment</a></li>
-</ul></li>
-<li><a href="#7-the-shared-direction">7. The Shared Direction</a></li>
-<li><a href="#8-what-changed-across-the-series">8. What Changed Across the Series?</a></li>
-<li><a href="#sources">Sources</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Earlier harnesses focused on how a model could continue work and improve quality. A managed service introduces system questions: how is a session persisted, how does work recover after a harness crash, how can sandboxes be replaced, how do customer VPCs connect, and how are credentials kept away from model-generated code?</p>
 
@@ -451,7 +426,32 @@ Anthropic Managed Agents answers by decoupling the brain, hands, and session beh
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-four-components-of-an-agent-runtime">1. Four Components of an Agent Runtime</a></li>
+<li><a href="#2-why-does-the-single-container-design-fail">2. Why Does the Single-Container Design Fail?</a></li>
+<li><a href="#3-decouple-the-brain-from-the-hands">3. Decouple the Brain From the Hands</a></li>
+<li><a href="#4-a-session-is-not-a-context-window">4. A Session Is Not a Context Window</a></li>
+<li><a href="#5-security-boundary-credentials-must-stay-outside-the-sandbox">5. Security Boundary: Credentials Must Stay Outside the Sandbox</a></li>
+<li><a href="#6-comparison-with-the-codex-agents-api">6. Comparison With the Codex Agents API</a>
+<ul>
+<li><a href="#6-1-no-environment">6.1 No Environment</a></li>
+<li><a href="#6-2-openai-hosted-environment">6.2 OpenAI-Hosted Environment</a></li>
+<li><a href="#6-3-self-hosted-environment">6.3 Self-Hosted Environment</a></li>
+</ul></li>
+<li><a href="#7-the-shared-direction">7. The Shared Direction</a></li>
+<li><a href="#8-what-changed-across-the-series">8. What Changed Across the Series?</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

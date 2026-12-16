@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-skills/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-skills/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,38 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-skills-补上的-是具体的工作方法">1. Skills 补上的，是具体的工作方法</a></li>
-<li><a href="#2-一个-skill-目录里有什么">2. 一个 skill 目录里有什么？</a></li>
-<li><a href="#3-渐进式加载-先看目录-再读正文">3. 渐进式加载：先看目录，再读正文</a>
-<ul>
-<li><a href="#第一层-名称和描述">第一层：名称和描述</a></li>
-<li><a href="#第二层-skill-md-正文">第二层：SKILL.md 正文</a></li>
-<li><a href="#第三层-参考材料与可执行资源">第三层：参考材料与可执行资源</a></li>
-</ul></li>
-<li><a href="#4-从请求到结果-实际发生了什么">4. 从请求到结果，实际发生了什么？</a></li>
-<li><a href="#5-skills-与-prompt-mcp-子-agent-有什么区别">5. Skills 与 Prompt、MCP、子 Agent 有什么区别？</a></li>
-<li><a href="#6-组合与迁移-意味着什么">6. 组合与迁移，意味着什么？</a></li>
-<li><a href="#7-怎样开始使用">7. 怎样开始使用？</a>
-<ul>
-<li><a href="#claude-应用与-claude-code">Claude 应用与 Claude Code</a></li>
-<li><a href="#api-让指定-skill-在执行容器中可用">API：让指定 skill 在执行容器中可用</a></li>
-</ul></li>
-<li><a href="#8-怎样判断一个-skill-是否有用">8. 怎样判断一个 skill 是否有用？</a></li>
-<li><a href="#9-skill-不是权限-也不会自动变成记忆">9. Skill 不是权限，也不会自动变成记忆</a></li>
-<li><a href="#10-从会调用工具-到按方法完成任务">10. 从会调用工具，到按方法完成任务</a></li>
-<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>让一个模型“帮我写篇博客”并不难。难的是让它每次都记得保留源码、正确处理公式、补齐中英文版本，并在发布前检查页面。模型可能具备这些单项能力，却不了解这套具体的工作方法。</p>
 
@@ -637,7 +606,38 @@ description: Turn supplied technical notes into a bilingual blog draft. Use when
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-skills-补上的-是具体的工作方法">1. Skills 补上的，是具体的工作方法</a></li>
+<li><a href="#2-一个-skill-目录里有什么">2. 一个 skill 目录里有什么？</a></li>
+<li><a href="#3-渐进式加载-先看目录-再读正文">3. 渐进式加载：先看目录，再读正文</a>
+<ul>
+<li><a href="#第一层-名称和描述">第一层：名称和描述</a></li>
+<li><a href="#第二层-skill-md-正文">第二层：SKILL.md 正文</a></li>
+<li><a href="#第三层-参考材料与可执行资源">第三层：参考材料与可执行资源</a></li>
+</ul></li>
+<li><a href="#4-从请求到结果-实际发生了什么">4. 从请求到结果，实际发生了什么？</a></li>
+<li><a href="#5-skills-与-prompt-mcp-子-agent-有什么区别">5. Skills 与 Prompt、MCP、子 Agent 有什么区别？</a></li>
+<li><a href="#6-组合与迁移-意味着什么">6. 组合与迁移，意味着什么？</a></li>
+<li><a href="#7-怎样开始使用">7. 怎样开始使用？</a>
+<ul>
+<li><a href="#claude-应用与-claude-code">Claude 应用与 Claude Code</a></li>
+<li><a href="#api-让指定-skill-在执行容器中可用">API：让指定 skill 在执行容器中可用</a></li>
+</ul></li>
+<li><a href="#8-怎样判断一个-skill-是否有用">8. 怎样判断一个 skill 是否有用？</a></li>
+<li><a href="#9-skill-不是权限-也不会自动变成记忆">9. Skill 不是权限，也不会自动变成记忆</a></li>
+<li><a href="#10-从会调用工具-到按方法完成任务">10. 从会调用工具，到按方法完成任务</a></li>
+<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

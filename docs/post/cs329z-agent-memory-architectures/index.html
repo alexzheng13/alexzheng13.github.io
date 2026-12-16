@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/cs329z-agent-memory-architectures/">
 <meta name="site-language-route" data-language="en" content="/en/post/cs329z-agent-memory-architectures/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,67 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-没有记忆-agent-会失去什么">1. 没有记忆，Agent 会失去什么？</a></li>
-<li><a href="#2-四种记忆-当前状态-过去经历-事实与技能">2. 四种记忆：当前状态、过去经历、事实与技能</a>
-<ul>
-<li><a href="#参数记忆与上下文记忆是另一条轴">参数记忆与上下文记忆是另一条轴</a></li>
-</ul></li>
-<li><a href="#3-架构先回答-what-when-how">3. 架构先回答 What、When、How</a>
-<ul>
-<li><a href="#what-保存与召回什么">What：保存与召回什么？</a></li>
-<li><a href="#when-什么时候读写">When：什么时候读写？</a></li>
-<li><a href="#how-使用什么存储与检索机制">How：使用什么存储与检索机制？</a></li>
-</ul></li>
-<li><a href="#4-模式一-从经历中学习程序与技能">4. 模式一：从经历中学习程序与技能</a>
-<ul>
-<li><a href="#voyager-把成功行为保存成可执行代码">Voyager：把成功行为保存成可执行代码</a></li>
-<li><a href="#awm-从轨迹中归纳可重复工作流">AWM：从轨迹中归纳可重复工作流</a></li>
-<li><a href="#skill-files-把方法变成可按需加载的资产">Skill Files：把方法变成可按需加载的资产</a></li>
-</ul></li>
-<li><a href="#5-模式二-分层记忆-让有限上下文连接长期存储">5. 模式二：分层记忆，让有限上下文连接长期存储</a>
-<ul>
-<li><a href="#memgpt-让模型参与管理自己的记忆">MemGPT：让模型参与管理自己的记忆</a></li>
-<li><a href="#memoryos-增加中期层与用户长期画像">MemoryOS：增加中期层与用户长期画像</a></li>
-</ul></li>
-<li><a href="#6-模式三-通过反思-把经历转成可复用结论">6. 模式三：通过反思，把经历转成可复用结论</a>
-<ul>
-<li><a href="#reflexion-从反馈中保留改进经验">Reflexion：从反馈中保留改进经验</a></li>
-<li><a href="#generative-agents-记忆流-检索-计划与反思">Generative Agents：记忆流、检索、计划与反思</a></li>
-</ul></li>
-<li><a href="#7-模式四-维护记忆-持续更新与遗忘">7. 模式四：维护记忆，持续更新与遗忘</a>
-<ul>
-<li><a href="#sleep-time-compute-利用请求之间的时间整理上下文">Sleep-time Compute：利用请求之间的时间整理上下文</a></li>
-<li><a href="#a-mem-让记忆的组织也具有主动性">A-Mem：让记忆的组织也具有主动性</a></li>
-<li><a href="#mem0-让新信息触发明确的更新动作">Mem0：让新信息触发明确的更新动作</a></li>
-</ul></li>
-<li><a href="#8-四类架构可以怎样组合">8. 四类架构可以怎样组合？</a></li>
-<li><a href="#9-记忆评测-从-答得出-走向-做得到">9. 记忆评测：从“答得出”走向“做得到”</a>
-<ul>
-<li><a href="#locomo-长对话里找得到-也要用得对">LoCoMo：长对话里找得到，也要用得对</a></li>
-<li><a href="#personamem-偏好会变-当前回答也要随之变化">PersonaMem：偏好会变，当前回答也要随之变化</a></li>
-<li><a href="#longmemeval-v2-把环境经验变成同事式知识">LongMemEval-V2：把环境经验变成同事式知识</a></li>
-<li><a href="#memoryarena-跨会话经验必须帮助后续行动">MemoryArena：跨会话经验必须帮助后续行动</a></li>
-</ul></li>
-<li><a href="#10-三个仍未解决的问题">10. 三个仍未解决的问题</a>
-<ul>
-<li><a href="#记什么-忘什么">记什么，忘什么？</a></li>
-<li><a href="#记忆可信度-隐私与用户控制">记忆可信度、隐私与用户控制</a></li>
-<li><a href="#检索到了-也可能用错">检索到了，也可能用错</a></li>
-</ul></li>
-<li><a href="#11-一份可落地的记忆记录">11. 一份可落地的记忆记录</a></li>
-<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>一个助手可以在当前对话里给出很好的答案，但到了下一次会话，又需要你重新交代偏好、解释项目、重复上一轮已经完成的工作。它也许很会推理，却没有把这些能力接到一段持续的经历上。</p>
 
@@ -855,7 +795,67 @@ NOOP     没有必要改变当前记忆</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-没有记忆-agent-会失去什么">1. 没有记忆，Agent 会失去什么？</a></li>
+<li><a href="#2-四种记忆-当前状态-过去经历-事实与技能">2. 四种记忆：当前状态、过去经历、事实与技能</a>
+<ul>
+<li><a href="#参数记忆与上下文记忆是另一条轴">参数记忆与上下文记忆是另一条轴</a></li>
+</ul></li>
+<li><a href="#3-架构先回答-what-when-how">3. 架构先回答 What、When、How</a>
+<ul>
+<li><a href="#what-保存与召回什么">What：保存与召回什么？</a></li>
+<li><a href="#when-什么时候读写">When：什么时候读写？</a></li>
+<li><a href="#how-使用什么存储与检索机制">How：使用什么存储与检索机制？</a></li>
+</ul></li>
+<li><a href="#4-模式一-从经历中学习程序与技能">4. 模式一：从经历中学习程序与技能</a>
+<ul>
+<li><a href="#voyager-把成功行为保存成可执行代码">Voyager：把成功行为保存成可执行代码</a></li>
+<li><a href="#awm-从轨迹中归纳可重复工作流">AWM：从轨迹中归纳可重复工作流</a></li>
+<li><a href="#skill-files-把方法变成可按需加载的资产">Skill Files：把方法变成可按需加载的资产</a></li>
+</ul></li>
+<li><a href="#5-模式二-分层记忆-让有限上下文连接长期存储">5. 模式二：分层记忆，让有限上下文连接长期存储</a>
+<ul>
+<li><a href="#memgpt-让模型参与管理自己的记忆">MemGPT：让模型参与管理自己的记忆</a></li>
+<li><a href="#memoryos-增加中期层与用户长期画像">MemoryOS：增加中期层与用户长期画像</a></li>
+</ul></li>
+<li><a href="#6-模式三-通过反思-把经历转成可复用结论">6. 模式三：通过反思，把经历转成可复用结论</a>
+<ul>
+<li><a href="#reflexion-从反馈中保留改进经验">Reflexion：从反馈中保留改进经验</a></li>
+<li><a href="#generative-agents-记忆流-检索-计划与反思">Generative Agents：记忆流、检索、计划与反思</a></li>
+</ul></li>
+<li><a href="#7-模式四-维护记忆-持续更新与遗忘">7. 模式四：维护记忆，持续更新与遗忘</a>
+<ul>
+<li><a href="#sleep-time-compute-利用请求之间的时间整理上下文">Sleep-time Compute：利用请求之间的时间整理上下文</a></li>
+<li><a href="#a-mem-让记忆的组织也具有主动性">A-Mem：让记忆的组织也具有主动性</a></li>
+<li><a href="#mem0-让新信息触发明确的更新动作">Mem0：让新信息触发明确的更新动作</a></li>
+</ul></li>
+<li><a href="#8-四类架构可以怎样组合">8. 四类架构可以怎样组合？</a></li>
+<li><a href="#9-记忆评测-从-答得出-走向-做得到">9. 记忆评测：从“答得出”走向“做得到”</a>
+<ul>
+<li><a href="#locomo-长对话里找得到-也要用得对">LoCoMo：长对话里找得到，也要用得对</a></li>
+<li><a href="#personamem-偏好会变-当前回答也要随之变化">PersonaMem：偏好会变，当前回答也要随之变化</a></li>
+<li><a href="#longmemeval-v2-把环境经验变成同事式知识">LongMemEval-V2：把环境经验变成同事式知识</a></li>
+<li><a href="#memoryarena-跨会话经验必须帮助后续行动">MemoryArena：跨会话经验必须帮助后续行动</a></li>
+</ul></li>
+<li><a href="#10-三个仍未解决的问题">10. 三个仍未解决的问题</a>
+<ul>
+<li><a href="#记什么-忘什么">记什么，忘什么？</a></li>
+<li><a href="#记忆可信度-隐私与用户控制">记忆可信度、隐私与用户控制</a></li>
+<li><a href="#检索到了-也可能用错">检索到了，也可能用错</a></li>
+</ul></li>
+<li><a href="#11-一份可落地的记忆记录">11. 一份可落地的记忆记录</a></li>
+<li><a href="#来源与延伸阅读">来源与延伸阅读</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

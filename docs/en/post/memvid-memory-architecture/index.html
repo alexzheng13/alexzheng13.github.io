@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/memvid-memory-architecture/">
 <meta name="site-language-route" data-language="en" content="/en/post/memvid-memory-architecture/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,60 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-what-memvid-does">1. What Memvid does</a></li>
-<li><a href="#2-project-directory-structure">2. Project directory structure</a></li>
-<li><a href="#3-architecture-overview">3. Architecture Overview</a></li>
-<li><a href="#4-memory-architecture">4. Memory Architecture</a>
-<ul>
-<li><a href="#layers-inside-an-mv2-file">Layers inside an MV2 file</a></li>
-<li><a href="#write-and-read-lifecycle">Write and read lifecycle</a></li>
-<li><a href="#file-locks-and-concurrency">File locks and concurrency</a></li>
-</ul></li>
-<li><a href="#5-frame-architecture">5. Frame Architecture</a>
-<ul>
-<li><a href="#frames-and-payloads-descriptions-and-content-bytes">Frames and payloads: descriptions and content bytes</a></li>
-<li><a href="#why-frames-rather-than-embeddings-alone">Why frames rather than embeddings alone?</a></li>
-</ul></li>
-<li><a href="#6-indices-and-tracks">6. Indices and Tracks</a>
-<ul>
-<li><a href="#lexical-index-locating-words">Lexical index: locating words</a></li>
-<li><a href="#vector-index-locating-related-meaning">Vector index: locating related meaning</a></li>
-<li><a href="#time-index-and-optional-tracks">Time index and optional tracks</a></li>
-</ul></li>
-<li><a href="#7-file-layout">7. File Layout</a>
-<ul>
-<li><a href="#header-locating-the-directory">Header: locating the directory</a></li>
-<li><a href="#toc-and-footer-addresses-and-commit-information">TOC and footer: addresses and commit information</a></li>
-</ul></li>
-<li><a href="#8-time-index-track">8. Time Index Track</a></li>
-<li><a href="#9-embedded-wal">9. Embedded WAL</a>
-<ul>
-<li><a href="#reserved-capacity-is-not-used-space">Reserved capacity is not used space</a></li>
-<li><a href="#a-commit-does-more-than-append-text">A commit does more than append text</a></li>
-<li><a href="#single-file-portability-and-crash-safety">Single-file portability and crash safety</a></li>
-</ul></li>
-<li><a href="#10-search-retrieval-from-candidates-to-evidence">10. Search &amp; Retrieval: from candidates to evidence</a>
-<ul>
-<li><a href="#hybrid-combining-candidates-not-a-fixed-half-and-half-split">Hybrid: combining candidates, not a fixed half-and-half split</a></li>
-</ul></li>
-<li><a href="#11-agent-integration-who-decides-how-memory-is-used">11. Agent integration: who decides how memory is used?</a></li>
-<li><a href="#12-an-offline-retrieval-example">12. An offline retrieval example</a></li>
-<li><a href="#13-design-tradeoffs">13. Design tradeoffs</a>
-<ul>
-<li><a href="#references">References</a></li>
-</ul></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Memvid is a single-file memory system for AI agents. It keeps content and retrieval indexes locally, so an agent can look up information saved in earlier sessions.</p>
 
@@ -841,7 +788,60 @@ It does not use Kubernetes.</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-what-memvid-does">1. What Memvid does</a></li>
+<li><a href="#2-project-directory-structure">2. Project directory structure</a></li>
+<li><a href="#3-architecture-overview">3. Architecture Overview</a></li>
+<li><a href="#4-memory-architecture">4. Memory Architecture</a>
+<ul>
+<li><a href="#layers-inside-an-mv2-file">Layers inside an MV2 file</a></li>
+<li><a href="#write-and-read-lifecycle">Write and read lifecycle</a></li>
+<li><a href="#file-locks-and-concurrency">File locks and concurrency</a></li>
+</ul></li>
+<li><a href="#5-frame-architecture">5. Frame Architecture</a>
+<ul>
+<li><a href="#frames-and-payloads-descriptions-and-content-bytes">Frames and payloads: descriptions and content bytes</a></li>
+<li><a href="#why-frames-rather-than-embeddings-alone">Why frames rather than embeddings alone?</a></li>
+</ul></li>
+<li><a href="#6-indices-and-tracks">6. Indices and Tracks</a>
+<ul>
+<li><a href="#lexical-index-locating-words">Lexical index: locating words</a></li>
+<li><a href="#vector-index-locating-related-meaning">Vector index: locating related meaning</a></li>
+<li><a href="#time-index-and-optional-tracks">Time index and optional tracks</a></li>
+</ul></li>
+<li><a href="#7-file-layout">7. File Layout</a>
+<ul>
+<li><a href="#header-locating-the-directory">Header: locating the directory</a></li>
+<li><a href="#toc-and-footer-addresses-and-commit-information">TOC and footer: addresses and commit information</a></li>
+</ul></li>
+<li><a href="#8-time-index-track">8. Time Index Track</a></li>
+<li><a href="#9-embedded-wal">9. Embedded WAL</a>
+<ul>
+<li><a href="#reserved-capacity-is-not-used-space">Reserved capacity is not used space</a></li>
+<li><a href="#a-commit-does-more-than-append-text">A commit does more than append text</a></li>
+<li><a href="#single-file-portability-and-crash-safety">Single-file portability and crash safety</a></li>
+</ul></li>
+<li><a href="#10-search-retrieval-from-candidates-to-evidence">10. Search &amp; Retrieval: from candidates to evidence</a>
+<ul>
+<li><a href="#hybrid-combining-candidates-not-a-fixed-half-and-half-split">Hybrid: combining candidates, not a fixed half-and-half split</a></li>
+</ul></li>
+<li><a href="#11-agent-integration-who-decides-how-memory-is-used">11. Agent integration: who decides how memory is used?</a></li>
+<li><a href="#12-an-offline-retrieval-example">12. An offline retrieval example</a></li>
+<li><a href="#13-design-tradeoffs">13. Design tradeoffs</a>
+<ul>
+<li><a href="#references">References</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/anthropic-agent-skills/">
 <meta name="site-language-route" data-language="en" content="/en/post/anthropic-agent-skills/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,38 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-skills-supply-a-particular-way-of-working">1. Skills supply a particular way of working</a></li>
-<li><a href="#2-what-goes-inside-a-skill">2. What goes inside a skill?</a></li>
-<li><a href="#3-progressive-disclosure">3. Progressive disclosure</a>
-<ul>
-<li><a href="#first-names-and-descriptions">First: names and descriptions</a></li>
-<li><a href="#next-the-skill-md-body">Next: the SKILL.md body</a></li>
-<li><a href="#then-relevant-resources">Then: relevant resources</a></li>
-</ul></li>
-<li><a href="#4-from-request-to-result">4. From request to result</a></li>
-<li><a href="#5-skills-versus-prompts-mcp-and-subagents">5. Skills versus prompts, MCP, and subagents</a></li>
-<li><a href="#6-composition-and-portability">6. Composition and portability</a></li>
-<li><a href="#7-getting-started">7. Getting started</a>
-<ul>
-<li><a href="#claude-apps-and-claude-code">Claude apps and Claude Code</a></li>
-<li><a href="#api-make-a-skill-available-in-an-execution-container">API: make a skill available in an execution container</a></li>
-</ul></li>
-<li><a href="#8-evaluating-whether-a-skill-helps">8. Evaluating whether a skill helps</a></li>
-<li><a href="#9-a-skill-is-neither-permission-nor-automatic-memory">9. A skill is neither permission nor automatic memory</a></li>
-<li><a href="#10-from-tool-access-to-a-working-method">10. From tool access to a working method</a></li>
-<li><a href="#sources-and-further-reading">Sources and further reading</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Asking a model to write a blog post is easy. Getting it to preserve source code, handle equations, produce matching translations, and check the rendered pages every time is harder. The model may have each individual capability without knowing your particular way of working.</p>
 
@@ -633,7 +602,38 @@ description: Turn supplied technical notes into a bilingual blog draft. Use when
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-skills-supply-a-particular-way-of-working">1. Skills supply a particular way of working</a></li>
+<li><a href="#2-what-goes-inside-a-skill">2. What goes inside a skill?</a></li>
+<li><a href="#3-progressive-disclosure">3. Progressive disclosure</a>
+<ul>
+<li><a href="#first-names-and-descriptions">First: names and descriptions</a></li>
+<li><a href="#next-the-skill-md-body">Next: the SKILL.md body</a></li>
+<li><a href="#then-relevant-resources">Then: relevant resources</a></li>
+</ul></li>
+<li><a href="#4-from-request-to-result">4. From request to result</a></li>
+<li><a href="#5-skills-versus-prompts-mcp-and-subagents">5. Skills versus prompts, MCP, and subagents</a></li>
+<li><a href="#6-composition-and-portability">6. Composition and portability</a></li>
+<li><a href="#7-getting-started">7. Getting started</a>
+<ul>
+<li><a href="#claude-apps-and-claude-code">Claude apps and Claude Code</a></li>
+<li><a href="#api-make-a-skill-available-in-an-execution-container">API: make a skill available in an execution container</a></li>
+</ul></li>
+<li><a href="#8-evaluating-whether-a-skill-helps">8. Evaluating whether a skill helps</a></li>
+<li><a href="#9-a-skill-is-neither-permission-nor-automatic-memory">9. A skill is neither permission nor automatic memory</a></li>
+<li><a href="#10-from-tool-access-to-a-working-method">10. From tool access to a working method</a></li>
+<li><a href="#sources-and-further-reading">Sources and further reading</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

@@ -57,7 +57,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/nanochat-gpt-pretraining-from-source/">
 <meta name="site-language-route" data-language="en" content="/en/post/nanochat-gpt-pretraining-from-source/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -263,35 +263,7 @@ Prerequisite: If token embeddings, causal self-attention, MLPs, residual connect
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-the-three-files-that-form-the-system">1. The three files that form the system</a></li>
-<li><a href="#2-from-documents-to-next-token-targets">2. From documents to next-token targets</a></li>
-<li><a href="#3-how-depth-determines-model-size">3. How <code>depth</code> determines model size</a></li>
-<li><a href="#4-nanochat-is-not-the-textbook-transformer">4. nanochat is not the textbook Transformer</a></li>
-<li><a href="#5-forward-pass-shape-by-shape">5. Forward pass, shape by shape</a>
-<ul>
-<li><a href="#5-1-embedding-and-smear">5.1 Embedding and Smear</a></li>
-<li><a href="#5-2-attention">5.2 Attention</a></li>
-<li><a href="#5-3-block-and-mlp">5.3 Block and MLP</a></li>
-<li><a href="#5-4-lm-head-and-loss">5.4 LM head and loss</a></li>
-</ul></li>
-<li><a href="#6-one-optimizer-step-can-contain-many-forward-backward-passes">6. One optimizer step can contain many forward/backward passes</a></li>
-<li><a href="#7-muon-and-adamw-serve-different-parameter-groups">7. Muon and AdamW serve different parameter groups</a></li>
-<li><a href="#8-scaling-laws-inside-the-script">8. Scaling laws inside the script</a></li>
-<li><a href="#9-evaluation-and-checkpointing-are-part-of-the-algorithm">9. Evaluation and checkpointing are part of the algorithm</a></li>
-<li><a href="#10-the-complete-data-flow">10. The complete data flow</a></li>
-<li><a href="#source-references">Source references</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>This article follows the execution order of <code>scripts/base_train.py</code>: command-line arguments, random seeds, DDP setup, model construction, weight initialization, scaling laws, optimizers, data loading, gradient accumulation, and finally one complete training step.</p>
 <div class="highlight"><div class="chroma">
@@ -620,7 +592,35 @@ evaluation / sampling / checkpoint</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-the-three-files-that-form-the-system">1. The three files that form the system</a></li>
+<li><a href="#2-from-documents-to-next-token-targets">2. From documents to next-token targets</a></li>
+<li><a href="#3-how-depth-determines-model-size">3. How <code>depth</code> determines model size</a></li>
+<li><a href="#4-nanochat-is-not-the-textbook-transformer">4. nanochat is not the textbook Transformer</a></li>
+<li><a href="#5-forward-pass-shape-by-shape">5. Forward pass, shape by shape</a>
+<ul>
+<li><a href="#5-1-embedding-and-smear">5.1 Embedding and Smear</a></li>
+<li><a href="#5-2-attention">5.2 Attention</a></li>
+<li><a href="#5-3-block-and-mlp">5.3 Block and MLP</a></li>
+<li><a href="#5-4-lm-head-and-loss">5.4 LM head and loss</a></li>
+</ul></li>
+<li><a href="#6-one-optimizer-step-can-contain-many-forward-backward-passes">6. One optimizer step can contain many forward/backward passes</a></li>
+<li><a href="#7-muon-and-adamw-serve-different-parameter-groups">7. Muon and AdamW serve different parameter groups</a></li>
+<li><a href="#8-scaling-laws-inside-the-script">8. Scaling laws inside the script</a></li>
+<li><a href="#9-evaluation-and-checkpointing-are-part-of-the-algorithm">9. Evaluation and checkpointing are part of the algorithm</a></li>
+<li><a href="#10-the-complete-data-flow">10. The complete data flow</a></li>
+<li><a href="#source-references">Source references</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

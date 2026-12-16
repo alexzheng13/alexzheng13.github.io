@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-1-foundations/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-1-foundations/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,26 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-what-does-reinforcement-learning-learn">1. What does reinforcement learning learn?</a></li>
-<li><a href="#2-return-and-discounting">2. Return and discounting</a></li>
-<li><a href="#3-an-action-is-not-a-policy">3. An action is not a policy</a></li>
-<li><a href="#4-cartpole-as-a-minimal-rl-problem">4. CartPole as a minimal RL problem</a></li>
-<li><a href="#5-markov-decision-processes">5. Markov decision processes</a></li>
-<li><a href="#6-value-functions-compress-the-future">6. Value functions compress the future</a></li>
-<li><a href="#7-bellman-equations-estimate-now-from-the-next-step">7. Bellman equations: estimate now from the next step</a></li>
-<li><a href="#8-two-routes-forward">8. Two routes forward</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Reinforcement learning has many algorithms, but they all address the same question: <strong>how can an agent learn decisions that produce high long-term reward through interaction with an environment?</strong></p>
 
@@ -487,7 +468,26 @@ $$</p>
 <p>Actor-Critic combines them: the Actor chooses actions and the Critic estimates their value. The next article follows this progression from dynamic programming, Monte Carlo, and temporal difference learning to Q-Learning, DQN, Actor-Critic, and PPO.</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-what-does-reinforcement-learning-learn">1. What does reinforcement learning learn?</a></li>
+<li><a href="#2-return-and-discounting">2. Return and discounting</a></li>
+<li><a href="#3-an-action-is-not-a-policy">3. An action is not a policy</a></li>
+<li><a href="#4-cartpole-as-a-minimal-rl-problem">4. CartPole as a minimal RL problem</a></li>
+<li><a href="#5-markov-decision-processes">5. Markov decision processes</a></li>
+<li><a href="#6-value-functions-compress-the-future">6. Value functions compress the future</a></li>
+<li><a href="#7-bellman-equations-estimate-now-from-the-next-step">7. Bellman equations: estimate now from the next step</a></li>
+<li><a href="#8-two-routes-forward">8. Two routes forward</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

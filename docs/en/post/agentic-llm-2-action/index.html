@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/agentic-llm-2-action/">
 <meta name="site-language-route" data-language="en" content="/en/post/agentic-llm-2-action/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,52 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">Contents</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-action-is-more-than-outputting-a-verb">1. Action is more than outputting a verb</a></li>
-<li><a href="#2-vlms-let-the-agent-perceive-its-environment">2. VLMs: let the agent perceive its environment</a>
-<ul>
-<li><a href="#2-1-what-can-a-vlm-do">2.1 What can a VLM do?</a></li>
-<li><a href="#2-2-four-common-training-routes">2.2 Four common training routes</a></li>
-</ul></li>
-<li><a href="#3-from-vlm-to-vla-seeing-is-not-acting">3. From VLM to VLA: seeing is not acting</a></li>
-<li><a href="#4-four-representative-vla-designs">4. Four representative VLA designs</a>
-<ul>
-<li><a href="#4-1-mobility-vla-separate-semantic-navigation-into-two-levels">4.1 Mobility VLA: separate semantic navigation into two levels</a></li>
-<li><a href="#4-2-lm-nav-compose-pretrained-models-without-further-fine-tuning">4.2 LM-Nav: compose pretrained models without further fine-tuning</a></li>
-<li><a href="#4-3-rt-2-represent-robot-actions-as-tokens">4.3 RT-2: represent robot actions as tokens</a></li>
-<li><a href="#4-4-π₀-generate-continuous-actions-with-flow-matching">4.4 π₀: generate continuous actions with flow matching</a></li>
-</ul></li>
-<li><a href="#5-how-does-a-vla-learn-to-act">5. How does a VLA learn to act?</a></li>
-<li><a href="#6-world-models-predict-consequences-before-acting">6. World models: predict consequences before acting</a>
-<ul>
-<li><a href="#6-1-model-based-and-model-free-rl">6.1 Model-based and model-free RL</a></li>
-</ul></li>
-<li><a href="#7-two-directions-for-agentic-world-models">7. Two directions for agentic world models</a>
-<ul>
-<li><a href="#7-1-llm4mbrl-use-an-llm-as-a-world-model">7.1 LLM4MBRL: use an LLM as a world model</a></li>
-<li><a href="#7-2-mbrl4llm-adapt-a-model-through-environment-interaction">7.2 MBRL4LLM: adapt a model through environment interaction</a></li>
-</ul></li>
-<li><a href="#8-a-unified-comparison-llm-vlm-decision-transformer-vla-and-world-model">8. A unified comparison: LLM, VLM, Decision Transformer, VLA, and world model</a></li>
-<li><a href="#9-what-is-still-missing-between-a-demo-and-deployment">9. What is still missing between a demo and deployment?</a>
-<ul>
-<li><a href="#9-1-grounding-and-executability">9.1 Grounding and executability</a></li>
-<li><a href="#9-2-uncertainty-and-recovery">9.2 Uncertainty and recovery</a></li>
-<li><a href="#9-3-permissions-and-safety-boundaries">9.3 Permissions and safety boundaries</a></li>
-<li><a href="#9-4-end-to-end-metrics">9.4 End-to-end metrics</a></li>
-</ul></li>
-<li><a href="#10-conclusion-action-is-a-chain-from-semantics-to-consequences">10. Conclusion: action is a chain from semantics to consequences</a></li>
-<li><a href="#references">References</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>Reasoning proposes what should happen next. An agent begins to affect the world only when that decision becomes an API call, a mouse click, or a robot trajectory.</p>
 
@@ -898,7 +853,52 @@ Environment: return a new observation</code></pre></td></tr></table>
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-action-is-more-than-outputting-a-verb">1. Action is more than outputting a verb</a></li>
+<li><a href="#2-vlms-let-the-agent-perceive-its-environment">2. VLMs: let the agent perceive its environment</a>
+<ul>
+<li><a href="#2-1-what-can-a-vlm-do">2.1 What can a VLM do?</a></li>
+<li><a href="#2-2-four-common-training-routes">2.2 Four common training routes</a></li>
+</ul></li>
+<li><a href="#3-from-vlm-to-vla-seeing-is-not-acting">3. From VLM to VLA: seeing is not acting</a></li>
+<li><a href="#4-four-representative-vla-designs">4. Four representative VLA designs</a>
+<ul>
+<li><a href="#4-1-mobility-vla-separate-semantic-navigation-into-two-levels">4.1 Mobility VLA: separate semantic navigation into two levels</a></li>
+<li><a href="#4-2-lm-nav-compose-pretrained-models-without-further-fine-tuning">4.2 LM-Nav: compose pretrained models without further fine-tuning</a></li>
+<li><a href="#4-3-rt-2-represent-robot-actions-as-tokens">4.3 RT-2: represent robot actions as tokens</a></li>
+<li><a href="#4-4-π₀-generate-continuous-actions-with-flow-matching">4.4 π₀: generate continuous actions with flow matching</a></li>
+</ul></li>
+<li><a href="#5-how-does-a-vla-learn-to-act">5. How does a VLA learn to act?</a></li>
+<li><a href="#6-world-models-predict-consequences-before-acting">6. World models: predict consequences before acting</a>
+<ul>
+<li><a href="#6-1-model-based-and-model-free-rl">6.1 Model-based and model-free RL</a></li>
+</ul></li>
+<li><a href="#7-two-directions-for-agentic-world-models">7. Two directions for agentic world models</a>
+<ul>
+<li><a href="#7-1-llm4mbrl-use-an-llm-as-a-world-model">7.1 LLM4MBRL: use an LLM as a world model</a></li>
+<li><a href="#7-2-mbrl4llm-adapt-a-model-through-environment-interaction">7.2 MBRL4LLM: adapt a model through environment interaction</a></li>
+</ul></li>
+<li><a href="#8-a-unified-comparison-llm-vlm-decision-transformer-vla-and-world-model">8. A unified comparison: LLM, VLM, Decision Transformer, VLA, and world model</a></li>
+<li><a href="#9-what-is-still-missing-between-a-demo-and-deployment">9. What is still missing between a demo and deployment?</a>
+<ul>
+<li><a href="#9-1-grounding-and-executability">9.1 Grounding and executability</a></li>
+<li><a href="#9-2-uncertainty-and-recovery">9.2 Uncertainty and recovery</a></li>
+<li><a href="#9-3-permissions-and-safety-boundaries">9.3 Permissions and safety boundaries</a></li>
+<li><a href="#9-4-end-to-end-metrics">9.4 End-to-end metrics</a></li>
+</ul></li>
+<li><a href="#10-conclusion-action-is-a-chain-from-semantics-to-consequences">10. Conclusion: action is a chain from semantics to consequences</a></li>
+<li><a href="#references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">Author</span>
     <span class="item-content">zhengxz</span>

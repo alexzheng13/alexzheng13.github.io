@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/private-ai-layer-on-base-models/">
 <meta name="site-language-route" data-language="en" content="/en/post/private-ai-layer-on-base-models/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -245,43 +245,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#一-从-一个模型服务所有人-到分层智能">一、从“一个模型服务所有人”到分层智能</a></li>
-<li><a href="#二-一个关键错位-智能快速进步-记忆仍然落后">二、一个关键错位：智能快速进步，记忆仍然落后</a></li>
-<li><a href="#三-推演一-当智能趋于充足-base-model-会逐渐基础设施化">三、推演一：当智能趋于充足，Base Model 会逐渐基础设施化</a></li>
-<li><a href="#四-推演二-记忆缺口不能只靠一份个人-lora-解决">四、推演二：记忆缺口不能只靠一份个人 LoRA 解决</a></li>
-<li><a href="#五-推演三-个人数据会成为可携带的-外挂认知层">五、推演三：个人数据会成为可携带的“外挂认知层”</a></li>
-<li><a href="#六-推演四-企业需要-组织记忆-而不只是企业知识库">六、推演四：企业需要“组织记忆”，而不只是企业知识库</a></li>
-<li><a href="#七-推演五-记忆形成身份-身份使-agent-协作成为可能">七、推演五：记忆形成身份，身份使 Agent 协作成为可能</a></li>
-<li><a href="#八-由此产生的新瓶颈-数据-权限与可迁移性">八、由此产生的新瓶颈：数据、权限与可迁移性</a>
-<ul>
-<li><a href="#1-数据所有权与可迁移性">1. 数据所有权与可迁移性</a></li>
-<li><a href="#2-隐私与最小暴露">2. 隐私与最小暴露</a></li>
-<li><a href="#3-读取-推理与执行必须分离">3. 读取、推理与执行必须分离</a></li>
-<li><a href="#4-记忆必须可以纠错和遗忘">4. 记忆必须可以纠错和遗忘</a></li>
-<li><a href="#5-多个-adapter-的组合并不天然安全">5. 多个 Adapter 的组合并不天然安全</a></li>
-</ul></li>
-<li><a href="#九-围绕记忆缺口形成的新基础设施市场">九、围绕记忆缺口形成的新基础设施市场</a></li>
-<li><a href="#十-未来-5-10-年可能如何演进">十、未来 5—10 年可能如何演进</a>
-<ul>
-<li><a href="#第一阶段-用上下文临时补偿记忆">第一阶段：用上下文临时补偿记忆</a></li>
-<li><a href="#第二阶段-把临时记忆变成持久化私有层">第二阶段：把临时记忆变成持久化私有层</a></li>
-<li><a href="#第三阶段-让私有记忆模块化并跨模型迁移">第三阶段：让私有记忆模块化并跨模型迁移</a></li>
-<li><a href="#第四阶段-拥有连续身份的-agent-to-agent-协作">第四阶段：拥有连续身份的 Agent-to-Agent 协作</a></li>
-</ul></li>
-<li><a href="#总结-base-model-提供智力-私有层提供身份">总结：Base Model 提供智力，私有层提供身份</a></li>
-<li><a href="#参考资料">参考资料</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>我对未来 5—10 年 AI 的一个核心判断是：<strong>人们不会为每个人、每家公司重新训练一套完整模型，而会在共享的 Base Model 之上，挂载属于个人和组织的私有认知层。</strong></p>
 
@@ -691,7 +655,43 @@ AI 产品的竞争中心从“模型”迁移到“持续性认知系统”</cod
 </ul>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#一-从-一个模型服务所有人-到分层智能">一、从“一个模型服务所有人”到分层智能</a></li>
+<li><a href="#二-一个关键错位-智能快速进步-记忆仍然落后">二、一个关键错位：智能快速进步，记忆仍然落后</a></li>
+<li><a href="#三-推演一-当智能趋于充足-base-model-会逐渐基础设施化">三、推演一：当智能趋于充足，Base Model 会逐渐基础设施化</a></li>
+<li><a href="#四-推演二-记忆缺口不能只靠一份个人-lora-解决">四、推演二：记忆缺口不能只靠一份个人 LoRA 解决</a></li>
+<li><a href="#五-推演三-个人数据会成为可携带的-外挂认知层">五、推演三：个人数据会成为可携带的“外挂认知层”</a></li>
+<li><a href="#六-推演四-企业需要-组织记忆-而不只是企业知识库">六、推演四：企业需要“组织记忆”，而不只是企业知识库</a></li>
+<li><a href="#七-推演五-记忆形成身份-身份使-agent-协作成为可能">七、推演五：记忆形成身份，身份使 Agent 协作成为可能</a></li>
+<li><a href="#八-由此产生的新瓶颈-数据-权限与可迁移性">八、由此产生的新瓶颈：数据、权限与可迁移性</a>
+<ul>
+<li><a href="#1-数据所有权与可迁移性">1. 数据所有权与可迁移性</a></li>
+<li><a href="#2-隐私与最小暴露">2. 隐私与最小暴露</a></li>
+<li><a href="#3-读取-推理与执行必须分离">3. 读取、推理与执行必须分离</a></li>
+<li><a href="#4-记忆必须可以纠错和遗忘">4. 记忆必须可以纠错和遗忘</a></li>
+<li><a href="#5-多个-adapter-的组合并不天然安全">5. 多个 Adapter 的组合并不天然安全</a></li>
+</ul></li>
+<li><a href="#九-围绕记忆缺口形成的新基础设施市场">九、围绕记忆缺口形成的新基础设施市场</a></li>
+<li><a href="#十-未来-5-10-年可能如何演进">十、未来 5—10 年可能如何演进</a>
+<ul>
+<li><a href="#第一阶段-用上下文临时补偿记忆">第一阶段：用上下文临时补偿记忆</a></li>
+<li><a href="#第二阶段-把临时记忆变成持久化私有层">第二阶段：把临时记忆变成持久化私有层</a></li>
+<li><a href="#第三阶段-让私有记忆模块化并跨模型迁移">第三阶段：让私有记忆模块化并跨模型迁移</a></li>
+<li><a href="#第四阶段-拥有连续身份的-agent-to-agent-协作">第四阶段：拥有连续身份的 Agent-to-Agent 协作</a></li>
+</ul></li>
+<li><a href="#总结-base-model-提供智力-私有层提供身份">总结：Base Model 提供智力，私有层提供身份</a></li>
+<li><a href="#参考资料">参考资料</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

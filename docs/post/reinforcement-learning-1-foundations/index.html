@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
 <link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=8fb3db1452dc4db4e06e2456b1f3446b"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/reinforcement-learning-1-foundations/">
 <meta name="site-language-route" data-language="en" content="/en/post/reinforcement-learning-1-foundations/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
@@ -241,32 +241,7 @@
       </div>
     </header>
 
-    <div class="post-toc" id="post-toc">
-  <h2 class="post-toc-title">文章目录</h2>
-  <div class="post-toc-content always-active">
-    <nav id="TableOfContents">
-<ul>
-<li>
-<ul>
-<li><a href="#1-强化学习到底在学什么">1. 强化学习到底在学什么？</a></li>
-<li><a href="#2-从即时奖励到累积回报">2. 从即时奖励到累积回报</a></li>
-<li><a href="#3-动作不是策略">3. 动作不是策略</a></li>
-<li><a href="#4-cartpole-最小但完整的-rl-问题">4. CartPole：最小但完整的 RL 问题</a></li>
-<li><a href="#5-用-mdp-描述序列决策">5. 用 MDP 描述序列决策</a>
-<ul>
-<li><a href="#5-1-已知模型与未知模型">5.1 已知模型与未知模型</a></li>
-</ul></li>
-<li><a href="#6-价值函数-把未来压缩成一个数">6. 价值函数：把未来压缩成一个数</a></li>
-<li><a href="#7-贝尔曼方程-用下一步估计这一刻">7. 贝尔曼方程：用下一步估计这一刻</a>
-<ul>
-<li><a href="#7-1-从评估策略到寻找最优策略">7.1 从评估策略到寻找最优策略</a></li>
-</ul></li>
-<li><a href="#8-到这里-我们有了两条路线">8. 到这里，我们有了两条路线</a></li>
-</ul></li>
-</ul>
-</nav>
-  </div>
-</div>
+    
     <div class="post-content">
       <p>强化学习最容易让人困惑的地方，是算法名字很多，但它们真正回答的始终是同一个问题：<strong>一个智能体怎样通过与环境交互，学会做出能带来长期收益的决策？</strong></p>
 
@@ -528,7 +503,32 @@ $$</p>
 <p>Actor-Critic 会把两条路线结合起来：Actor 负责行动，Critic 负责评价。下一篇将从动态规划、蒙特卡洛和时序差分开始，一直走到 Q-Learning、DQN、Actor-Critic 与 PPO。</p>
     </div>
 
-    <div class="post-copyright">
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-强化学习到底在学什么">1. 强化学习到底在学什么？</a></li>
+<li><a href="#2-从即时奖励到累积回报">2. 从即时奖励到累积回报</a></li>
+<li><a href="#3-动作不是策略">3. 动作不是策略</a></li>
+<li><a href="#4-cartpole-最小但完整的-rl-问题">4. CartPole：最小但完整的 RL 问题</a></li>
+<li><a href="#5-用-mdp-描述序列决策">5. 用 MDP 描述序列决策</a>
+<ul>
+<li><a href="#5-1-已知模型与未知模型">5.1 已知模型与未知模型</a></li>
+</ul></li>
+<li><a href="#6-价值函数-把未来压缩成一个数">6. 价值函数：把未来压缩成一个数</a></li>
+<li><a href="#7-贝尔曼方程-用下一步估计这一刻">7. 贝尔曼方程：用下一步估计这一刻</a>
+<ul>
+<li><a href="#7-1-从评估策略到寻找最优策略">7.1 从评估策略到寻找最优策略</a></li>
+</ul></li>
+<li><a href="#8-到这里-我们有了两条路线">8. 到这里，我们有了两条路线</a></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div><div class="post-copyright">
   <p class="copyright-item">
     <span class="item-title">文章作者</span>
     <span class="item-content">zhengxz</span>

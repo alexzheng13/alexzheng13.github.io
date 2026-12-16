@@ -218,7 +218,10 @@
     for (var i = 0; i < mjxContainers.length; i++) {
       var container = mjxContainers[i];
       if (excludeMath) {
-        if (container.parentNode) container.parentNode.removeChild(container);
+        if (container.parentNode) {
+          var br = document.createElement("br");
+          container.parentNode.replaceChild(br, container);
+        }
         continue;
       }
       var visualMath = container.querySelector("mjx-math");
@@ -1142,7 +1145,84 @@
     return out.trim();
   }
 
-  function buildTextFragmentUrl(fragmentText, isFullPost) {
+  function normalizeMatchText(str) {
+    return (str || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function isCleanBoundary(beforeStr, afterStr) {
+    if (!beforeStr || !afterStr) return true;
+    var leftChar = beforeStr.slice(-1);
+    var rightChar = afterStr.charAt(0);
+    return !(/[A-Za-z0-9]/.test(leftChar) && /[A-Za-z0-9]/.test(rightChar));
+  }
+
+  function getSameBlockContext(range, contentEl) {
+    var blockSelector = "p, li, blockquote, h1, h2, h3, h4, h5, h6, td, th, dd, dt, pre";
+    var startBlock = closestWithin(range.startContainer, blockSelector, contentEl) || contentEl;
+    var endBlock = closestWithin(range.endContainer, blockSelector, contentEl) || contentEl;
+
+    var beforeLine = "";
+    try {
+      var beforeRange = document.createRange();
+      beforeRange.setStart(startBlock, 0);
+      beforeRange.setEnd(range.startContainer, range.startOffset);
+      var beforeRaw = extractPlainText(beforeRange, { excludeMath: true });
+      if (beforeRaw) {
+        var beforeLines = beforeRaw.split(/\n+/);
+        for (var i = beforeLines.length - 1; i >= 0; i--) {
+          var bl = beforeLines[i].replace(/\s+/g, " ").trim();
+          if (bl && /[A-Za-z0-9\u4e00-\u9fff]/.test(bl)) {
+            beforeLine = bl;
+            break;
+          }
+        }
+      }
+    } catch (e) {}
+
+    var afterLine = "";
+    try {
+      var afterRange = document.createRange();
+      afterRange.setStart(range.endContainer, range.endOffset);
+      afterRange.setEnd(endBlock, endBlock.childNodes.length);
+      var afterRaw = extractPlainText(afterRange, { excludeMath: true });
+      if (afterRaw) {
+        var afterLines = afterRaw.split(/\n+/);
+        for (var j = 0; j < afterLines.length; j++) {
+          var al = afterLines[j].replace(/\s+/g, " ").trim();
+          if (al && /[A-Za-z0-9\u4e00-\u9fff]/.test(al)) {
+            afterLine = al;
+            break;
+          }
+        }
+      }
+    } catch (e) {}
+
+    return { beforeLine: beforeLine, afterLine: afterLine };
+  }
+
+  function occursEarlierInArticle(needle, range, contentEl) {
+    var normNeedle = normalizeMatchText(needle);
+    if (!normNeedle) return false;
+
+    var headerEl = document.querySelector("article.post > .post-header");
+    if (headerEl && normalizeMatchText(headerEl.textContent).indexOf(normNeedle) !== -1) {
+      return true;
+    }
+
+    try {
+      var preRange = document.createRange();
+      preRange.setStart(contentEl, 0);
+      preRange.setEnd(range.startContainer, range.startOffset);
+      var preText = normalizeMatchText(extractPlainText(preRange, { excludeMath: true }));
+      if (preText.indexOf(normNeedle) !== -1) {
+        return true;
+      }
+    } catch (e) {}
+
+    return false;
+  }
+
+  function buildTextFragmentUrl(fragmentText, isFullPost, range, contentEl) {
     var baseUrl = getCanonicalPostUrl();
     if (isFullPost || !fragmentText) return baseUrl;
 
@@ -1156,17 +1236,37 @@
     }
     if (!lines.length) return baseUrl;
 
+    var startPart = "";
+    var endPart = "";
     if (lines.length === 1 && lines[0].length <= 32) {
-      return baseUrl + "#:~:text=" + encodeTextFragmentPart(lines[0]);
+      startPart = lines[0];
+    } else {
+      startPart = pickBoundaryPrefix(lines[0]);
+      endPart = pickBoundarySuffix(lines[lines.length - 1]);
+      if (!startPart && !endPart) return baseUrl;
+      if (!(startPart && endPart && startPart !== endPart && lines[0].length + (lines.length > 1 ? lines[lines.length - 1].length : 0) > startPart.length + endPart.length)) {
+        startPart = startPart || endPart;
+        endPart = "";
+      }
     }
 
-    var startPart = pickBoundaryPrefix(lines[0]);
-    var endPart = pickBoundarySuffix(lines[lines.length - 1]);
-    if (!startPart && !endPart) return baseUrl;
-    if (startPart && endPart && startPart !== endPart && lines[0].length + (lines.length > 1 ? lines[lines.length - 1].length : 0) > startPart.length + endPart.length) {
-      return baseUrl + "#:~:text=" + encodeTextFragmentPart(startPart) + "," + encodeTextFragmentPart(endPart);
+    var prefixPart = "";
+    var suffixPart = "";
+    if (range && contentEl && startPart && occursEarlierInArticle(startPart, range, contentEl)) {
+      var ctx = getSameBlockContext(range, contentEl);
+      if (ctx.beforeLine && isCleanBoundary(ctx.beforeLine, startPart)) {
+        prefixPart = pickBoundarySuffix(ctx.beforeLine);
+      } else if (!endPart && ctx.afterLine && isCleanBoundary(startPart, ctx.afterLine)) {
+        suffixPart = pickBoundaryPrefix(ctx.afterLine);
+      }
     }
-    return baseUrl + "#:~:text=" + encodeTextFragmentPart(startPart || endPart);
+
+    var parts = [];
+    if (prefixPart) parts.push(encodeTextFragmentPart(prefixPart) + "-");
+    parts.push(encodeTextFragmentPart(startPart));
+    if (endPart) parts.push(encodeTextFragmentPart(endPart));
+    if (suffixPart) parts.push("-" + encodeTextFragmentPart(suffixPart));
+    return baseUrl + "#:~:text=" + parts.join(",");
   }
 
   function initShareCard() {
@@ -1176,6 +1276,7 @@
     var t = labels();
     var currentPlainText = "";
     var currentFragmentText = "";
+    var currentRange = null;
     var currentIsFullPost = false;
     var currentRichNode = null;
     var currentPreparedTheme = null;
@@ -1373,6 +1474,7 @@
       }
       currentPlainText = extracted;
       currentFragmentText = extractPlainText(range, { excludeMath: true });
+      currentRange = range.cloneRange();
       currentIsFullPost = false;
       currentRichNode = buildRichSelectionFragment(range, contentEl);
       positionPopover(range);
@@ -1446,7 +1548,7 @@
     });
 
     copyLinkBtn.addEventListener("click", function () {
-      var targetUrl = buildTextFragmentUrl(currentFragmentText, false);
+      var targetUrl = buildTextFragmentUrl(currentFragmentText, false, currentRange, contentEl);
       writeTextToClipboard(targetUrl, function () {
         copyLinkBtn.textContent = t.linkCopied;
         clearTimeout(copyLinkTimer);
