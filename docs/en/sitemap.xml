@@ -2,6 +2,90 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://alexzheng13.github.io/en/categories/ai-agents/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/ai-agents/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/categories/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/deepmind/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/evaluation/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/post/deepmind-complaint-to-eval-agent-loop/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/gemini/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/llm-as-a-judge/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/post-training/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/post/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://alexzheng13.github.io/en/tags/</loc>
+    <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
     <loc>https://alexzheng13.github.io/en/tags/asymmetric-bets/</loc>
     <lastmod>2026-12-15T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -10,20 +94,6 @@
   
   <url>
     <loc>https://alexzheng13.github.io/en/tags/barbell-strategy/</loc>
-    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://alexzheng13.github.io/en/</loc>
-    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://alexzheng13.github.io/en/categories/</loc>
     <lastmod>2026-12-15T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -58,13 +128,6 @@
   </url>
   
   <url>
-    <loc>https://alexzheng13.github.io/en/post/</loc>
-    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://alexzheng13.github.io/en/tags/probability/</loc>
     <lastmod>2026-12-15T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -72,21 +135,7 @@
   </url>
   
   <url>
-    <loc>https://alexzheng13.github.io/en/tags/</loc>
-    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://alexzheng13.github.io/en/tags/agent-memory/</loc>
-    <lastmod>2026-11-23T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://alexzheng13.github.io/en/categories/ai-agents/</loc>
     <lastmod>2026-11-23T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -296,13 +345,6 @@
   </url>
   
   <url>
-    <loc>https://alexzheng13.github.io/en/tags/ai-agents/</loc>
-    <lastmod>2026-10-24T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://alexzheng13.github.io/en/post/anthropic-agent-skills/</loc>
     <lastmod>2026-10-24T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -367,13 +409,6 @@
   
   <url>
     <loc>https://alexzheng13.github.io/en/post/cs329z-agent-memory-architectures/</loc>
-    <lastmod>2026-10-14T21:42:43+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://alexzheng13.github.io/en/tags/evaluation/</loc>
     <lastmod>2026-10-14T21:42:43+02:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

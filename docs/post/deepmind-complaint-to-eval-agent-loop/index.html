@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环 - Blowing in the wind</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bobo-color-theme");
+      theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }());
+</script>
+
+<meta id="theme-color-meta" name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="zhengxz" /><meta name="description" content="拆解 Google DeepMind Gemini 后训练负责人 Melvin Johnson 披露的“外部抱怨 → 聚类 → 内部 Eval 提权”四步闭环、背后动因，以及 AI 产品团队可复刻的五层工程架构。" /><meta name="keywords" content="Hugo, theme, even" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.59.1 with theme even" />
+
+
+<link rel="canonical" href="https://alexzheng13.github.io/post/deepmind-complaint-to-eval-agent-loop/" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<meta name="site-language-route" data-language="zh-cn" content="/post/deepmind-complaint-to-eval-agent-loop/">
+<meta name="site-language-route" data-language="en" content="/en/post/deepmind-complaint-to-eval-agent-loop/">
+<meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
+
+<meta property="og:title" content="从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环" />
+<meta property="og:description" content="拆解 Google DeepMind Gemini 后训练负责人 Melvin Johnson 披露的“外部抱怨 → 聚类 → 内部 Eval 提权”四步闭环、背后动因，以及 AI 产品团队可复刻的五层工程架构。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://alexzheng13.github.io/post/deepmind-complaint-to-eval-agent-loop/" />
+<meta property="article:published_time" content="2026-12-16T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-16T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta itemprop="name" content="从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环">
+<meta itemprop="description" content="拆解 Google DeepMind Gemini 后训练负责人 Melvin Johnson 披露的“外部抱怨 → 聚类 → 内部 Eval 提权”四步闭环、背后动因，以及 AI 产品团队可复刻的五层工程架构。">
+
+
+<meta itemprop="datePublished" content="2026-12-16T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2026-12-16T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="2439">
+
+
+
+<meta itemprop="keywords" content="AI Agents,Evaluation,Post-Training,LLM-as-a-Judge,Gemini,DeepMind," />
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环"/>
+<meta name="twitter:description" content="拆解 Google DeepMind Gemini 后训练负责人 Melvin Johnson 披露的“外部抱怨 → 聚类 → 内部 Eval 提权”四步闭环、背后动因，以及 AI 产品团队可复刻的五层工程架构。"/>
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/about/" class="logo">Bobo</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="/post/">
+        <li class="mobile-menu-item">Blog</li>
+      </a><a href="/categories/">
+        <li class="mobile-menu-item">分类</li>
+      </a><a href="/about/">
+        <li class="mobile-menu-item">关于我</li>
+      </a>
+  </ul>
+
+  
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/post/deepmind-complaint-to-eval-agent-loop/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/en/post/deepmind-complaint-to-eval-agent-loop/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="mobile-theme-toggle">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+  </div>
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="/about/" class="logo">Bobo</a>
+</div>
+
+
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/post/deepmind-complaint-to-eval-agent-loop/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/en/post/deepmind-complaint-to-eval-agent-loop/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="/post/">Blog</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/categories/">分类</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/about/">关于我</a>
+      </li>
+    <li class="menu-item theme-toggle-item">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+    </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-16 </span>
+        <div class="post-category">
+            <a href="/categories/ai-agents/"> AI Agents </a>
+            </div>
+          <span class="more-meta"> 约 2439 字 </span>
+          <span class="more-meta"> 预计阅读 5 分钟 </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">文章目录</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-访谈披露的四步闭环">1. 访谈披露的四步闭环</a>
+<ul>
+<li><a href="#1-1-主动向真实社区收集痛点">1.1 主动向真实社区收集痛点</a></li>
+<li><a href="#1-2-自动化-agent-抓取-解析与聚类">1.2 自动化 Agent 抓取、解析与聚类</a></li>
+<li><a href="#1-3-直接映射到内部评测集-internal-evals">1.3 直接映射到内部评测集（Internal Evals）</a></li>
+<li><a href="#1-4-动态提升评测指标优先级-metric-promotion">1.4 动态提升评测指标优先级（Metric Promotion）</a></li>
+</ul></li>
+<li><a href="#2-背后的三个驱动因素">2. 背后的三个驱动因素</a>
+<ul>
+<li><a href="#2-1-内部评测与公开榜单失灵">2.1 内部评测与公开榜单失灵</a></li>
+<li><a href="#2-2-后训练瓶颈转向-找盲区">2.2 后训练瓶颈转向“找盲区”</a></li>
+<li><a href="#2-3-为-牺牲-2-能力换取体验-提供量化依据">2.3 为“牺牲 2% 能力换取体验”提供量化依据</a></li>
+</ul></li>
+<li><a href="#3-创业与产品团队的可复刻工程架构">3. 创业与产品团队的可复刻工程架构</a>
+<ul>
+<li><a href="#3-1-多渠道信号采集层-ingestion">3.1 多渠道信号采集层（Ingestion）</a></li>
+<li><a href="#3-2-归因与聚类-agent-triage-clustering">3.2 归因与聚类 Agent（Triage &amp; Clustering）</a></li>
+<li><a href="#3-3-评测映射与缺口检测-eval-coverage-gap-check">3.3 评测映射与缺口检测（Eval Coverage Gap Check）</a></li>
+<li><a href="#3-4-半自动合成行为-rubric-评测集-rubric-based-eval-generation">3.4 半自动合成行为 Rubric 评测集（Rubric-based Eval Generation）</a></li>
+<li><a href="#3-5-发版门禁与反向反馈-release-gate">3.5 发版门禁与反向反馈（Release Gate）</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <p>大模型在公开榜单上的推理跑分越来越高，但这些数字已经很难预测真实用户在高频日常使用中是否顺手。真正暴露体验问题的，往往是用户在对话里碰到的具体别扭之处——语气说教、过度冗长、排版僵硬或敷衍省略。</p>
+
+<p>在 2026 年 12 月 15 日的 Lenny&rsquo;s Podcast 访谈中，Google DeepMind Gemini 后训练负责人 Melvin Johnson 介绍了他们连接真实用户吐槽与内部评测体系的自动化 Agent 闭环。本文前两部分整理访谈披露的一手工作流与动因，第三部分拆解一套可供 AI 产品团队复刻的五层工程架构。</p>
+
+<p><strong>资料来源</strong>：2026 年 12 月 15 日 <a href="https://www.lennysnewsletter.com/p/google-is-cooking">Lenny&rsquo;s Podcast 访谈（Google is cooking: Inside DeepMind&rsquo;s non-stop push to win the frontier）</a> 及相关<a href="https://finance.biggo.com/news/fe8bef4401a52522">报道整理</a>。Melvin 未公开 Google 内部系统的代码实现，但讲清楚了工作流、核心痛点以及内部排行榜权重的调整机制；第一、二部分为访谈披露的一手事实，第三部分为结合主流 Eval 工程实践整理的可落地架构。</p>
+
+<h2 id="1-访谈披露的四步闭环">1. 访谈披露的四步闭环</h2>
+
+<p>整套机制围绕一条直接的链路运转，把社交平台上的零散抱怨转化为下一轮训练目标：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text">X 公开收集痛点
+  → 自动化 Agent 抓取、解析与聚类（Complaint Buckets）
+  → 映射对照内部评测流水线（Internal Eval Pipelines）
+  → 高共鸣痛点提权至核心主榜单（Primary Tiers）→ 驱动下一轮 RL / SFT</code></pre></td></tr></table>
+</div>
+</div>
+<h3 id="1-1-主动向真实社区收集痛点">1.1 主动向真实社区收集痛点</h3>
+
+<p>Melvin 会定期在 X（原 Twitter）直接发帖，公开询问社区用户当前模型（如 Gemini / Neon）哪里不好用、哪里坏了，以及哪些行为让人觉得烦躁。</p>
+
+<h3 id="1-2-自动化-agent-抓取-解析与聚类">1.2 自动化 Agent 抓取、解析与聚类</h3>
+
+<p>帖子发出后，Google 内部运行的一个自动化 AI Agent 会拉取评论区的海量回复（Replies），对这些非结构化的吐槽做解析、去噪与归类（Categorize），沉淀成一个个边界清晰的“抱怨桶（Complaint Buckets）”。</p>
+
+<h3 id="1-3-直接映射到内部评测集-internal-evals">1.3 直接映射到内部评测集（Internal Evals）</h3>
+
+<p>分类后的外部痛点不会停留在产品周报里，而是直接与后训练团队内部的评测流水线（Eval Pipelines）做映射对照，用来核验“用户抱怨的问题，内部评测体系到底有没有覆盖到”。</p>
+
+<h3 id="1-4-动态提升评测指标优先级-metric-promotion">1.4 动态提升评测指标优先级（Metric Promotion）</h3>
+
+<p>这是整套闭环里最关键的一步：如果某类痛点在 X 上引发了大规模共鸣，它会作为“真实世界信号（Real-world signal of truth）”，直接触发团队把原本处于二级、三级（Secondary / Tertiary）的行为指标提拔到核心主榜单（Primary Evaluation Tiers）中，从而直接改变下一轮后训练（RL / SFT）的优化目标。</p>
+
+<h2 id="2-背后的三个驱动因素">2. 背后的三个驱动因素</h2>
+
+<p>结合 Melvin 在访谈中分享的后训练背景，这套闭环主要解决大模型进入“拼体验时代”后的三个盲区。</p>
+
+<h3 id="2-1-内部评测与公开榜单失灵">2.1 内部评测与公开榜单失灵</h3>
+
+<p>传统评估过度依赖推理跑分和公开 Leaderboard，团队发现榜单分数已经无法预测真实用户到底喜不喜欢用。内部测试框架（Test Harness）往往会掩盖真实用户在高频日常使用中一眼就能察觉的别扭之处，例如语气“爹味”、过度冗长、排版僵硬以及偷懒敷衍。</p>
+
+<h3 id="2-2-后训练瓶颈转向-找盲区">2.2 后训练瓶颈转向“找盲区”</h3>
+
+<p>前沿后训练的瓶颈早已不是算力规模，而是找到模型当前解决不了或表现糟糕的真实场景——模型已经答得很好的简单题在强化学习（RL）中几乎提供不了有效学习信号。X 上重度开发者与极客用户的即时吐槽，恰好构成了高密度的盲区与负样本来源。</p>
+
+<h3 id="2-3-为-牺牲-2-能力换取体验-提供量化依据">2.3 为“牺牲 2% 能力换取体验”提供量化依据</h3>
+
+<p>在开发 Gemini Neon 时，团队首次在内部排行榜上放入了多于能力指标的行为指标，甚至刻意在能力与行为冲突时牺牲约 2% 的原始能力跑分，来换取更好的交互体感。要把主观的“手感与品味（Feel &amp; Taste）”变成大规模团队可以对齐的工程目标，就必须把定性的社区抱怨转化为定量的 Eval 权重。</p>
+
+<h2 id="3-创业与产品团队的可复刻工程架构">3. 创业与产品团队的可复刻工程架构</h2>
+
+<blockquote>
+<p><strong>说明</strong>：以下内容并非 Google 公开的内部代码细节，而是结合 Melvin 披露的思路与主流 Eval 工程实践，面向垂直 Agent 或 AI 应用团队做的轻量级架构拆解。</p>
+</blockquote>
+
+<p>如果团队在做垂直 Agent 或 AI 应用，可以用五层流水线复刻一个“外部抱怨 → 内部评测集”的自动化闭环。</p>
+
+<h3 id="3-1-多渠道信号采集层-ingestion">3.1 多渠道信号采集层（Ingestion）</h3>
+
+<p>除了抓取 X、Reddit、Discord、小红书等公开社区评论，还可以把客服工单、用户点踩（Thumbs Down）以及会话中反复重试（Regenerate、追问“不对，重来”）的日志统一接入同一条入库管线。</p>
+
+<h3 id="3-2-归因与聚类-agent-triage-clustering">3.2 归因与聚类 Agent（Triage &amp; Clustering）</h3>
+
+<p>用强推理模型把原始吐槽抽成统一的结构化记录，例如：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml">trigger_scenario<span class="p">:</span><span class="w"> </span><span class="s2">&#34;用户只要求给出结论或直接方案&#34;</span><span class="w">
+</span><span class="w"></span>expected_behavior<span class="p">:</span><span class="w"> </span><span class="s2">&#34;首段直接给出结论，按需展开&#34;</span><span class="w">
+</span><span class="w"></span>actual_failure_mode<span class="p">:</span><span class="w"> </span><span class="s2">&#34;先铺垫大段背景定义，结论埋在末尾&#34;</span><span class="w">
+</span><span class="w"></span>severity<span class="p">:</span><span class="w"> </span><span class="s2">&#34;high&#34;</span><span class="w">
+</span><span class="w"></span>reproducible<span class="p">:</span><span class="w"> </span><span class="kc">true</span></code></pre></td></tr></table>
+</div>
+</div>
+<p>再通过语义聚类合并同类项，自动统计每个“失败模式桶”的周环比声量，过滤偶发噪音，锁定高频结构性痛点。</p>
+
+<h3 id="3-3-评测映射与缺口检测-eval-coverage-gap-check">3.3 评测映射与缺口检测（Eval Coverage Gap Check）</h3>
+
+<p>将每个高频抱怨桶与现有的内部评测集做检索比对，判定问题落在哪一类缺口上：</p>
+
+<table>
+<thead>
+<tr>
+<th>检索比对结果</th>
+<th>原因判断</th>
+<th>处理动作</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>已有对应 Eval 但未拦截</td>
+<td>指标权重过低，或打分 Rubric 过松</td>
+<td>将指标提权至发版门禁，或改写 Rubric</td>
+</tr>
+
+<tr>
+<td>尚无对应 Eval（盲区）</td>
+<td>现有评测集未覆盖该真实失败模式</td>
+<td>触发下一步半自动合成测试用例与准则</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="3-4-半自动合成行为-rubric-评测集-rubric-based-eval-generation">3.4 半自动合成行为 Rubric 评测集（Rubric-based Eval Generation）</h3>
+
+<p>Melvin 在同期分享中也强调，真实世界问题不能只靠二元单元测试（Pass / Fail），而要转向类似资深评审员的 Rubric 维度打分。</p>
+
+<p>Agent 可以基于脱敏后的真实用户 Prompt 构造一组变体测试集，并自动草拟针对该痛点的判断准则（例如：“当用户只问结论时，首段必须直接给答案，禁止先铺垫背景定义”），经产品经理或设计师快速审核后，合入日常回归测试与 LLM-as-a-Judge 流水线。</p>
+
+<h3 id="3-5-发版门禁与反向反馈-release-gate">3.5 发版门禁与反向反馈（Release Gate）</h3>
+
+<p>每次修改 Prompt、替换基座模型或完成微调后，自动运行这批用户痛点回归集；修复上线后，可以回溯原帖追踪社区后续反馈，让外部抱怨持续校准内部优化方向。</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">文章作者</span>
+    <span class="item-content">zhengxz</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">上次更新</span>
+    <span class="item-content">
+        2026-12-16
+        
+    </span>
+  </p>
+  
+  
+</div>
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="/tags/ai-agents/">AI Agents</a>
+          <a href="/tags/evaluation/">Evaluation</a>
+          <a href="/tags/post-training/">Post-Training</a>
+          <a href="/tags/llm-as-a-judge/">LLM-as-a-Judge</a>
+          <a href="/tags/gemini/">Gemini</a>
+          <a href="/tags/deepmind/">DeepMind</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="/post/engineering-luck-asymmetric-bets/">
+            <span class="next-text nav-default">把运气变成概率工程</span>
+            <span class="next-text nav-mobile">下一篇</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+  <a href="https://alexzheng13.github.io/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    由 <a class="hexo-link" href="https://gohugo.io">Hugo</a> 强力驱动
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    主题 - 
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy; 
+    2019 - 
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>zhengxz</span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="/js/main.min.6388abde34e31667698edd963050a5a5d32866b5dbe6b270a37d5bee36bc8beb.js"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

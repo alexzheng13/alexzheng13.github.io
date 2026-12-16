@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>From Community Complaints to Eval Priorities: DeepMind&#39;s Post-Training Agent Loop - Blowing in the wind</title>
+  <meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("bobo-color-theme");
+      theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  }());
+</script>
+
+<meta id="theme-color-meta" name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+
+<meta name="author" content="zhengxz" /><meta name="description" content="How Google DeepMind&#39;s Gemini post-training team converts X community complaints into internal Eval priority promotions, why behavior metrics now rival raw capability scores, and a five-layer blueprint for AI product teams." /><meta name="keywords" content="Hugo, theme, even" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.59.1 with theme even" />
+
+
+<link rel="canonical" href="https://alexzheng13.github.io/en/post/deepmind-complaint-to-eval-agent-loop/" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+
+
+
+<link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<meta name="site-language-route" data-language="zh-cn" content="/post/deepmind-complaint-to-eval-agent-loop/">
+<meta name="site-language-route" data-language="en" content="/en/post/deepmind-complaint-to-eval-agent-loop/">
+<meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
+
+<meta property="og:title" content="From Community Complaints to Eval Priorities: DeepMind&#39;s Post-Training Agent Loop" />
+<meta property="og:description" content="How Google DeepMind&#39;s Gemini post-training team converts X community complaints into internal Eval priority promotions, why behavior metrics now rival raw capability scores, and a five-layer blueprint for AI product teams." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://alexzheng13.github.io/en/post/deepmind-complaint-to-eval-agent-loop/" />
+<meta property="article:published_time" content="2026-12-16T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-16T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta itemprop="name" content="From Community Complaints to Eval Priorities: DeepMind&#39;s Post-Training Agent Loop">
+<meta itemprop="description" content="How Google DeepMind&#39;s Gemini post-training team converts X community complaints into internal Eval priority promotions, why behavior metrics now rival raw capability scores, and a five-layer blueprint for AI product teams.">
+
+
+<meta itemprop="datePublished" content="2026-12-16T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2026-12-16T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="940">
+
+
+
+<meta itemprop="keywords" content="AI Agents,Evaluation,Post-Training,LLM-as-a-Judge,Gemini,DeepMind," />
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="From Community Complaints to Eval Priorities: DeepMind&#39;s Post-Training Agent Loop"/>
+<meta name="twitter:description" content="How Google DeepMind&#39;s Gemini post-training team converts X community complaints into internal Eval priority promotions, why behavior metrics now rival raw capability scores, and a five-layer blueprint for AI product teams."/>
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+</head>
+<body>
+  <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/en/about/" class="logo">Bobo</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <a href="/en/post/">
+        <li class="mobile-menu-item">Blog</li>
+      </a><a href="/en/categories/">
+        <li class="mobile-menu-item">Categories</li>
+      </a><a href="/en/about/">
+        <li class="mobile-menu-item">About</li>
+      </a>
+  </ul>
+
+  
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/post/deepmind-complaint-to-eval-agent-loop/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/en/post/deepmind-complaint-to-eval-agent-loop/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="mobile-theme-toggle">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+  </div>
+</nav>
+
+  <div class="container" id="mobile-panel">
+    <header id="header" class="header">
+        <div class="logo-wrapper">
+  <a href="/en/about/" class="logo">Bobo</a>
+</div>
+
+
+
+  <nav class="language-selector" aria-label="Language selector">
+    <ul class="languages-list">
+      
+        
+        
+        <li class="language-item ">
+          
+            <a href="/post/deepmind-complaint-to-eval-agent-loop/" lang="zh-cn" hreflang="zh-cn" data-language-choice="zh-cn">中文</a>
+          
+        </li>
+      
+        
+        
+        <li class="language-item active">
+          
+            <a href="/en/post/deepmind-complaint-to-eval-agent-loop/" lang="en" hreflang="en" data-language-choice="en">EN</a>
+          
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    <li class="menu-item">
+        <a class="menu-item-link" href="/en/post/">Blog</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/en/categories/">Categories</a>
+      </li><li class="menu-item">
+        <a class="menu-item-link" href="/en/about/">About</a>
+      </li>
+    <li class="menu-item theme-toggle-item">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换夜间模式" title="切换夜间模式">
+  <svg class="theme-toggle-icon theme-toggle-moon" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z" />
+  </svg>
+  <svg class="theme-toggle-icon theme-toggle-sun" aria-hidden="true" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+  </svg>
+  <span class="theme-toggle-label" data-theme-toggle-label></span>
+</button>
+
+    </li>
+  </ul>
+</nav>
+
+    </header>
+
+    <main id="main" class="main">
+      <div class="content-wrapper">
+        <div id="content" class="content">
+          <article class="post">
+    
+    <header class="post-header">
+      <h1 class="post-title">From Community Complaints to Eval Priorities: DeepMind&#39;s Post-Training Agent Loop</h1>
+
+      <div class="post-meta">
+        <span class="post-time"> 2026-12-16 </span>
+        <div class="post-category">
+            <a href="/en/categories/ai-agents/"> AI Agents </a>
+            </div>
+          <span class="more-meta"> 940 words </span>
+          <span class="more-meta"> 5 mins read </span>
+        
+      </div>
+    </header>
+
+    <div class="post-toc" id="post-toc">
+  <h2 class="post-toc-title">Contents</h2>
+  <div class="post-toc-content always-active">
+    <nav id="TableOfContents">
+<ul>
+<li>
+<ul>
+<li><a href="#1-the-four-step-closed-loop">1. The four-step closed loop</a>
+<ul>
+<li><a href="#1-1-soliciting-friction-directly-from-the-community">1.1 Soliciting friction directly from the community</a></li>
+<li><a href="#1-2-automated-agent-scraping-parsing-and-clustering">1.2 Automated Agent scraping, parsing, and clustering</a></li>
+<li><a href="#1-3-direct-mapping-to-internal-evals">1.3 Direct mapping to internal evals</a></li>
+<li><a href="#1-4-dynamic-metric-promotion">1.4 Dynamic metric promotion</a></li>
+</ul></li>
+<li><a href="#2-three-drivers-behind-the-loop">2. Three drivers behind the loop</a>
+<ul>
+<li><a href="#2-1-internal-harnesses-and-public-leaderboards-miss-daily-friction">2.1 Internal harnesses and public leaderboards miss daily friction</a></li>
+<li><a href="#2-2-finding-blind-spots-replaces-compute-as-the-post-training-bottleneck">2.2 Finding blind spots replaces compute as the post-training bottleneck</a></li>
+<li><a href="#2-3-quantifying-the-trade-2-capability-for-feel-decision">2.3 Quantifying the &ldquo;trade 2% capability for feel&rdquo; decision</a></li>
+</ul></li>
+<li><a href="#3-a-replicable-five-layer-blueprint-for-ai-product-teams">3. A replicable five-layer blueprint for AI product teams</a>
+<ul>
+<li><a href="#3-1-multi-channel-signal-ingestion">3.1 Multi-channel signal ingestion</a></li>
+<li><a href="#3-2-triage-and-clustering-agent">3.2 Triage and clustering Agent</a></li>
+<li><a href="#3-3-eval-coverage-gap-check">3.3 Eval coverage gap check</a></li>
+<li><a href="#3-4-semi-automated-rubric-based-eval-generation">3.4 Semi-automated rubric-based eval generation</a></li>
+<li><a href="#3-5-release-gate-and-closed-loop-verification">3.5 Release gate and closed-loop verification</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+  </div>
+</div>
+    <div class="post-content">
+      <p>Higher reasoning scores on public leaderboards no longer predict whether people actually enjoy using a frontier model in daily work. The friction that breaks user trust—preachy tone, excessive verbosity, rigid formatting, or lazy shortcuts—shows up immediately in real conversations rather than static benchmarks.</p>
+
+<p>On December 15, 2026, Google DeepMind Gemini post-training lead Melvin Johnson walked through an automated Agent loop on Lenny&rsquo;s Podcast that turns public X complaints directly into internal evaluation priority shifts. Sections 1 and 2 summarize the firsthand workflow and rationale from the interview, and Section 3 lays out a replicable five-layer blueprint for AI product teams.</p>
+
+<p><strong>Sources</strong>: <a href="https://www.lennysnewsletter.com/p/google-is-cooking">Lenny&rsquo;s Podcast interview (Google is cooking: Inside DeepMind&rsquo;s non-stop push to win the frontier)</a> (December 15, 2026) and <a href="https://finance.biggo.com/news/fe8bef4401a52522">companion coverage</a>. Melvin did not release Google&rsquo;s internal source code, but detailed the closed-loop workflow, the problems it targets, and how it shifts internal leaderboard weights. Sections 1–2 cover firsthand disclosures; Section 3 synthesizes standard Eval engineering practices into an actionable architecture.</p>
+
+<h2 id="1-the-four-step-closed-loop">1. The four-step closed loop</h2>
+
+<p>The system connects public community friction straight to the next post-training run through four sequential stages:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-text" data-lang="text">Public complaint solicitation on X
+  → Automated Agent ingestion, parsing &amp; clustering (Complaint Buckets)
+  → Mapping against Internal Eval Pipelines
+  → Metric Promotion to Primary Tiers → Next RL / SFT optimization target</code></pre></td></tr></table>
+</div>
+</div>
+<h3 id="1-1-soliciting-friction-directly-from-the-community">1.1 Soliciting friction directly from the community</h3>
+
+<p>Melvin regularly posts on X (formerly Twitter) asking users directly what feels broken, unhelpful, or annoying in current models such as Gemini and Neon.</p>
+
+<h3 id="1-2-automated-agent-scraping-parsing-and-clustering">1.2 Automated Agent scraping, parsing, and clustering</h3>
+
+<p>Once replies pour in, an internal automated AI Agent pulls the comment stream, parses unstructured complaints, strips out noise, and categorizes them into clean &ldquo;Complaint Buckets.&rdquo;</p>
+
+<h3 id="1-3-direct-mapping-to-internal-evals">1.3 Direct mapping to internal evals</h3>
+
+<p>Rather than sitting in a PM weekly summary, the categorized pain points are mapped directly against the post-training team&rsquo;s internal evaluation pipelines to test whether internal evals actually cover the failure modes users are reporting.</p>
+
+<h3 id="1-4-dynamic-metric-promotion">1.4 Dynamic metric promotion</h3>
+
+<p>When a complaint cluster resonates broadly on X, it acts as a &ldquo;real-world signal of truth&rdquo; that promotes previously secondary or tertiary behavior metrics into the Primary Evaluation Tiers—directly changing the optimization target for the next RL or SFT cycle.</p>
+
+<h2 id="2-three-drivers-behind-the-loop">2. Three drivers behind the loop</h2>
+
+<p>Based on the post-training context Melvin shared, this loop targets three blind spots that emerge once model quality shifts from raw intelligence to daily usability.</p>
+
+<h3 id="2-1-internal-harnesses-and-public-leaderboards-miss-daily-friction">2.1 Internal harnesses and public leaderboards miss daily friction</h3>
+
+<p>Traditional evaluation relies heavily on reasoning benchmarks and public leaderboards, yet top scores no longer predict whether users want to keep using a model. Internal test harnesses routinely mask quirks that heavy users notice immediately in everyday work, such as a lecturing tone, unnecessary padding, stiff layout, or corner-cutting.</p>
+
+<h3 id="2-2-finding-blind-spots-replaces-compute-as-the-post-training-bottleneck">2.2 Finding blind spots replaces compute as the post-training bottleneck</h3>
+
+<p>Frontier post-training is no longer bottlenecked primarily by compute scale, but by discovering real-world scenarios where the model still fails or underperforms—easy prompts the model already solves contribute almost no learning signal in reinforcement learning (RL). Real-time complaints from heavy developers and power users on X provide a dense stream of blind spots and negative samples.</p>
+
+<h3 id="2-3-quantifying-the-trade-2-capability-for-feel-decision">2.3 Quantifying the &ldquo;trade 2% capability for feel&rdquo; decision</h3>
+
+<p>While building Gemini Neon, the team placed more behavior metrics than capability metrics on their internal leaderboard for the first time, even deliberately trading away roughly 2% of raw benchmark capability when it conflicted with better interaction feel. Turning subjective &ldquo;feel and taste&rdquo; into an engineering target across a large team requires translating qualitative user complaints into quantitative Eval weights.</p>
+
+<h2 id="3-a-replicable-five-layer-blueprint-for-ai-product-teams">3. A replicable five-layer blueprint for AI product teams</h2>
+
+<blockquote>
+<p><strong>Note</strong>: The architecture below is not Google&rsquo;s disclosed internal code; it combines Melvin&rsquo;s framework with standard Eval engineering practices so vertical Agent and AI application teams can run a lightweight version of the same loop.</p>
+</blockquote>
+
+<h3 id="3-1-multi-channel-signal-ingestion">3.1 Multi-channel signal ingestion</h3>
+
+<p>Beyond public threads on X, Reddit, Discord, or Xiaohongshu, route support tickets, thumbs-down events, and implicit retry signals—such as clicking Regenerate or following up with &ldquo;no, redo this&rdquo;—into a single ingestion queue.</p>
+
+<h3 id="3-2-triage-and-clustering-agent">3.2 Triage and clustering Agent</h3>
+
+<p>Use a strong reasoning model to extract structured fields from raw user complaints:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre class="chroma"><code class="language-yaml" data-lang="yaml">trigger_scenario<span class="p">:</span><span class="w"> </span><span class="s2">&#34;User asks strictly for a conclusion or direct fix&#34;</span><span class="w">
+</span><span class="w"></span>expected_behavior<span class="p">:</span><span class="w"> </span><span class="s2">&#34;Deliver the answer in the first paragraph, then expand if needed&#34;</span><span class="w">
+</span><span class="w"></span>actual_failure_mode<span class="p">:</span><span class="w"> </span><span class="s2">&#34;Opens with background definitions and buries the conclusion&#34;</span><span class="w">
+</span><span class="w"></span>severity<span class="p">:</span><span class="w"> </span><span class="s2">&#34;high&#34;</span><span class="w">
+</span><span class="w"></span>reproducible<span class="p">:</span><span class="w"> </span><span class="kc">true</span></code></pre></td></tr></table>
+</div>
+</div>
+<p>Run semantic clustering to merge duplicates, track week-over-week volume per failure-mode bucket, filter one-off noise, and isolate high-frequency structural regressions.</p>
+
+<h3 id="3-3-eval-coverage-gap-check">3.3 Eval coverage gap check</h3>
+
+<p>Retrieve and compare each high-frequency complaint bucket against your existing internal eval suite to classify the gap:</p>
+
+<table>
+<thead>
+<tr>
+<th>Comparison outcome</th>
+<th>Diagnosis</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Matching eval exists but missed it</td>
+<td>Metric weight is too low or the rubric is too lenient</td>
+<td>Promote the metric to a release gate or tighten the rubric</td>
+</tr>
+
+<tr>
+<td>No matching eval (blind spot)</td>
+<td>Existing suite does not cover this failure mode</td>
+<td>Trigger semi-automated test case and rubric generation</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="3-4-semi-automated-rubric-based-eval-generation">3.4 Semi-automated rubric-based eval generation</h3>
+
+<p>Melvin also emphasized that real-world quality cannot rely purely on binary unit tests (Pass / Fail); it requires rubric-based scoring modeled after experienced reviewers.</p>
+
+<p>An Agent can synthesize prompt variants from anonymized real user queries and draft targeted judging criteria—for example, &ldquo;When the user asks solely for a conclusion, the opening paragraph must state the answer directly without preamble definitions.&rdquo; After a quick review by a PM or designer, those cases enter daily regression runs and an LLM-as-a-Judge pipeline.</p>
+
+<h3 id="3-5-release-gate-and-closed-loop-verification">3.5 Release gate and closed-loop verification</h3>
+
+<p>Run the user-pain regression suite automatically on every prompt edit, base-model swap, or fine-tuning checkpoint. Once a fix ships, trace back to the original community threads to verify whether user sentiment changes, completing the flywheel.</p>
+    </div>
+
+    <div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content">zhengxz</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+        2026-12-16
+        
+    </span>
+  </p>
+  
+  
+</div>
+<footer class="post-footer">
+      <div class="post-tags">
+          <a href="/en/tags/ai-agents/">AI Agents</a>
+          <a href="/en/tags/evaluation/">Evaluation</a>
+          <a href="/en/tags/post-training/">Post-Training</a>
+          <a href="/en/tags/llm-as-a-judge/">LLM-as-a-Judge</a>
+          <a href="/en/tags/gemini/">Gemini</a>
+          <a href="/en/tags/deepmind/">DeepMind</a>
+          </div>
+      <nav class="post-nav">
+        
+        <a class="next" href="/en/post/engineering-luck-asymmetric-bets/">
+            <span class="next-text nav-default">Engineering Luck with Asymmetric Bets</span>
+            <span class="next-text nav-mobile">Next</span>
+            <i class="iconfont icon-right"></i>
+          </a>
+      </nav>
+    </footer>
+  </article>
+        </div>
+        
+
+  
+
+  
+
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="social-links">
+  <a href="https://alexzheng13.github.io/en/index.xml" type="application/rss+xml" class="iconfont icon-rss" title="rss"></a>
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - 
+    <a class="theme-link" href="https://github.com/olOwOlo/hugo-theme-even">Even</a>
+  </span>
+
+  
+
+  <span class="copyright-year">
+    &copy; 
+    2019 - 
+    2026<span class="heart"><i class="iconfont icon-heart"></i></span><span>zhengxz</span>
+  </span>
+</div>
+
+    </footer>
+
+    <div class="back-to-top" id="back-to-top">
+      <i class="iconfont icon-up"></i>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slideout@1.0.1/dist/slideout.min.js" integrity="sha256-t+zJ/g8/KXIJMjSVQdnibt4dlaDxc9zXr/9oNPeWqdg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.js" integrity="sha256-XVLffZaxoWfGUEbdzuLi7pwaUJv1cecsQJQqGLe7axY=" crossorigin="anonymous"></script>
+
+
+
+<script type="text/javascript" src="/js/main.min.6388abde34e31667698edd963050a5a5d32866b5dbe6b270a37d5bee36bc8beb.js"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -6,10 +6,64 @@
     <description>Recent content in Tags on Blowing in the wind</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     
 	<atom:link href="https://alexzheng13.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>AI Agents</title>
+      <link>https://alexzheng13.github.io/tags/ai-agents/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/tags/ai-agents/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>DeepMind</title>
+      <link>https://alexzheng13.github.io/tags/deepmind/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/tags/deepmind/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Evaluation</title>
+      <link>https://alexzheng13.github.io/tags/evaluation/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/tags/evaluation/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Gemini</title>
+      <link>https://alexzheng13.github.io/tags/gemini/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/tags/gemini/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>LLM-as-a-Judge</title>
+      <link>https://alexzheng13.github.io/tags/llm-as-a-judge/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/tags/llm-as-a-judge/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Post-Training</title>
+      <link>https://alexzheng13.github.io/tags/post-training/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/tags/post-training/</guid>
+      <description></description>
+    </item>
     
     <item>
       <title>决策框架</title>
@@ -282,15 +336,6 @@
     </item>
     
     <item>
-      <title>AI Agents</title>
-      <link>https://alexzheng13.github.io/tags/ai-agents/</link>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://alexzheng13.github.io/tags/ai-agents/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>MCP</title>
       <link>https://alexzheng13.github.io/tags/mcp/</link>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
@@ -350,15 +395,6 @@
       <pubDate>Mon, 19 Oct 2026 09:00:16 +0200</pubDate>
       
       <guid>https://alexzheng13.github.io/tags/%E8%AE%BF%E8%B0%88%E6%95%B4%E7%90%86/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Evaluation</title>
-      <link>https://alexzheng13.github.io/tags/evaluation/</link>
-      <pubDate>Wed, 14 Oct 2026 21:42:43 +0200</pubDate>
-      
-      <guid>https://alexzheng13.github.io/tags/evaluation/</guid>
       <description></description>
     </item>
     

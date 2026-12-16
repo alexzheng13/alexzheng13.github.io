@@ -66,7 +66,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://alexzheng13.github.io/post/" />
 
-<meta property="og:updated_time" content="2026-12-15T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:updated_time" content="2026-12-16T00:00:00+00:00" /><meta property="og:site_name" content="Blowing in the wind" />
 <meta itemprop="name" content="Posts">
 <meta itemprop="description" content="Hugo theme even example site.">
 
@@ -243,7 +243,7 @@
   <aside class="blog-archive-sidebar" aria-labelledby="blog-archive-title">
     <div class="blog-archive-sidebar-header">
       <h1 id="blog-archive-title">文章归档</h1>
-      <p>按年份浏览全部 42 篇文章</p>
+      <p>按年份浏览全部 43 篇文章</p>
       <a class="blog-rss-subscribe" href="https://alexzheng13.github.io/index.xml" type="application/rss+xml">
         <span class="iconfont icon-rss" aria-hidden="true"></span>
         订阅 RSS
@@ -252,6 +252,10 @@
 
     <nav class="blog-archive-years" aria-label="按年份排列的文章">
           <h2 class="blog-archive-year" id="year-2026">2026</h2>
+        <a class="blog-archive-index-item" href="/post/deepmind-complaint-to-eval-agent-loop/">
+          <time datetime="2026-12-16">12-16</time>
+          <span>从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环</span>
+        </a>
         <a class="blog-archive-index-item" href="/post/engineering-luck-asymmetric-bets/">
           <time datetime="2026-12-15">12-15</time>
           <span>把运气变成概率工程</span>
@@ -429,6 +433,40 @@
   <div class="blog-recent-posts" aria-label="最近文章">
       <article class="blog-summary-card">
         <header>
+          <h2><a href="/post/deepmind-complaint-to-eval-agent-loop/">从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环</a></h2>
+          <div class="blog-summary-meta">
+            <time datetime="2026-12-16">2026年12月16日</time>
+            <span aria-hidden="true">·</span>
+            <span>预计阅读 5 分钟</span>
+          </div>
+        </header>
+
+        <div class="blog-summary-excerpt post">
+          <div class="post-content">
+            <div class="post-summary"><p>大模型在公开榜单上的推理跑分越来越高，但这些数字已经很难预测真实用户在高频日常使用中是否顺手。真正暴露体验问题的，往往是用户在对话里碰到的具体别扭之处——语气说教、过度冗长、排版僵硬或敷衍省略。</p>
+
+<p>在 2026 年 12 月 15 日的 Lenny&rsquo;s Podcast 访谈中，Google DeepMind Gemini 后训练负责人 Melvin Johnson 介绍了他们连接真实用户吐槽与内部评测体系的自动化 Agent 闭环。本文前两部分整理访谈披露的一手工作流与动因，第三部分拆解一套可供 AI 产品团队复刻的五层工程架构。</p></div>
+          </div>
+        </div>
+
+        <footer class="blog-summary-footer">
+            <div class="blog-summary-tags" aria-label="标签">
+              <span class="blog-summary-tags-label">标签</span>
+              <ul>
+                  <li><a href="/tags/ai-agents/">AI Agents</a></li>
+                  <li><a href="/tags/evaluation/">Evaluation</a></li>
+                  <li><a href="/tags/post-training/">Post-Training</a></li>
+                  <li><a href="/tags/llm-as-a-judge/">LLM-as-a-Judge</a></li>
+                  <li><a href="/tags/gemini/">Gemini</a></li>
+                  <li><a href="/tags/deepmind/">DeepMind</a></li>
+              </ul>
+            </div>
+          <a class="blog-summary-read-more" href="/post/deepmind-complaint-to-eval-agent-loop/">阅读全文<span aria-hidden="true">→</span>
+          </a>
+        </footer>
+      </article>
+      <article class="blog-summary-card">
+        <header>
           <h2><a href="/post/engineering-luck-asymmetric-bets/">把运气变成概率工程</a></h2>
           <div class="blog-summary-meta">
             <time datetime="2026-12-15">2026年12月15日</time>
@@ -559,43 +597,6 @@
               </ul>
             </div>
           <a class="blog-summary-read-more" href="/post/memvid-memory-architecture/">阅读全文<span aria-hidden="true">→</span>
-          </a>
-        </footer>
-      </article>
-      <article class="blog-summary-card">
-        <header>
-          <h2><a href="/post/reinforcement-learning-4-instructgpt-rlhf/">强化学习（四）：InstructGPT 风格的 RLHF</a></h2>
-          <div class="blog-summary-meta">
-            <time datetime="2026-10-28">2026年10月28日</time>
-            <span aria-hidden="true">·</span>
-            <span>预计阅读 15 分钟</span>
-          </div>
-        </header>
-
-        <div class="blog-summary-excerpt post">
-          <div class="post-content">
-            <div class="post-summary"><p>预训练语言模型通过预测下一个 token 学习文本中的规律。要把它训练成能回答问题、遵循指令的助手，还需要示范回答和偏好数据。</p>
-
-<p>InstructGPT 的训练分为三个阶段：先用 SFT 学习示范回答，再训练 Reward Model 评价回答，最后用 PPO 根据奖励更新策略。</p>
-
-<p>三个阶段的实现可以对照 <a href="https://github.com/walkinglabs/hands-on-modern-rl/tree/main/code/chapter08_rlhf"><code>chapter08_rlhf</code></a> 中的 Python 文件阅读，完整代码见文末。</p></div>
-          </div>
-        </div>
-
-        <footer class="blog-summary-footer">
-            <div class="blog-summary-tags" aria-label="标签">
-              <span class="blog-summary-tags-label">标签</span>
-              <ul>
-                  <li><a href="/tags/reinforcement-learning/">Reinforcement Learning</a></li>
-                  <li><a href="/tags/rlhf/">RLHF</a></li>
-                  <li><a href="/tags/instructgpt/">InstructGPT</a></li>
-                  <li><a href="/tags/sft/">SFT</a></li>
-                  <li><a href="/tags/reward-model/">Reward Model</a></li>
-                  <li><a href="/tags/ppo/">PPO</a></li>
-                  <li><a href="/tags/pytorch/">PyTorch</a></li>
-              </ul>
-            </div>
-          <a class="blog-summary-read-more" href="/post/reinforcement-learning-4-instructgpt-rlhf/">阅读全文<span aria-hidden="true">→</span>
           </a>
         </footer>
       </article>

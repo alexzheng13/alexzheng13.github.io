@@ -6,10 +6,21 @@
     <description>Recent content in AI Agents on Blowing in the wind</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 24 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     
 	<atom:link href="https://alexzheng13.github.io/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>从用户吐槽到内部评测：DeepMind 的后训练 Agent 闭环</title>
+      <link>https://alexzheng13.github.io/post/deepmind-complaint-to-eval-agent-loop/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://alexzheng13.github.io/post/deepmind-complaint-to-eval-agent-loop/</guid>
+      <description>&lt;p&gt;大模型在公开榜单上的推理跑分越来越高，但这些数字已经很难预测真实用户在高频日常使用中是否顺手。真正暴露体验问题的，往往是用户在对话里碰到的具体别扭之处——语气说教、过度冗长、排版僵硬或敷衍省略。&lt;/p&gt;
+
+&lt;p&gt;在 2026 年 12 月 15 日的 Lenny&amp;rsquo;s Podcast 访谈中，Google DeepMind Gemini 后训练负责人 Melvin Johnson 介绍了他们连接真实用户吐槽与内部评测体系的自动化 Agent 闭环。本文前两部分整理访谈披露的一手工作流与动因，第三部分拆解一套可供 AI 产品团队复刻的五层工程架构。&lt;/p&gt;</description>
+    </item>
     
     <item>
       <title>Anthropic Agent Skills</title>
