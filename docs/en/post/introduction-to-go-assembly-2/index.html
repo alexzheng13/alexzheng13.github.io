@@ -54,21 +54,33 @@
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/go%E6%B1%87%E7%BC%96%E7%AE%80%E6%98%93%E5%85%A5%E9%97%A82/">
 <meta name="site-language-route" data-language="en" content="/en/post/introduction-to-go-assembly-2/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="A Practical Introduction to Go Assembly (2)" />
-<meta property="og:description" content="Function call from assembly perspective ﻿ Let’s start with a simple example:
-1 2 3 4 5 6 7 8 9 10  package main func main() { add(1, 1) } func add(a, b int64) (c int64) { c = a &#43; b return }    After executing the go tool compile -S compliation_add.go command, the assembly code is as follows
-1 2 3 4 5 6 7  ." />
+<meta property="og:description" content="Function call from assembly perspective ﻿ Let’s start with a simple example: 1 2 3 4 5 6 7 8 9 10 package main func main() { add(1, 1) } func add(a, b int64) (c int64) { c = a &#43; b return }  After executing the go tool compile -S compliation_add.go command, the assembly code is as follows 1 2 3 4 5 6 7 ." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/en/post/introduction-to-go-assembly-2/" />
-<meta property="article:published_time" content="2021-01-01T12:34:14+08:00" />
-<meta property="article:modified_time" content="2021-01-01T12:34:14+08:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/introduction-to-go-assembly-2.en.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A Practical Introduction to Go Assembly (2)" />
+<meta property="article:published_time" content="2021-01-01T12:34:14&#43;08:00" />
+<meta property="article:modified_time" content="2021-01-01T12:34:14&#43;08:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="A Practical Introduction to Go Assembly (2)" />
+<meta name="twitter:description" content="Function call from assembly perspective ﻿ Let’s start with a simple example: 1 2 3 4 5 6 7 8 9 10 package main func main() { add(1, 1) } func add(a, b int64) (c int64) { c = a &#43; b return }  After executing the go tool compile -S compliation_add.go command, the assembly code is as follows 1 2 3 4 5 6 7 ." />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/introduction-to-go-assembly-2.en.png" />
+<meta name="twitter:image:alt" content="A Practical Introduction to Go Assembly (2)" />
 <meta itemprop="name" content="A Practical Introduction to Go Assembly (2)">
 <meta itemprop="description" content="Function call from assembly perspective ﻿ Let’s start with a simple example:
 1 2 3 4 5 6 7 8 9 10  package main func main() { add(1, 1) } func add(a, b int64) (c int64) { c = a &#43; b return }    After executing the go tool compile -S compliation_add.go command, the assembly code is as follows
@@ -82,11 +94,6 @@
 
 
 <meta itemprop="keywords" content="" />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="A Practical Introduction to Go Assembly (2)"/>
-<meta name="twitter:description" content="Function call from assembly perspective ﻿ Let’s start with a simple example:
-1 2 3 4 5 6 7 8 9 10  package main func main() { add(1, 1) } func add(a, b int64) (c int64) { c = a &#43; b return }    After executing the go tool compile -S compliation_add.go command, the assembly code is as follows
-1 2 3 4 5 6 7  ."/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>

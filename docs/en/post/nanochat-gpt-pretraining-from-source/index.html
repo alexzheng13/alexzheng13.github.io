@@ -55,38 +55,33 @@
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/nanochat-gpt-pretraining-from-source/">
 <meta name="site-language-route" data-language="en" content="/en/post/nanochat-gpt-pretraining-from-source/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="Reading nanochat Source: From Configuration to a Training Step" />
-<meta property="og:description" content="This article follows the execution order of scripts/base_train.py: command-line arguments, random seeds, DDP setup, model construction, weight initialization, scaling laws, optimizers, data loading, gradient accumulation, and finally one complete training step.
-
-
-1
-2
-3
-4
-
-
-documents → tokenizer and sequence packing → inputs/targets
-          → GPT forward → cross-entropy loss
-          → backward and gradient accumulation → optimizer step
-          → evaluation, sampling, checkpointing, and resume
-
-
-The organization and code-reading path follow my nanochat Notion notes. The prose has been edited for clarity, while the source snippets and their original reading sequence are preserved.
-
-
-Prerequisite: If token embeddings, causal self-attention, MLPs, residual connections, or next-token loss are still unfamiliar, start with Transformer Architecture: From Token Embedding to the Training Loop and then return to this source-level walkthrough.
-" />
+<meta property="og:description" content="This article follows the execution order of scripts/base_train.py: command-line arguments, random seeds, DDP setup, model construction, weight initialization, scaling laws, optimizers, data loading, gradient accumulation, and finally one complete training step. 1 2 3 4 documents → tokenizer and sequence packing → inputs/targets → GPT forward → cross-entropy loss → backward and gradient accumulation → optimizer step → evaluation, sampling, checkpointing, and resume The organization and code-reading path follow my nanochat Notion notes. The prose has been edited for clarity, while the source snippets and their original reading sequence are preserved. Prerequisite: If token embeddings, causal self-attention, MLPs, residual connections, or next-token loss are still unfamiliar, start with Transformer Architecture: From Token Embedding to the Training Loop and then return to this source-level walkthrough." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/en/post/nanochat-gpt-pretraining-from-source/" />
-<meta property="article:published_time" content="2026-09-26T21:00:00+02:00" />
-<meta property="article:modified_time" content="2026-09-26T21:00:00+02:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/nanochat-gpt-pretraining-from-source.en.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Reading nanochat Source: From Configuration to a Training Step" />
+<meta property="article:published_time" content="2026-09-26T21:00:00&#43;02:00" />
+<meta property="article:modified_time" content="2026-09-26T21:00:00&#43;02:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="Reading nanochat Source: From Configuration to a Training Step" />
+<meta name="twitter:description" content="This article follows the execution order of scripts/base_train.py: command-line arguments, random seeds, DDP setup, model construction, weight initialization, scaling laws, optimizers, data loading, gradient accumulation, and finally one complete training step. 1 2 3 4 documents → tokenizer and sequence packing → inputs/targets → GPT forward → cross-entropy loss → backward and gradient accumulation → optimizer step → evaluation, sampling, checkpointing, and resume The organization and code-reading path follow my nanochat Notion notes. The prose has been edited for clarity, while the source snippets and their original reading sequence are preserved. Prerequisite: If token embeddings, causal self-attention, MLPs, residual connections, or next-token loss are still unfamiliar, start with Transformer Architecture: From Token Embedding to the Training Loop and then return to this source-level walkthrough." />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/nanochat-gpt-pretraining-from-source.en.png" />
+<meta name="twitter:image:alt" content="Reading nanochat Source: From Configuration to a Training Step" />
 <meta itemprop="name" content="Reading nanochat Source: From Configuration to a Training Step">
 <meta itemprop="description" content="This article follows the execution order of scripts/base_train.py: command-line arguments, random seeds, DDP setup, model construction, weight initialization, scaling laws, optimizers, data loading, gradient accumulation, and finally one complete training step.
 
@@ -117,28 +112,6 @@ Prerequisite: If token embeddings, causal self-attention, MLPs, residual connect
 
 
 <meta itemprop="keywords" content="nanochat,GPT,Transformer,LLM Training,PyTorch," />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Reading nanochat Source: From Configuration to a Training Step"/>
-<meta name="twitter:description" content="This article follows the execution order of scripts/base_train.py: command-line arguments, random seeds, DDP setup, model construction, weight initialization, scaling laws, optimizers, data loading, gradient accumulation, and finally one complete training step.
-
-
-1
-2
-3
-4
-
-
-documents → tokenizer and sequence packing → inputs/targets
-          → GPT forward → cross-entropy loss
-          → backward and gradient accumulation → optimizer step
-          → evaluation, sampling, checkpointing, and resume
-
-
-The organization and code-reading path follow my nanochat Notion notes. The prose has been edited for clarity, while the source snippets and their original reading sequence are preserved.
-
-
-Prerequisite: If token embeddings, causal self-attention, MLPs, residual connections, or next-token loss are still unfamiliar, start with Transformer Architecture: From Token Embedding to the Training Loop and then return to this source-level walkthrough.
-"/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
@@ -736,10 +709,13 @@ evaluation / sampling / checkpoint</code></pre></td></tr></table>
     window.MathJax = {
       tex: {
         inlineMath: [['$','$'], ['\\(','\\)']],
-        }
+        },
+      svg: {
+        fontCache: 'local'
+      }
     };
   </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-svg.js" integrity="sha256-cnqvWkWXokTEqN8jBbfsEiKxnFbC4O3twE2oTm2Ygag=" crossorigin="anonymous"></script>
 
 
 

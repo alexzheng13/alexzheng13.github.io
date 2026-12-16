@@ -54,21 +54,33 @@ This guide maps common evaluations from static question answering to agents comp
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/llm-agent-benchmarks-guide/">
 <meta name="site-language-route" data-language="en" content="/en/post/llm-agent-benchmarks-guide/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="A Field Guide to LLM and AI Agent Benchmarks" />
-<meta property="og:description" content="Model reports often list the Artificial Analysis Intelligence Index, LMArena, HELM, ARC-E, MMLU, GSM8K, SWE-bench, GAIA, WebArena, and OSWorld side by side. Their scores are not interchangeable: the list mixes composite indices and leaderboards with individual benchmarks, each using different tasks, tools, environments, inference budgets, and scoring rules.
-
-This guide maps common evaluations from static question answering to agents completing real tasks, and explains what each benchmark can—and cannot—tell us." />
+<meta property="og:description" content="Model reports often list the Artificial Analysis Intelligence Index, LMArena, HELM, ARC-E, MMLU, GSM8K, SWE-bench, GAIA, WebArena, and OSWorld side by side. Their scores are not interchangeable: the list mixes composite indices and leaderboards with individual benchmarks, each using different tasks, tools, environments, inference budgets, and scoring rules. This guide maps common evaluations from static question answering to agents completing real tasks, and explains what each benchmark can—and cannot—tell us." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/en/post/llm-agent-benchmarks-guide/" />
-<meta property="article:published_time" content="2026-09-26T23:00:00+02:00" />
-<meta property="article:modified_time" content="2026-09-26T23:00:00+02:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/llm-agent-benchmarks-guide.en.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A Field Guide to LLM and AI Agent Benchmarks" />
+<meta property="article:published_time" content="2026-09-26T23:00:00&#43;02:00" />
+<meta property="article:modified_time" content="2026-09-26T23:00:00&#43;02:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="A Field Guide to LLM and AI Agent Benchmarks" />
+<meta name="twitter:description" content="Model reports often list the Artificial Analysis Intelligence Index, LMArena, HELM, ARC-E, MMLU, GSM8K, SWE-bench, GAIA, WebArena, and OSWorld side by side. Their scores are not interchangeable: the list mixes composite indices and leaderboards with individual benchmarks, each using different tasks, tools, environments, inference budgets, and scoring rules. This guide maps common evaluations from static question answering to agents completing real tasks, and explains what each benchmark can—and cannot—tell us." />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/llm-agent-benchmarks-guide.en.png" />
+<meta name="twitter:image:alt" content="A Field Guide to LLM and AI Agent Benchmarks" />
 <meta itemprop="name" content="A Field Guide to LLM and AI Agent Benchmarks">
 <meta itemprop="description" content="Model reports often list the Artificial Analysis Intelligence Index, LMArena, HELM, ARC-E, MMLU, GSM8K, SWE-bench, GAIA, WebArena, and OSWorld side by side. Their scores are not interchangeable: the list mixes composite indices and leaderboards with individual benchmarks, each using different tasks, tools, environments, inference budgets, and scoring rules.
 
@@ -82,11 +94,6 @@ This guide maps common evaluations from static question answering to agents comp
 
 
 <meta itemprop="keywords" content="LLM,AI Agent,Benchmark,Evaluation,Reasoning,Coding," />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="A Field Guide to LLM and AI Agent Benchmarks"/>
-<meta name="twitter:description" content="Model reports often list the Artificial Analysis Intelligence Index, LMArena, HELM, ARC-E, MMLU, GSM8K, SWE-bench, GAIA, WebArena, and OSWorld side by side. Their scores are not interchangeable: the list mixes composite indices and leaderboards with individual benchmarks, each using different tasks, tools, environments, inference budgets, and scoring rules.
-
-This guide maps common evaluations from static question answering to agents completing real tasks, and explains what each benchmark can—and cannot—tell us."/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>

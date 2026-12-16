@@ -54,21 +54,33 @@
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/private-ai-layer-on-base-models/">
 <meta name="site-language-route" data-language="en" content="/en/post/private-ai-layer-on-base-models/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="未来 5—10 年的 AI 架构推演：Base Model、个人智能与企业私有能力层" />
-<meta property="og:description" content="我对未来 5—10 年 AI 的一个核心判断是：人们不会为每个人、每家公司重新训练一套完整模型，而会在共享的 Base Model 之上，挂载属于个人和组织的私有认知层。
-
-基础模型提供通用智力，个人数据提供身份与连续性，企业数据提供领域知识和业务规则，Agent 系统则把这些能力转化为行动。" />
+<meta property="og:description" content="我对未来 5—10 年 AI 的一个核心判断是：人们不会为每个人、每家公司重新训练一套完整模型，而会在共享的 Base Model 之上，挂载属于个人和组织的私有认知层。 基础模型提供通用智力，个人数据提供身份与连续性，企业数据提供领域知识和业务规则，Agent 系统则把这些能力转化为行动。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/post/private-ai-layer-on-base-models/" />
-<meta property="article:published_time" content="2026-09-27T11:27:00+02:00" />
-<meta property="article:modified_time" content="2026-09-27T11:27:00+02:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/private-ai-layer-on-base-models.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="未来 5—10 年的 AI 架构推演：Base Model、个人智能与企业私有能力层" />
+<meta property="article:published_time" content="2026-09-27T11:27:00&#43;02:00" />
+<meta property="article:modified_time" content="2026-09-27T11:27:00&#43;02:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="未来 5—10 年的 AI 架构推演：Base Model、个人智能与企业私有能力层" />
+<meta name="twitter:description" content="我对未来 5—10 年 AI 的一个核心判断是：人们不会为每个人、每家公司重新训练一套完整模型，而会在共享的 Base Model 之上，挂载属于个人和组织的私有认知层。 基础模型提供通用智力，个人数据提供身份与连续性，企业数据提供领域知识和业务规则，Agent 系统则把这些能力转化为行动。" />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/private-ai-layer-on-base-models.png" />
+<meta name="twitter:image:alt" content="未来 5—10 年的 AI 架构推演：Base Model、个人智能与企业私有能力层" />
 <meta itemprop="name" content="未来 5—10 年的 AI 架构推演：Base Model、个人智能与企业私有能力层">
 <meta itemprop="description" content="我对未来 5—10 年 AI 的一个核心判断是：人们不会为每个人、每家公司重新训练一套完整模型，而会在共享的 Base Model 之上，挂载属于个人和组织的私有认知层。
 
@@ -82,11 +94,6 @@
 
 
 <meta itemprop="keywords" content="Personal AI,Base Model,LoRA,RAG,Memory,Privacy,AI Agent," />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="未来 5—10 年的 AI 架构推演：Base Model、个人智能与企业私有能力层"/>
-<meta name="twitter:description" content="我对未来 5—10 年 AI 的一个核心判断是：人们不会为每个人、每家公司重新训练一套完整模型，而会在共享的 Base Model 之上，挂载属于个人和组织的私有认知层。
-
-基础模型提供通用智力，个人数据提供身份与连续性，企业数据提供领域知识和业务规则，Agent 系统则把这些能力转化为行动。"/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>

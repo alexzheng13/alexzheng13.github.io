@@ -57,24 +57,33 @@ Summary
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/use-a-mutex-or-a-channel/">
 <meta name="site-language-route" data-language="en" content="/en/post/use-a-mutex-or-a-channel/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="Use a Mutex or a Channel?" />
-<meta property="og:description" content="Use a sync.Mutex or a channel?
- Gives us 3 channel usage scenarios respectively:
- 1. Transfer ownership of data 2. Assign work units 3. Convey asynchronous results  Usage scenarios of 2 mutex:
- 1. Cache 2. Status  Chapter 2 &ldquo;Go&rsquo;s Philosophy on Concurrency&rdquo; in the book &ldquo;Concurrency In Go&rdquo; also has a decision tree and detailed discussion
-Summary
-﻿Go implements the CSP communication model through channels, which are mainly used for message passing and event notification between goroutines." />
+<meta property="og:description" content="Use a sync.Mutex or a channel?  Gives us 3 channel usage scenarios respectively: 1. Transfer ownership of data 2. Assign work units 3. Convey asynchronous results Usage scenarios of 2 mutex: 1. Cache 2. Status Chapter 2 &amp;ldquo;Go&amp;rsquo;s Philosophy on Concurrency&amp;rdquo; in the book &amp;ldquo;Concurrency In Go&amp;rdquo; also has a decision tree and detailed discussion Summary ﻿Go implements the CSP communication model through channels, which are mainly used for message passing and event notification between goroutines." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/en/post/use-a-mutex-or-a-channel/" />
-<meta property="article:published_time" content="2020-01-16T11:27:00+08:00" />
-<meta property="article:modified_time" content="2020-01-16T11:27:00+08:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/use-a-mutex-or-a-channel.en.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Use a Mutex or a Channel?" />
+<meta property="article:published_time" content="2020-01-16T11:27:00&#43;08:00" />
+<meta property="article:modified_time" content="2020-01-16T11:27:00&#43;08:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="Use a Mutex or a Channel?" />
+<meta name="twitter:description" content="Use a sync.Mutex or a channel?  Gives us 3 channel usage scenarios respectively: 1. Transfer ownership of data 2. Assign work units 3. Convey asynchronous results Usage scenarios of 2 mutex: 1. Cache 2. Status Chapter 2 &amp;ldquo;Go&amp;rsquo;s Philosophy on Concurrency&amp;rdquo; in the book &amp;ldquo;Concurrency In Go&amp;rdquo; also has a decision tree and detailed discussion Summary ﻿Go implements the CSP communication model through channels, which are mainly used for message passing and event notification between goroutines." />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/use-a-mutex-or-a-channel.en.png" />
+<meta name="twitter:image:alt" content="Use a Mutex or a Channel?" />
 <meta itemprop="name" content="Use a Mutex or a Channel?">
 <meta itemprop="description" content="Use a sync.Mutex or a channel?
  Gives us 3 channel usage scenarios respectively:
@@ -91,14 +100,6 @@ Summary
 
 
 <meta itemprop="keywords" content="" />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Use a Mutex or a Channel?"/>
-<meta name="twitter:description" content="Use a sync.Mutex or a channel?
- Gives us 3 channel usage scenarios respectively:
- 1. Transfer ownership of data 2. Assign work units 3. Convey asynchronous results  Usage scenarios of 2 mutex:
- 1. Cache 2. Status  Chapter 2 &ldquo;Go&rsquo;s Philosophy on Concurrency&rdquo; in the book &ldquo;Concurrency In Go&rdquo; also has a decision tree and detailed discussion
-Summary
-﻿Go implements the CSP communication model through channels, which are mainly used for message passing and event notification between goroutines."/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>

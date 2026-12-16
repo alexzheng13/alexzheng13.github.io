@@ -1,0 +1,61 @@
+{{- $ogTitle := cond .IsHome .Site.Title .Title -}}
+{{- $ogDesc := .Site.Params.description -}}
+{{- if .Description -}}
+  {{- $ogDesc = .Description -}}
+{{- else if .IsPage -}}
+  {{- $ogDesc = .Summary | plainify -}}
+{{- end -}}
+{{- $ogDesc = replaceRE "\\s+" " " (trim $ogDesc " \n\r\t") -}}
+{{- $ogType := cond .IsPage "article" "website" -}}
+{{- $ogLocale := cond (eq .Language.Lang "en") "en_US" "zh_CN" -}}
+
+{{- $ogImageRel := "/img/og/default.png" -}}
+{{- if .Params.ogImage -}}
+  {{- $ogImageRel = .Params.ogImage -}}
+{{- else if .Params.images -}}
+  {{- $ogImageRel = index .Params.images 0 -}}
+{{- else if and .IsPage (eq .Section "post") .File -}}
+  {{- $suffix := cond (eq .Language.Lang "en") ".en.png" ".png" -}}
+  {{- $key := .Slug | default .File.TranslationBaseName -}}
+  {{- $directRel := printf "/img/og/%s%s" $key $suffix -}}
+  {{- $hashRel := printf "/img/og/p-%s%s" (substr (md5 .File.TranslationBaseName) 0 12) $suffix -}}
+  {{- if fileExists (printf "static%s" $directRel) -}}
+    {{- $ogImageRel = $directRel -}}
+  {{- else if fileExists (printf "static%s" $hashRel) -}}
+    {{- $ogImageRel = $hashRel -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $ogImage := $ogImageRel -}}
+{{- if not (hasPrefix $ogImageRel "http") -}}
+  {{- $ogImage = $ogImageRel | absURL -}}
+{{- end -}}
+
+<meta property="og:title" content="{{ $ogTitle }}" />
+<meta property="og:description" content="{{ $ogDesc }}" />
+<meta property="og:type" content="{{ $ogType }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ .Site.Title }}" />
+<meta property="og:locale" content="{{ $ogLocale }}" />
+<meta property="og:image" content="{{ $ogImage }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ $ogTitle }}" />
+{{- if .IsPage }}
+  {{- if not .PublishDate.IsZero }}
+<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05-07:00" | safeHTML }}" />
+  {{- else if not .Date.IsZero }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}" />
+  {{- end }}
+  {{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}" />
+  {{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="{{ $ogTitle }}" />
+<meta name="twitter:description" content="{{ $ogDesc }}" />
+<meta name="twitter:image" content="{{ $ogImage }}" />
+<meta name="twitter:image:alt" content="{{ $ogTitle }}" />

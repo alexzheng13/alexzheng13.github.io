@@ -54,21 +54,33 @@
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/stanford-cs329a-self-improving-ai-agents/">
 <meta name="site-language-route" data-language="en" content="/en/post/stanford-cs329a-self-improving-ai-agents/">
 <meta name="site-current-language" content="zh-cn"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="Stanford CS329A：Self-Improving AI Agents 的完整技术框架" />
-<meta property="og:description" content="Self-Improving AI Agent 并不是一个会无限递归修改自己的神秘系统。更实际的理解是：Agent 在生成、行动、观察和验证之间形成闭环，把推理时获得的反馈用于改进当前答案、后续决策，甚至下一轮训练。
-
-这篇文章沿着 Stanford CS329A 的课程主线，把测试时计算、验证器、工具反馈、规划搜索、强化学习、深度研究与长程评测串成一个完整框架。" />
+<meta property="og:description" content="Self-Improving AI Agent 并不是一个会无限递归修改自己的神秘系统。更实际的理解是：Agent 在生成、行动、观察和验证之间形成闭环，把推理时获得的反馈用于改进当前答案、后续决策，甚至下一轮训练。 这篇文章沿着 Stanford CS329A 的课程主线，把测试时计算、验证器、工具反馈、规划搜索、强化学习、深度研究与长程评测串成一个完整框架。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/post/stanford-cs329a-self-improving-ai-agents/" />
-<meta property="article:published_time" content="2026-08-11T06:27:01+02:00" />
-<meta property="article:modified_time" content="2026-08-11T06:27:01+02:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/stanford-cs329a-self-improving-ai-agents.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Stanford CS329A：Self-Improving AI Agents 的完整技术框架" />
+<meta property="article:published_time" content="2026-08-11T06:27:01&#43;02:00" />
+<meta property="article:modified_time" content="2026-08-11T06:27:01&#43;02:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="Stanford CS329A：Self-Improving AI Agents 的完整技术框架" />
+<meta name="twitter:description" content="Self-Improving AI Agent 并不是一个会无限递归修改自己的神秘系统。更实际的理解是：Agent 在生成、行动、观察和验证之间形成闭环，把推理时获得的反馈用于改进当前答案、后续决策，甚至下一轮训练。 这篇文章沿着 Stanford CS329A 的课程主线，把测试时计算、验证器、工具反馈、规划搜索、强化学习、深度研究与长程评测串成一个完整框架。" />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/stanford-cs329a-self-improving-ai-agents.png" />
+<meta name="twitter:image:alt" content="Stanford CS329A：Self-Improving AI Agents 的完整技术框架" />
 <meta itemprop="name" content="Stanford CS329A：Self-Improving AI Agents 的完整技术框架">
 <meta itemprop="description" content="Self-Improving AI Agent 并不是一个会无限递归修改自己的神秘系统。更实际的理解是：Agent 在生成、行动、观察和验证之间形成闭环，把推理时获得的反馈用于改进当前答案、后续决策，甚至下一轮训练。
 
@@ -82,11 +94,6 @@
 
 
 <meta itemprop="keywords" content="AI Agents,Test-Time Compute,Verifier,ReAct,LATS,Reinforcement Learning," />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Stanford CS329A：Self-Improving AI Agents 的完整技术框架"/>
-<meta name="twitter:description" content="Self-Improving AI Agent 并不是一个会无限递归修改自己的神秘系统。更实际的理解是：Agent 在生成、行动、观察和验证之间形成闭环，把推理时获得的反馈用于改进当前答案、后续决策，甚至下一轮训练。
-
-这篇文章沿着 Stanford CS329A 的课程主线，把测试时计算、验证器、工具反馈、规划搜索、强化学习、深度研究与长程评测串成一个完整框架。"/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
@@ -709,10 +716,13 @@ $$</p>
     window.MathJax = {
       tex: {
         inlineMath: [['$','$'], ['\\(','\\)']],
-        }
+        },
+      svg: {
+        fontCache: 'local'
+      }
     };
   </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-chtml.js" integrity="sha256-HGLuEfFcsUJGhvB8cQ8nr0gai9EucOOaIxFw7qxmd+w=" crossorigin="anonymous"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.5/es5/tex-mml-svg.js" integrity="sha256-cnqvWkWXokTEqN8jBbfsEiKxnFbC4O3twE2oTm2Ygag=" crossorigin="anonymous"></script>
 
 
 

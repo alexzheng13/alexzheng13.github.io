@@ -54,21 +54,33 @@ The following is the text of the article    One of the basic concepts of Linux
 
 <link href="/sass/main.min.4747d1be8010357c5daf4cd103b0bc1cff65936180045419874ea97f32138102.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.1.20/dist/jquery.fancybox.min.css" integrity="sha256-7TyXnr2YU040zfSP+rEcz29ggW4j56/ujTPwjMzyqFY=" crossorigin="anonymous">
-<link rel="stylesheet" href="/css/readability.css?v=cc5e81519306cb96e57d928f17a6896a">
+<link rel="stylesheet" href="/css/readability.css?v=f32b9f834ce1d38f4df6e17525d55855">
 <link rel="stylesheet" href="/css/about.css?v=76d177e0491eafe3abfaf10894def06e">
-<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script>
+<script defer src="/js/theme-toggle.js?v=e6b67a9d5a41159eafd507738e4646c2"></script><script defer src="/js/share-card.js?v=370b37557eb4fa69cb30d04f3fc4c9e3"></script>
 <meta name="site-language-route" data-language="zh-cn" content="/post/%E8%AF%91liunx-io-multiplexing-select-vs-poll-vs-epoll/">
 <meta name="site-language-route" data-language="en" content="/en/post/linux-io-multiplexing-select-poll-epoll/">
 <meta name="site-current-language" content="en"><script defer src="/js/language-routing.js?v=bb63d29aecb3487e72328a5acd216f63"></script>
 
 <meta property="og:title" content="Translation: Linux I/O Multiplexing - select vs. poll vs. epoll" />
-<meta property="og:description" content="Introduction  Before reading this article, you can first understand the five I/O models of Liunx
- References: I/O Models &ndash;Section 6.2 of &ldquo;UNIX® Network Programming Volume 1, Third Edition: The Sockets Networking&rdquo; by Richard Stevens
-The following is the text of the article    One of the basic concepts of Linux (actually Unix) is that everything in Unix/Linux is a file. Each process has a file descriptor table that points to files, sockets, devices, and other operating system objects related to the process." />
+<meta property="og:description" content="Introduction  Before reading this article, you can first understand the five I/O models of Liunx  References: I/O Models &amp;ndash;Section 6.2 of &amp;ldquo;UNIX® Network Programming Volume 1, Third Edition: The Sockets Networking&amp;rdquo; by Richard Stevens The following is the text of the article  One of the basic concepts of Linux (actually Unix) is that everything in Unix/Linux is a file. Each process has a file descriptor table that points to files, sockets, devices, and other operating system objects related to the process." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://alexzheng13.github.io/en/post/linux-io-multiplexing-select-poll-epoll/" />
-<meta property="article:published_time" content="2021-02-11T09:45:47+08:00" />
-<meta property="article:modified_time" content="2021-02-11T09:45:47+08:00" /><meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:site_name" content="Blowing in the wind" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://alexzheng13.github.io/img/og/linux-io-multiplexing-select-poll-epoll.en.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Translation: Linux I/O Multiplexing - select vs. poll vs. epoll" />
+<meta property="article:published_time" content="2021-02-11T09:45:47&#43;08:00" />
+<meta property="article:modified_time" content="2021-02-11T09:45:47&#43;08:00" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@zheng_max_" />
+<meta name="twitter:creator" content="@zheng_max_" />
+<meta name="twitter:title" content="Translation: Linux I/O Multiplexing - select vs. poll vs. epoll" />
+<meta name="twitter:description" content="Introduction  Before reading this article, you can first understand the five I/O models of Liunx  References: I/O Models &amp;ndash;Section 6.2 of &amp;ldquo;UNIX® Network Programming Volume 1, Third Edition: The Sockets Networking&amp;rdquo; by Richard Stevens The following is the text of the article  One of the basic concepts of Linux (actually Unix) is that everything in Unix/Linux is a file. Each process has a file descriptor table that points to files, sockets, devices, and other operating system objects related to the process." />
+<meta name="twitter:image" content="https://alexzheng13.github.io/img/og/linux-io-multiplexing-select-poll-epoll.en.png" />
+<meta name="twitter:image:alt" content="Translation: Linux I/O Multiplexing - select vs. poll vs. epoll" />
 <meta itemprop="name" content="Translation: Linux I/O Multiplexing - select vs. poll vs. epoll">
 <meta itemprop="description" content="Introduction  Before reading this article, you can first understand the five I/O models of Liunx
  References: I/O Models &ndash;Section 6.2 of &ldquo;UNIX® Network Programming Volume 1, Third Edition: The Sockets Networking&rdquo; by Richard Stevens
@@ -82,11 +94,6 @@ The following is the text of the article    One of the basic concepts of Linux
 
 
 <meta itemprop="keywords" content="" />
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Translation: Linux I/O Multiplexing - select vs. poll vs. epoll"/>
-<meta name="twitter:description" content="Introduction  Before reading this article, you can first understand the five I/O models of Liunx
- References: I/O Models &ndash;Section 6.2 of &ldquo;UNIX® Network Programming Volume 1, Third Edition: The Sockets Networking&rdquo; by Richard Stevens
-The following is the text of the article    One of the basic concepts of Linux (actually Unix) is that everything in Unix/Linux is a file. Each process has a file descriptor table that points to files, sockets, devices, and other operating system objects related to the process."/>
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
